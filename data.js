@@ -46,7 +46,7 @@ const HABITATS_DATA = {
 };
 
 const GUIDE_META = {
-  title: 'دليل الطيور الخواضة الساحلية',
+  title: 'دليل طيور السواحل والأراضي الرطبة بولاية دبا',
   author: 'علي العبيدي',
   authority: 'مركز دبا – إدارة البيئة بمحافظة مسندم',
   totalSpeciesInPart: 32,

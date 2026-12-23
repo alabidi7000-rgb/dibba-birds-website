@@ -604,7 +604,7 @@
   copyCitationBtn.addEventListener('click', async () => {
     if (!state.activeBird) return;
     const b = state.activeBird;
-    const citation = `${b.nameAr} (${b.nameEn}, ${b.scientific}) — دليل الطيور الخواضة الساحلية (النوع #${b.number})، إعداد: علي العبيدي، مركز دبا – إدارة البيئة بمحافظة مسندم، 2026.`;
+    const citation = `${b.nameAr} (${b.nameEn}, ${b.scientific}) — دليل طيور السواحل والأراضي الرطبة بولاية دبا (النوع #${b.number})، إعداد: علي العبيدي، مركز دبا – إدارة البيئة بمحافظة مسندم، 2026.`;
     try {
       await navigator.clipboard.writeText(citation);
       copyCitationBtn.textContent = 'تم النسخ';
