@@ -97,6 +97,11 @@
     return 'iucn-lc';
   }
 
+  function renderIucnChip(bird) {
+    if (!bird.iucnCode) return '';
+    return `<span class="iucn-chip ${iucnBadgeClass(bird.iucnLevel)}" title="حالة الحفظ العالمية: ${escapeHtml(bird.iucnLabel)} (${escapeHtml(bird.iucnCode)})"><span class="iucn-circle">${escapeHtml(bird.iucnCode)}</span><span>${escapeHtml(bird.iucnLabel)}</span></span>`;
+  }
+
   function csvCell(val) {
     return `"${String(val ?? '').replace(/\r?\n/g, ' ').replace(/"/g, '""')}"`;
   }
@@ -284,7 +289,7 @@
         <div class="bird-card-body">
           <div class="bird-badges">
             <span class="badge ${statusBadgeClass(bird.statusKey)}">${escapeHtml(shortStatusLabel(bird))}</span>
-            ${bird.iucnCode ? `<span class="badge ${iucnBadgeClass(bird.iucnLevel)}" title="حالة الحفظ العالمية: ${escapeHtml(bird.iucnLabel)}">${escapeHtml(bird.iucnLabel)} ${escapeHtml(bird.iucnCode)}</span>` : ''}
+            ${renderIucnChip(bird)}
           </div>
           <h3 class="bird-card-title">
             <button type="button" class="card-title-btn" data-open-id="${escapeHtml(bird.id)}">${escapeHtml(bird.nameAr)}</button>
@@ -461,7 +466,7 @@
     document.getElementById('modalNumChip').textContent = `النوع #${bird.number}`;
     document.getElementById('modalBadges').innerHTML = `
       <span class="badge ${statusBadgeClass(bird.statusKey)}">${escapeHtml(shortStatusLabel(bird))}</span>
-      ${bird.iucnCode ? `<span class="badge ${iucnBadgeClass(bird.iucnLevel)}">${escapeHtml(bird.iucnLabel)} ${escapeHtml(bird.iucnCode)}</span>` : ''}
+      ${renderIucnChip(bird)}
     `;
 
     document.getElementById('modalTitle').textContent = bird.nameAr;
@@ -477,8 +482,15 @@
     document.getElementById('modalFamily').textContent = bird.family;
     document.getElementById('modalLength').textContent = bird.length || '—';
     document.getElementById('modalTrend').textContent = bird.trend || '—';
+    const trendIcon = document.getElementById('modalTrendIcon');
+    if (trendIcon) {
+      const isDown = (bird.trend || '').includes('متناقص');
+      const isStable = (bird.trend || '').includes('مستقر');
+      trendIcon.classList.toggle('trend-down', isDown);
+      trendIcon.classList.toggle('trend-stable', isStable);
+    }
     document.getElementById('modalStatusText').textContent = bird.residency;
-    document.getElementById('modalIucn').textContent = bird.iucnCode ? `${bird.iucnLabel} (${bird.iucnCode})` : bird.iucnLabel;
+    document.getElementById('modalIucn').innerHTML = bird.iucnCode ? renderIucnChip(bird) : escapeHtml(bird.iucnLabel);
     document.getElementById('modalDescription').textContent = bird.description || '—';
 
     const DIET_ICONS = [
