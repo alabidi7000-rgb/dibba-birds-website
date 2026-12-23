@@ -481,9 +481,29 @@
     document.getElementById('modalIucn').textContent = bird.iucnCode ? `${bird.iucnLabel} (${bird.iucnCode})` : bird.iucnLabel;
     document.getElementById('modalDescription').textContent = bird.description || '—';
 
+    const DIET_ICONS = [
+      { key: 'الأسماك الصغيرة', label: 'الأسماك الصغيرة', icon: 'assets/diet/fish.png' },
+      { key: 'القشريات', label: 'القشريات', icon: 'assets/diet/crustaceans.png' },
+      { key: 'الحشرات المائية', label: 'الحشرات المائية', icon: 'assets/diet/water-insects.png' },
+      { key: 'الحشرات الأرضية', label: 'الحشرات الأرضية', icon: 'assets/diet/land-insects.png' },
+      { key: 'الرخويات', label: 'الرخويات', icon: 'assets/diet/mollusks.png' },
+      { key: 'ديدان', label: 'ديدان', icon: 'assets/diet/worms.png' }
+    ];
+
     const dietSec = document.getElementById('modalDietSection');
+    const dietContainer = document.getElementById('modalDiet');
     if (bird.diet) {
-      document.getElementById('modalDiet').textContent = bird.diet;
+      const matched = DIET_ICONS.filter((item) => bird.diet.includes(item.key));
+      if (matched.length) {
+        dietContainer.innerHTML = matched.map((item) => `
+          <div class="diet-icon-card">
+            <img src="${item.icon}" alt="${escapeHtml(item.label)}">
+            <span>${escapeHtml(item.label)}</span>
+          </div>
+        `).join('');
+      } else {
+        dietContainer.textContent = bird.diet;
+      }
       dietSec.style.display = 'block';
     } else {
       dietSec.style.display = 'none';
