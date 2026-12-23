@@ -126,7 +126,7 @@ const GUIDE_BIRDS = [
     "funFact": "لا يكتفي صائد المحار الأوراسي بالتقاط فرائسه؛ بل يستخدم منقاره المتخصص لفتح الأصداف، إما بإدخاله بين مصراعيها وقطع العضلة التي تغلقها، أو بطرقها للوصول إلى الرخويات بداخلها",
     "photo": "assets/photos/bird-33.jpg",
     "plate": "assets/plates/plate-33.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-33.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1T2t1FFkUcuH6D_vbhMJBhSNtsmLTfwBT?usp=drive_link"
   },
   {
@@ -200,7 +200,7 @@ const GUIDE_BIRDS = [
     "funFact": "قد يتظاهر القطقاط الإسكندراني بالإصابة ويجر أحد جناحيه بعيداً عن العش، في محاولة لجذب المفترس بعيدًا عن البيض أو الفراخ",
     "photo": "assets/photos/bird-35.jpg",
     "plate": "assets/plates/plate-35.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-35.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/12N2_uvohuq2ihwOUnno7-4OKbvFk3WG0?usp=drive_link"
   },
   {
@@ -237,7 +237,7 @@ const GUIDE_BIRDS = [
     "funFact": "يبحث قطقاط الرمل الكبير عن فرائسه على الشواطئ والمسطحات الطينية، ويستطيع بمنقاره القوي التقاط السرطانات الصغيرة والتعامل معها، قبل ابتلاعها",
     "photo": "assets/photos/bird-36.jpg",
     "plate": "assets/plates/plate-36.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-36.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1-E9-qXbCDDUZXoAaz9CcKhWMsCDVdsCA?usp=drive_link"
   },
   {
@@ -274,7 +274,7 @@ const GUIDE_BIRDS = [
     "funFact": "قد يغ ّي ر قطقاط الرمل التبتي سرعته فجأة أثناء التغذية، فينتقل من الجري السريع إلى التوقف والنقر خلال ٍثوا",
     "photo": "assets/photos/bird-37.jpg",
     "plate": "assets/plates/plate-37.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-37.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1_J5VRXCnIAN2_ush9hXTJRy6Ukzeg0-p?usp=drive_link"
   },
   {
@@ -311,7 +311,7 @@ const GUIDE_BIRDS = [
     "funFact": "إذا اقترب مفترس من العش، قد يتظاهر القطقاط المطوق الشائع بأنه مصاب بجناح مكسور، ثم يطير طبيعيًا بمجرد أن يبتعد الخطر عن العش",
     "photo": "assets/photos/bird-38.jpg",
     "plate": "assets/plates/plate-38.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-38.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1e7sV2HRu_l8t10U0wrvJYrENnFxIzsn1?usp=drive_link"
   },
   {
@@ -348,7 +348,7 @@ const GUIDE_BIRDS = [
     "funFact": "يضع القطقاط المط ّو ق الصغير بيضه في حفرة ضحلة بين الحصى، حيث تساعد ألوان البيض المم ّو هة على إخفائه عن المفترسات",
     "photo": "assets/photos/bird-39.jpg",
     "plate": "assets/plates/plate-39.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-39.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1N0xnil20EFILx2e8rFN56mWeyQNrM0Y1?usp=drive_link"
   },
   {
@@ -496,7 +496,7 @@ const GUIDE_BIRDS = [
     "funFact": "من أكثر ما يميّز الطيطوي الأخضر أنه قد يستخدم أعشاش طيور أخرى قديمة فوق الأشجار بدل بناء عشه مباشرة على الأرض",
     "photo": "assets/photos/bird-43.jpg",
     "plate": "assets/plates/plate-43.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-43.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/16rCU9pUQRnT-TAeyxHvA20gNtA47J6sJ?usp=drive_link"
   },
   {
@@ -533,7 +533,7 @@ const GUIDE_BIRDS = [
     "funFact": "يستطيع طيطوي الغياط استغالل البرك المؤقتة والمناطق المغمورة بالمياه، حتى في الأراضي العشبية، حيث يبحث عن الحشرات واللافقاريات الصغيرة في المياه الضحلة",
     "photo": "assets/photos/bird-44.jpg",
     "plate": "assets/plates/plate-44.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-44.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1J1aZDwlvzj8sacmEgxswKRdxHYH7c_k-?usp=drive_link"
   },
   {
@@ -570,7 +570,7 @@ const GUIDE_BIRDS = [
     "funFact": "يمكن لطيطوي المستنقعات أن يغيّر سلوكه الغذائي تبعًا لعمق الماء، فيتنقل بين الطين المكشوف والمياه الضحلة لاستغلال أنواع مختلفة من الفرائس",
     "photo": "assets/photos/bird-45.jpg",
     "plate": "assets/plates/plate-45.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-45.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1GytZT0uAFKvMoJrvbkd3CG6Jus96eypt?usp=drive_link"
   },
   {
@@ -607,7 +607,7 @@ const GUIDE_BIRDS = [
     "funFact": "قد يندفع طيطوي أخضر الساق بسرعة عبر،المياه الضحلة لمالحقة الأسماك الصغيرة مستخدماً منقاره الطويل لالتقاطها، بدل الاكتفاء بالبحث البطيء في الطين",
     "photo": "assets/photos/bird-46.jpg",
     "plate": "assets/plates/plate-46.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-46.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1ZN11cm8Lg5iOyg3NKCGhBPqrhc8jRGgx?usp=drive_link"
   },
   {
@@ -644,7 +644,7 @@ const GUIDE_BIRDS = [
     "funFact": "خلال موسم التكاثر، ُي طلق طيطوي أحمر،الساق نداءات تحذيرية حادة عند اقتراب الخطر وقد تتعاون عدة طيور في مهاجمة المفترس وإبعاده عن مناطق التعشيش، مما يساعد على حماية البيض والفراخ",
     "photo": "assets/photos/bird-47.jpg",
     "plate": "assets/plates/plate-47.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-47.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1sGAj39tah7aa_YDYmKbq7NCZjvz6o4l2?usp=drive_link"
   },
   {
@@ -681,7 +681,7 @@ const GUIDE_BIRDS = [
     "funFact": "يتميز طيطوي نكات بأسلوب نشط في البحث عن،الغذاء؛ إذ يتحرك بسرعة فوق المسطحات الطينية ويستخدم منقاره الطويل المنحني إلى الأعلى لجس الرواسب والتقاط الفرائس الصغيرة، وقد يندفع فجأة خلف فريسة تتحرك أمامه",
     "photo": "assets/photos/bird-48.jpg",
     "plate": "assets/plates/plate-48.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-48.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1Cbnj-HQvqx6LgMPHl_BpDWF6alj9YxQy?usp=drive_link"
   },
   {
@@ -755,7 +755,7 @@ const GUIDE_BIRDS = [
     "funFact": "يستطيع كروان الماء الأوراسي إدخال منقاره المنحني بعمق في الطين للوصول إلى فرائس ال تستطيع الخواضات ذات المناقير القصيرة الوصول إليها",
     "photo": "assets/photos/bird-50.jpg",
     "plate": "assets/plates/plate-50.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-50.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1y-dA5c5f224bRmxIckWC1MPHz_AExeby?usp=drive_link"
   },
   {
@@ -829,7 +829,7 @@ const GUIDE_BIRDS = [
     "funFact": "تُعد البقويقة السلطانية مخططة الذيل من أبرز الطيور في الهجرة المتواصلة؛ فقد وثّقت ألف13 أجهزة التتبع رحلات جوية تجاوزت كيلومتر دون توقف لدى بعض أفرادها المهاجرة عبر المحيط الهادئ",
     "photo": "assets/photos/bird-52.jpg",
     "plate": "assets/plates/plate-52.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-52.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1CX5pQGW-7OUxHyiFLTQHza5CETaSNgRa?usp=drive_link"
   },
   {
@@ -903,7 +903,7 @@ const GUIDE_BIRDS = [
     "funFact": "بخالف معظم الطيور الخواضة، يحفر الحنكور جحوراً في الرمال للتعشيش، ويضع بيضته داخل الجحر، حيث تساعد حرارة الرمال على توفير الظروف المناسبة لنمو الجنين",
     "photo": "assets/photos/bird-54.jpg",
     "plate": "",
-    "audio": "",
+    "audio": "assets/audio/bird-54.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1916GIASJJa6LDtrKsHPQ_zyA4HdhQblv?usp=drive_link"
   },
   {
@@ -940,7 +940,7 @@ const GUIDE_BIRDS = [
     "funFact": "قد يلجأ أبو اليسر المطوق إلى النشاط خلال ساعات الغسق، حين تنشط الحشرات الطائرة وتنخفض حرارة الجو، مستفيداً من جناحيه الطويلين ورشاقته في مطاردة الفرائس والتقاطها في الهواء",
     "photo": "assets/photos/bird-55.jpg",
     "plate": "",
-    "audio": "",
+    "audio": "assets/audio/bird-55.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1uy6FEH56PxKnsYkvitnNmiBGAhGRCJGI?usp=drive_link"
   },
   {
@@ -977,7 +977,7 @@ const GUIDE_BIRDS = [
     "funFact": "قد تتجمع الدريجة الصغيرة في أسراب ضخمة خارج موسم التكاثر، فتتحرك الطيور معاً بسرعة فوق المسطحات الطينية عند البحث عن الغذاء",
     "photo": "assets/photos/bird-56.jpg",
     "plate": "assets/plates/plate-56.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-56.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1wmr655ad3W4S_bBbmfpCQNVDHzkWVoRf?usp=drive_link"
   },
   {
@@ -1014,7 +1014,7 @@ const GUIDE_BIRDS = [
     "funFact": "قد تتحرك دريجة رهيز بين أسراب،مختلطة من الخواضات أثناء الهجرة فتستفيد من تجمع الطيور في مواقع الغنى بالغذاء",
     "photo": "assets/photos/bird-57.jpg",
     "plate": "assets/plates/plate-57.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-57.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1aMTSObrJxY1etO4X_GgBlUREORm-CcYY?usp=sharing"
   },
   {
@@ -1088,7 +1088,7 @@ const GUIDE_BIRDS = [
     "funFact": "على الرغم من صغر حجمها، لا تميل الدريجة التمنكية إلى تكوين أسراب كبيرة مثل كثير من الخواضات، وغالباً ما تُشاهد منفردة أثناء الهجرة",
     "photo": "assets/photos/bird-59.jpg",
     "plate": "",
-    "audio": "",
+    "audio": "assets/audio/bird-59.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1f5PAoEE-k7VBMt1_qoeKU3fM_xPqkeRR?usp=drive_link"
   },
   {
@@ -1125,7 +1125,7 @@ const GUIDE_BIRDS = [
     "funFact": "يغادر الذكر مناطق التكاثر مبكراً بعد فترة قصيرة، بينما تتولى الأنثى حضانة البيض ورعاية الفراخ حتى تصبح قادرة على العتماد على نفسها",
     "photo": "assets/photos/bird-60.jpg",
     "plate": "assets/plates/plate-60.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-60.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1UGWzia1eRBM8bvtzbZikUJ1FRgpWvgwh?usp=drive_link"
   },
   {
@@ -1162,7 +1162,7 @@ const GUIDE_BIRDS = [
     "funFact": "تتميز الدريجة الشرسة بنظام تزاوج استعراضي فريد؛ إذ تتجمع الذكور في ساحات عرض، وتظهر بثلاثة أنماط سلوكية وريشية مختلفة: ذكور داكنة مستقلة، وذكور فاتحة تُعرف بالأقمار الصناعية، وذكور نادرة تشبه الإناث. وبعد التزاوج تتولى الأنثى وحدها حضانة البيض ورعاية الفراخ",
     "photo": "assets/photos/bird-61.jpg",
     "plate": "assets/plates/plate-61.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-61.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1Fmp73aUb_EyTuy6tsnIwVSLQVydVNDTu?usp=drive_link"
   },
   {
@@ -1199,7 +1199,7 @@ const GUIDE_BIRDS = [
     "funFact": "قد تلاحق قنابر الماء أفراداً أخرى وتحاول انتزاع الغذاء منها؛ و ُي عرف هذا السلوك بالتطفل الغذائي، وقد يحدث بين أفراد النوع الواحد أو بين أنواع مختلفة",
     "photo": "assets/photos/bird-62.jpg",
     "plate": "assets/plates/plate-62.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-62.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1m_luuZGwHK1ALVlMC4upg7R2pxqoU_ga?usp=drive_link"
   },
   {
@@ -1236,7 +1236,7 @@ const GUIDE_BIRDS = [
     "funFact": "يدور فلروب أحمر الرقبة بسرعة في دوائر على سطح الماء، فتساعد حركة قدميه على رفع العوالق واللافقاريات الصغيرة نحو السطح، ثم يلتقطها بمنقاره الدقيق",
     "photo": "assets/photos/bird-63.jpg",
     "plate": "assets/plates/plate-63.jpg",
-    "audio": "",
+    "audio": "assets/audio/bird-63.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/14W_EHFNpcaPAouEqZmW8B0ulVR-HzKyH?usp=drive_link"
   }
 ];
