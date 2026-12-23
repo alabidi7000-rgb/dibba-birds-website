@@ -2420,14 +2420,27 @@ select.form-control {
 }
 
 .audio-credit-line {
-  margin-top: 0.45rem;
-  font-size: 0.73rem;
+  margin-top: 0.5rem;
+  padding-top: 0.42rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.71rem;
+  line-height: 1.55;
   color: var(--ink-muted);
-  direction: ltr;
+  direction: rtl;
   text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.32rem;
+  align-items: baseline;
+}
+
+.credit-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .audio-credit-line a {
   color: var(--accent-khor);
   text-decoration: underline;
+  font-weight: 500;
 }

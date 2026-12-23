@@ -450,7 +450,18 @@
         <audio controls preload="none" src="${escapeHtml(bird.audio)}" class="modal-audio-el">
           متصفحك لا يدعم تشغيل الصوت.
         </audio>
-        ${bird.audioCredit ? `<div class="audio-credit-line">المصدر: ${bird.audioSourceUrl ? `<a href="${escapeHtml(bird.audioSourceUrl)}" target="_blank" rel="noopener">${escapeHtml(bird.audioCredit)}</a>` : escapeHtml(bird.audioCredit)}</div>` : ''}
+        ${bird.audioCredit ? `
+          <div class="audio-credit-line" aria-label="حقوق ومصدر التسجيل الصوتي">
+            <span>المصدر:</span>
+            <a href="${escapeHtml(bird.audioSourceUrl || '#')}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(bird.audioXcid || 'Xeno-canto')}</a>
+            <span aria-hidden="true">·</span>
+            <span>المسجّل:</span>
+            <span class="credit-ltr">${escapeHtml(bird.audioRecordist || 'مساهم Xeno-canto')}</span>
+            <span aria-hidden="true">·</span>
+            <span class="credit-ltr">Xeno-canto</span>
+            ${bird.audioLicense ? `<span aria-hidden="true">·</span> ${bird.audioLicenseUrl ? `<a href="${escapeHtml(bird.audioLicenseUrl)}" target="_blank" rel="noopener" class="credit-ltr">${escapeHtml(bird.audioLicense)}</a>` : `<span class="credit-ltr">${escapeHtml(bird.audioLicense)}</span>`}` : ''}
+          </div>
+        ` : ''}
       `;
     } else {
       const folderLink = bird.qrDriveUrl

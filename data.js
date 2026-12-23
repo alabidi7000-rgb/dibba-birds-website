@@ -90,7 +90,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-32.jpg",
     "plate": "assets/plates/plate-32.jpg",
     "audio": "assets/audio/bird-32.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1pDuizFqlUPDnNZEAAPh9p_VbHzyfCAYU?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1pDuizFqlUPDnNZEAAPh9p_VbHzyfCAYU?usp=drive_link",
+    "audioCredit": "XC1176087 · Jouan Flavien · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Jouan Flavien",
+    "audioXcid": "XC1176087",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1176087"
   },
   {
     "id": "bird-33",
@@ -127,7 +133,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-33.jpg",
     "plate": "assets/plates/plate-33.jpg",
     "audio": "assets/audio/bird-33.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1T2t1FFkUcuH6D_vbhMJBhSNtsmLTfwBT?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1T2t1FFkUcuH6D_vbhMJBhSNtsmLTfwBT?usp=drive_link",
+    "audioCredit": "XC1167665 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1167665",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1167665"
   },
   {
     "id": "bird-34",
@@ -165,8 +177,12 @@ const GUIDE_BIRDS = [
     "plate": "assets/plates/plate-34.jpg",
     "audio": "assets/audio/bird-34.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/12N2_uvohuq2ihwOUnno7-4OKbvFk3WG0?usp=drive_link",
-    "audioCredit": "Xeno-canto · XC1194218 (CC BY-NC-SA/4.0)",
-    "audioSourceUrl": "https://xeno-canto.org/1194218"
+    "audioCredit": "XC1194218 · Robert Bain · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioSourceUrl": "https://xeno-canto.org/1194218",
+    "audioRecordist": "Robert Bain",
+    "audioXcid": "XC1194218",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   {
     "id": "bird-35",
@@ -203,7 +219,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-35.jpg",
     "plate": "assets/plates/plate-35.jpg",
     "audio": "assets/audio/bird-35.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/12N2_uvohuq2ihwOUnno7-4OKbvFk3WG0?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/12N2_uvohuq2ihwOUnno7-4OKbvFk3WG0?usp=drive_link",
+    "audioCredit": "XC1149870 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "David Darrell-Lambert",
+    "audioXcid": "XC1149870",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1149870"
   },
   {
     "id": "bird-36",
@@ -240,7 +262,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-36.jpg",
     "plate": "assets/plates/plate-36.jpg",
     "audio": "assets/audio/bird-36.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1-E9-qXbCDDUZXoAaz9CcKhWMsCDVdsCA?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1-E9-qXbCDDUZXoAaz9CcKhWMsCDVdsCA?usp=drive_link",
+    "audioCredit": "XC982447 · Sven Normant · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Sven Normant",
+    "audioXcid": "XC982447",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/982447"
   },
   {
     "id": "bird-37",
@@ -277,7 +305,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-37.jpg",
     "plate": "assets/plates/plate-37.jpg",
     "audio": "assets/audio/bird-37.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1_J5VRXCnIAN2_ush9hXTJRy6Ukzeg0-p?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1_J5VRXCnIAN2_ush9hXTJRy6Ukzeg0-p?usp=drive_link",
+    "audioCredit": "XC1024911 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "David Darrell-Lambert",
+    "audioXcid": "XC1024911",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1024911"
   },
   {
     "id": "bird-38",
@@ -314,7 +348,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-38.jpg",
     "plate": "assets/plates/plate-38.jpg",
     "audio": "assets/audio/bird-38.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1e7sV2HRu_l8t10U0wrvJYrENnFxIzsn1?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1e7sV2HRu_l8t10U0wrvJYrENnFxIzsn1?usp=drive_link",
+    "audioCredit": "XC1176868 · Paul Kelly · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Paul Kelly",
+    "audioXcid": "XC1176868",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1176868"
   },
   {
     "id": "bird-39",
@@ -351,7 +391,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-39.jpg",
     "plate": "assets/plates/plate-39.jpg",
     "audio": "assets/audio/bird-39.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1N0xnil20EFILx2e8rFN56mWeyQNrM0Y1?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1N0xnil20EFILx2e8rFN56mWeyQNrM0Y1?usp=drive_link",
+    "audioCredit": "XC1099259 · Seynaeve Adriaan · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Seynaeve Adriaan",
+    "audioXcid": "XC1099259",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1099259"
   },
   {
     "id": "bird-40",
@@ -389,8 +435,12 @@ const GUIDE_BIRDS = [
     "plate": "assets/plates/plate-40.jpg",
     "audio": "assets/audio/bird-40.mp3",
     "qrDriveUrl": "",
-    "audioCredit": "Xeno-canto · XC1190786 (CC BY-NC-SA/4.0)",
-    "audioSourceUrl": "https://xeno-canto.org/1190786"
+    "audioCredit": "XC1190786 · Indra Kusuma · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioSourceUrl": "https://xeno-canto.org/1190786",
+    "audioRecordist": "Indra Kusuma",
+    "audioXcid": "XC1190786",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   {
     "id": "bird-41",
@@ -428,8 +478,12 @@ const GUIDE_BIRDS = [
     "plate": "assets/plates/plate-41.jpg",
     "audio": "assets/audio/bird-41.mp3",
     "qrDriveUrl": "",
-    "audioCredit": "Xeno-canto · XC1203336 (CC BY-NC-SA/4.0)",
-    "audioSourceUrl": "https://xeno-canto.org/1203336"
+    "audioCredit": "XC1203336 · David Darrell-Lambert · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioSourceUrl": "https://xeno-canto.org/1203336",
+    "audioRecordist": "David Darrell-Lambert",
+    "audioXcid": "XC1203336",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   {
     "id": "bird-42",
@@ -467,8 +521,12 @@ const GUIDE_BIRDS = [
     "plate": "assets/plates/plate-42.jpg",
     "audio": "assets/audio/bird-42.mp3",
     "qrDriveUrl": "",
-    "audioCredit": "Xeno-canto · XC1189226 (CC BY-NC-SA/4.0)",
-    "audioSourceUrl": "https://xeno-canto.org/1189226"
+    "audioCredit": "XC1189226 · Rojin Maharjan · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioSourceUrl": "https://xeno-canto.org/1189226",
+    "audioRecordist": "Rojin Maharjan",
+    "audioXcid": "XC1189226",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   {
     "id": "bird-43",
@@ -505,7 +563,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-43.jpg",
     "plate": "assets/plates/plate-43.jpg",
     "audio": "assets/audio/bird-43.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/16rCU9pUQRnT-TAeyxHvA20gNtA47J6sJ?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/16rCU9pUQRnT-TAeyxHvA20gNtA47J6sJ?usp=drive_link",
+    "audioCredit": "XC1168141 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1168141",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1168141"
   },
   {
     "id": "bird-44",
@@ -542,7 +606,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-44.jpg",
     "plate": "assets/plates/plate-44.jpg",
     "audio": "assets/audio/bird-44.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1J1aZDwlvzj8sacmEgxswKRdxHYH7c_k-?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1J1aZDwlvzj8sacmEgxswKRdxHYH7c_k-?usp=drive_link",
+    "audioCredit": "XC1168755 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1168755",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1168755"
   },
   {
     "id": "bird-45",
@@ -579,7 +649,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-45.jpg",
     "plate": "assets/plates/plate-45.jpg",
     "audio": "assets/audio/bird-45.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1GytZT0uAFKvMoJrvbkd3CG6Jus96eypt?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1GytZT0uAFKvMoJrvbkd3CG6Jus96eypt?usp=drive_link",
+    "audioCredit": "XC813679 · Peter Boesman · Xeno-canto · CC BY-NC-ND/4.0",
+    "audioRecordist": "Peter Boesman",
+    "audioXcid": "XC813679",
+    "audioLicense": "CC BY-NC-ND/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/813679"
   },
   {
     "id": "bird-46",
@@ -616,7 +692,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-46.jpg",
     "plate": "assets/plates/plate-46.jpg",
     "audio": "assets/audio/bird-46.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1ZN11cm8Lg5iOyg3NKCGhBPqrhc8jRGgx?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1ZN11cm8Lg5iOyg3NKCGhBPqrhc8jRGgx?usp=drive_link",
+    "audioCredit": "XC1154770 · Khristos Nizamis · Xeno-canto · CC BY-NC-ND/4.0",
+    "audioRecordist": "Khristos Nizamis",
+    "audioXcid": "XC1154770",
+    "audioLicense": "CC BY-NC-ND/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1154770"
   },
   {
     "id": "bird-47",
@@ -653,7 +735,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-47.jpg",
     "plate": "assets/plates/plate-47.jpg",
     "audio": "assets/audio/bird-47.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1sGAj39tah7aa_YDYmKbq7NCZjvz6o4l2?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1sGAj39tah7aa_YDYmKbq7NCZjvz6o4l2?usp=drive_link",
+    "audioCredit": "XC1177091 · Sophie REVERDIAU · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Sophie REVERDIAU",
+    "audioXcid": "XC1177091",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1177091"
   },
   {
     "id": "bird-48",
@@ -690,7 +778,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-48.jpg",
     "plate": "assets/plates/plate-48.jpg",
     "audio": "assets/audio/bird-48.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1Cbnj-HQvqx6LgMPHl_BpDWF6alj9YxQy?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1Cbnj-HQvqx6LgMPHl_BpDWF6alj9YxQy?usp=drive_link",
+    "audioCredit": "XC580779 · Albert Lastukhin · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Albert Lastukhin",
+    "audioXcid": "XC580779",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/580779"
   },
   {
     "id": "bird-49",
@@ -727,7 +821,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-49.jpg",
     "plate": "assets/plates/plate-49.jpg",
     "audio": "assets/audio/bird-49.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1DG-XoTPEoNBRzGvo61LvusZ9_VkU2cfI?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1DG-XoTPEoNBRzGvo61LvusZ9_VkU2cfI?usp=drive_link",
+    "audioCredit": "XC1157162 · Teet Sirotkin · Xeno-canto · CC BY-SA/4.0",
+    "audioRecordist": "Teet Sirotkin",
+    "audioXcid": "XC1157162",
+    "audioLicense": "CC BY-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1157162"
   },
   {
     "id": "bird-50",
@@ -764,7 +864,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-50.jpg",
     "plate": "assets/plates/plate-50.jpg",
     "audio": "assets/audio/bird-50.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1y-dA5c5f224bRmxIckWC1MPHz_AExeby?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1y-dA5c5f224bRmxIckWC1MPHz_AExeby?usp=drive_link",
+    "audioCredit": "XC1140522 · Lars Edenius · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Lars Edenius",
+    "audioXcid": "XC1140522",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1140522"
   },
   {
     "id": "bird-51",
@@ -802,8 +908,12 @@ const GUIDE_BIRDS = [
     "plate": "assets/plates/plate-51.jpg",
     "audio": "assets/audio/bird-51.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1Ra9z_eFzhmbebTr0P7cuY1GHBbGig_XU?usp=drive_link",
-    "audioCredit": "Xeno-canto · XC1188797 (CC BY-NC-SA/4.0)",
-    "audioSourceUrl": "https://xeno-canto.org/1188797"
+    "audioCredit": "XC1188797 · JJSUN · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioSourceUrl": "https://xeno-canto.org/1188797",
+    "audioRecordist": "JJSUN",
+    "audioXcid": "XC1188797",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   {
     "id": "bird-52",
@@ -840,7 +950,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-52.jpg",
     "plate": "assets/plates/plate-52.jpg",
     "audio": "assets/audio/bird-52.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1CX5pQGW-7OUxHyiFLTQHza5CETaSNgRa?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1CX5pQGW-7OUxHyiFLTQHza5CETaSNgRa?usp=drive_link",
+    "audioCredit": "XC1168526 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1168526",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1168526"
   },
   {
     "id": "bird-53",
@@ -878,8 +994,12 @@ const GUIDE_BIRDS = [
     "plate": "assets/plates/plate-53.jpg",
     "audio": "assets/audio/bird-53.mp3",
     "qrDriveUrl": "https://drive.google.com/drive/folders/1E-ZCeKIg9JN3RsriKwDMZQfIcaWHWmtZ?usp=drive_link",
-    "audioCredit": "Xeno-canto · XC1201715 (CC BY-NC-SA/4.0)",
-    "audioSourceUrl": "https://xeno-canto.org/1201715"
+    "audioCredit": "XC1201715 · Le Louaver Manuel · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioSourceUrl": "https://xeno-canto.org/1201715",
+    "audioRecordist": "Le Louaver Manuel",
+    "audioXcid": "XC1201715",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   {
     "id": "bird-54",
@@ -916,7 +1036,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-54.jpg",
     "plate": "",
     "audio": "assets/audio/bird-54.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1916GIASJJa6LDtrKsHPQ_zyA4HdhQblv?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1916GIASJJa6LDtrKsHPQ_zyA4HdhQblv?usp=drive_link",
+    "audioCredit": "XC982489 · Sven Normant · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Sven Normant",
+    "audioXcid": "XC982489",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/982489"
   },
   {
     "id": "bird-55",
@@ -953,7 +1079,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-55.jpg",
     "plate": "",
     "audio": "assets/audio/bird-55.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1uy6FEH56PxKnsYkvitnNmiBGAhGRCJGI?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1uy6FEH56PxKnsYkvitnNmiBGAhGRCJGI?usp=drive_link",
+    "audioCredit": "XC1156167 · Julien Birard · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Julien Birard",
+    "audioXcid": "XC1156167",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1156167"
   },
   {
     "id": "bird-56",
@@ -990,7 +1122,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-56.jpg",
     "plate": "assets/plates/plate-56.jpg",
     "audio": "assets/audio/bird-56.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1wmr655ad3W4S_bBbmfpCQNVDHzkWVoRf?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1wmr655ad3W4S_bBbmfpCQNVDHzkWVoRf?usp=drive_link",
+    "audioCredit": "XC1168663 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1168663",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1168663"
   },
   {
     "id": "bird-57",
@@ -1027,7 +1165,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-57.jpg",
     "plate": "assets/plates/plate-57.jpg",
     "audio": "assets/audio/bird-57.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1aMTSObrJxY1etO4X_GgBlUREORm-CcYY?usp=sharing"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1aMTSObrJxY1etO4X_GgBlUREORm-CcYY?usp=sharing",
+    "audioCredit": "XC1168651 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1168651",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1168651"
   },
   {
     "id": "bird-58",
@@ -1064,7 +1208,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-58.jpg",
     "plate": "assets/plates/plate-58.jpg",
     "audio": "assets/audio/bird-58.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1JRqNmqzxbsequoXbbzmpH65UKub-y8oJ?usp=sharing"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1JRqNmqzxbsequoXbbzmpH65UKub-y8oJ?usp=sharing",
+    "audioCredit": "XC976407 · Lars · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Lars",
+    "audioXcid": "XC976407",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/976407"
   },
   {
     "id": "bird-59",
@@ -1101,7 +1251,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-59.jpg",
     "plate": "",
     "audio": "assets/audio/bird-59.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1f5PAoEE-k7VBMt1_qoeKU3fM_xPqkeRR?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1f5PAoEE-k7VBMt1_qoeKU3fM_xPqkeRR?usp=drive_link",
+    "audioCredit": "XC1167409 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1167409",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1167409"
   },
   {
     "id": "bird-60",
@@ -1138,7 +1294,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-60.jpg",
     "plate": "assets/plates/plate-60.jpg",
     "audio": "assets/audio/bird-60.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1UGWzia1eRBM8bvtzbZikUJ1FRgpWvgwh?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1UGWzia1eRBM8bvtzbZikUJ1FRgpWvgwh?usp=drive_link",
+    "audioCredit": "XC1175163 · Xavier Riera · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Xavier Riera",
+    "audioXcid": "XC1175163",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1175163"
   },
   {
     "id": "bird-61",
@@ -1175,7 +1337,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-61.jpg",
     "plate": "assets/plates/plate-61.jpg",
     "audio": "assets/audio/bird-61.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1Fmp73aUb_EyTuy6tsnIwVSLQVydVNDTu?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1Fmp73aUb_EyTuy6tsnIwVSLQVydVNDTu?usp=drive_link",
+    "audioCredit": "XC1167434 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1167434",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1167434"
   },
   {
     "id": "bird-62",
@@ -1212,7 +1380,13 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-62.jpg",
     "plate": "assets/plates/plate-62.jpg",
     "audio": "assets/audio/bird-62.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1m_luuZGwHK1ALVlMC4upg7R2pxqoU_ga?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1m_luuZGwHK1ALVlMC4upg7R2pxqoU_ga?usp=drive_link",
+    "audioCredit": "XC1165832 · Ricardo Hevia · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Ricardo Hevia",
+    "audioXcid": "XC1165832",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1165832"
   },
   {
     "id": "bird-63",
@@ -1249,6 +1423,12 @@ const GUIDE_BIRDS = [
     "photo": "assets/photos/bird-63.jpg",
     "plate": "assets/plates/plate-63.jpg",
     "audio": "assets/audio/bird-63.mp3",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/14W_EHFNpcaPAouEqZmW8B0ulVR-HzKyH?usp=drive_link"
+    "qrDriveUrl": "https://drive.google.com/drive/folders/14W_EHFNpcaPAouEqZmW8B0ulVR-HzKyH?usp=drive_link",
+    "audioCredit": "XC1168559 · Stanislas Wroza · Xeno-canto · CC BY-NC-SA/4.0",
+    "audioRecordist": "Stanislas Wroza",
+    "audioXcid": "XC1168559",
+    "audioLicense": "CC BY-NC-SA/4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "audioSourceUrl": "https://xeno-canto.org/1168559"
   }
 ];
