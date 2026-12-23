@@ -131,7 +131,7 @@
     const elTh = document.getElementById('statThreatCount');
     if (elSp) elSp.textContent = `${GUIDE_BIRDS.length} نوعاً (${GUIDE_BIRDS[0].number}–${GUIDE_BIRDS[GUIDE_BIRDS.length - 1].number})`;
     if (elPl) elPl.textContent = `${platesCount} لوحة متعددة الوضعيات`;
-    if (elAu) elAu.textContent = `${audioCount} تسجيلات MP3`;
+    if (elAu) elAu.textContent = audioCount >= 11 ? `${audioCount} تسجيلاً (MP3)` : `${audioCount} تسجيلات MP3`;
     if (elTh) elTh.textContent = `${threatCount} أنواع (NT / VU)`;
 
     const audioLabel = audioOnlyBtn.querySelector('span');
