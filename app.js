@@ -557,7 +557,12 @@
     modalPrevBtn.disabled = idx <= 0;
     modalNextBtn.disabled = idx >= GUIDE_BIRDS.length - 1;
 
-    copyCitationBtn.textContent = 'نسخ المرجع العلمي';
+    copyCitationBtn.textContent = 'نسخ المرجع';
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    if (copyLinkBtn) copyLinkBtn.textContent = 'نسخ رابط الطائر';
+    if (window.location.hash !== `#${bird.id}`) {
+      history.replaceState(null, '', `#${bird.id}`);
+    }
     speciesModal.classList.add('open');
     speciesModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -578,6 +583,9 @@
     speciesModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     state.activeBird = null;
+    if (/^#bird-\d+$/.test(window.location.hash)) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
   }
 
   modalPrevBtn.addEventListener('click', () => stepModal(-1));
@@ -604,7 +612,7 @@
       copyCitationBtn.textContent = 'تعذر النسخ';
     }
     setTimeout(() => {
-      copyCitationBtn.textContent = 'نسخ المرجع العلمي';
+      copyCitationBtn.textContent = 'نسخ المرجع';
     }, 2200);
   });
 
@@ -800,9 +808,35 @@
     downloadFile('dibba-local-observations.csv', `${headers.join(',')}\n${rows.join('\n')}\n`, 'text/csv;charset=utf-8;');
   });
 
+  /* Direct Bird Link Copy & Hash Deep-Link Routing */
+  const copyLinkBtnEl = document.getElementById('copyLinkBtn');
+  if (copyLinkBtnEl) {
+    copyLinkBtnEl.addEventListener('click', async () => {
+      if (!state.activeBird) return;
+      const directUrl = `${window.location.origin}${window.location.pathname}#${state.activeBird.id}`;
+      try {
+        await navigator.clipboard.writeText(directUrl);
+        copyLinkBtnEl.textContent = 'تم نسخ الرابط';
+      } catch {
+        copyLinkBtnEl.textContent = 'تعذر النسخ';
+      }
+      setTimeout(() => { copyLinkBtnEl.textContent = 'نسخ رابط الطائر'; }, 2200);
+    });
+  }
+
+  function openBirdFromHash() {
+    const hash = window.location.hash.replace(/^#/, '').trim();
+    if (!hash) return;
+    const match = GUIDE_BIRDS.find((b) => b.id === hash || String(b.number) === hash);
+    if (match) openSpeciesModal(match);
+  }
+
+  window.addEventListener('hashchange', openBirdFromHash);
+
   /* Initial Render */
   initMeta();
   renderBirds();
   renderMatrix();
   renderLogs();
+  openBirdFromHash();
 })();
