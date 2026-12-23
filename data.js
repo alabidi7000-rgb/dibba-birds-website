@@ -163,8 +163,10 @@ const GUIDE_BIRDS = [
     "funFact": "لا يكتفي القطقاط أحمر اللغد بإطلاق نداءات التحذير عند اقتراب الخطر؛ بل قد يندفع نحو المتطفلين ويلاحقهم بصخب، دفاعًا عن عشه وفراخه",
     "photo": "assets/photos/bird-34.jpg",
     "plate": "assets/plates/plate-34.jpg",
-    "audio": "",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/12N2_uvohuq2ihwOUnno7-4OKbvFk3WG0?usp=drive_link"
+    "audio": "assets/audio/bird-34.mp3",
+    "qrDriveUrl": "https://drive.google.com/drive/folders/12N2_uvohuq2ihwOUnno7-4OKbvFk3WG0?usp=drive_link",
+    "audioCredit": "Xeno-canto · XC1194218 (CC BY-NC-SA/4.0)",
+    "audioSourceUrl": "https://xeno-canto.org/1194218"
   },
   {
     "id": "bird-35",
@@ -385,8 +387,10 @@ const GUIDE_BIRDS = [
     "funFact": "يُعد القطقاط الذهبي الباسيفيكي من الطيور المهاجرة لمسافات استثنائية؛ إذ تستطيع بعض تجمعاته عبور آلاف الكيلومترات فوق المحيط الهادئ في رحلات طويلة دون التوقف على اليابسة",
     "photo": "assets/photos/bird-40.jpg",
     "plate": "assets/plates/plate-40.jpg",
-    "audio": "",
-    "qrDriveUrl": ""
+    "audio": "assets/audio/bird-40.mp3",
+    "qrDriveUrl": "",
+    "audioCredit": "Xeno-canto · XC1190786 (CC BY-NC-SA/4.0)",
+    "audioSourceUrl": "https://xeno-canto.org/1190786"
   },
   {
     "id": "bird-41",
@@ -422,8 +426,10 @@ const GUIDE_BIRDS = [
     "funFact": "قد يقطع القطقاط الرمادي مسارات هجرة معقدة للغاية؛ فقد كشفت أجهزة التتبع أن بعض الأفراد ال يتبعون طريقاً مستقيمًا بين مناطق الشتاء والتكاثر",
     "photo": "assets/photos/bird-41.jpg",
     "plate": "assets/plates/plate-41.jpg",
-    "audio": "",
-    "qrDriveUrl": ""
+    "audio": "assets/audio/bird-41.mp3",
+    "qrDriveUrl": "",
+    "audioCredit": "Xeno-canto · XC1203336 (CC BY-NC-SA/4.0)",
+    "audioSourceUrl": "https://xeno-canto.org/1203336"
   },
   {
     "id": "bird-42",
@@ -459,8 +465,10 @@ const GUIDE_BIRDS = [
     "funFact": "يتميز الطيطوي الشائع بطيران منخفض فوق سطح الماء، تتخلله ضربات جناح،سريعة ومتقطعة وانزالقات قصيرة وهي طريقة طيران تساعد على التعرف عليه حتى من مسافة بعيدة",
     "photo": "assets/photos/bird-42.jpg",
     "plate": "assets/plates/plate-42.jpg",
-    "audio": "",
-    "qrDriveUrl": ""
+    "audio": "assets/audio/bird-42.mp3",
+    "qrDriveUrl": "",
+    "audioCredit": "Xeno-canto · XC1189226 (CC BY-NC-SA/4.0)",
+    "audioSourceUrl": "https://xeno-canto.org/1189226"
   },
   {
     "id": "bird-43",
@@ -792,8 +800,10 @@ const GUIDE_BIRDS = [
     "funFact": "قد تقطع البقويقة سوداء الذيل مسافات هائلة أثناء الهجرة، مستفيدة من الأراضي الرطبة كمحطات للتزود بالطاقة قبل مواصلة الرحلة",
     "photo": "assets/photos/bird-51.jpg",
     "plate": "assets/plates/plate-51.jpg",
-    "audio": "",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1Ra9z_eFzhmbebTr0P7cuY1GHBbGig_XU?usp=drive_link"
+    "audio": "assets/audio/bird-51.mp3",
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1Ra9z_eFzhmbebTr0P7cuY1GHBbGig_XU?usp=drive_link",
+    "audioCredit": "Xeno-canto · XC1188797 (CC BY-NC-SA/4.0)",
+    "audioSourceUrl": "https://xeno-canto.org/1188797"
   },
   {
     "id": "bird-52",
@@ -866,8 +876,10 @@ const GUIDE_BIRDS = [
     "funFact": "ُي صدر الشنقب الشائع صوتاً غريباً يشبه ثغاء الخروف أثناء عروض التزاوج، لكنه ال يصدر من الحنجرة؛ بل ينتج عن اهتزاز ريش الذيل الخارجي بفعل الهواء أثناء الهبوط الحاد في الطيران",
     "photo": "assets/photos/bird-53.jpg",
     "plate": "assets/plates/plate-53.jpg",
-    "audio": "",
-    "qrDriveUrl": "https://drive.google.com/drive/folders/1E-ZCeKIg9JN3RsriKwDMZQfIcaWHWmtZ?usp=drive_link"
+    "audio": "assets/audio/bird-53.mp3",
+    "qrDriveUrl": "https://drive.google.com/drive/folders/1E-ZCeKIg9JN3RsriKwDMZQfIcaWHWmtZ?usp=drive_link",
+    "audioCredit": "Xeno-canto · XC1201715 (CC BY-NC-SA/4.0)",
+    "audioSourceUrl": "https://xeno-canto.org/1201715"
   },
   {
     "id": "bird-54",

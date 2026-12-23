@@ -2418,3 +2418,16 @@ select.form-control {
     grid-column: span 2;
   }
 }
+
+.audio-credit-line {
+  margin-top: 0.45rem;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  direction: ltr;
+  text-align: right;
+}
+
+.audio-credit-line a {
+  color: var(--accent-khor);
+  text-decoration: underline;
+}

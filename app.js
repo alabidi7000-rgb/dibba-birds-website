@@ -450,6 +450,7 @@
         <audio controls preload="none" src="${escapeHtml(bird.audio)}" class="modal-audio-el">
           متصفحك لا يدعم تشغيل الصوت.
         </audio>
+        ${bird.audioCredit ? `<div class="audio-credit-line">المصدر: ${bird.audioSourceUrl ? `<a href="${escapeHtml(bird.audioSourceUrl)}" target="_blank" rel="noopener">${escapeHtml(bird.audioCredit)}</a>` : escapeHtml(bird.audioCredit)}</div>` : ''}
       `;
     } else {
       const folderLink = bird.qrDriveUrl
