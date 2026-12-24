@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 
 const KB = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/knowledge-index.json'), 'utf8'));
 
@@ -452,9 +452,8 @@ async function enhanceWithGemini(question, grounded, history = []) {
   });
 
   const modelsToTry = [
-    'gemini-2.5-flash-lite',
     'gemini-flash-latest',
-    'gemini-2.5-flash'
+    'gemini-flash-lite-latest'
   ];
 
   const errs = [];
