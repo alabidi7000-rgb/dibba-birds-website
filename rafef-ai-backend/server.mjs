@@ -462,22 +462,37 @@ async function enhanceWithGemini(question, grounded, history = []) {
     parts: [{ text: `${question}\n\n[سياق مرجعي داخلي للنظام — لا تكرره حرفياً بل وظّفه في إجابة طبيعية مفيدة]\n${contextMsg}` }]
   });
 
-  const resp = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sys }] },
-        contents,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
-      })
+  const modelsToTry = [GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
+    .filter((v, i, a) => v && a.indexOf(v) === i);
+
+  let lastErr = '';
+  for (const m of modelsToTry) {
+    try {
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sys }] },
+            contents,
+            generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
+          })
+        }
+      );
+      if (resp.ok) {
+        const data = await resp.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (text) return { text, modelUsed: m };
+      } else {
+        const errBody = await resp.text().catch(() => '');
+        lastErr = `${m}:HTTP_${resp.status}:${errBody.slice(0, 140)}`;
+      }
+    } catch (e) {
+      lastErr = `${m}:NET:${e.message}`;
     }
-  );
-  if (!resp.ok) return null;
-  const data = await resp.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  return text ? text.trim() : null;
+  }
+  return { text: null, error: lastErr };
 }
 
 async function handleImageIdentify(body) {
@@ -631,14 +646,24 @@ const server = http.createServer(async (req, res) => {
         : question;
       const grounded = buildGroundedResponse(retrievalQuery, body.mode || 'auto');
       let llmText = null;
+      let modelUsed = null;
+      let geminiDiagnostic = null;
       try {
-        llmText = await enhanceWithGemini(question, grounded, history);
-      } catch {
-        llmText = null;
+        const gRes = await enhanceWithGemini(question, grounded, history);
+        if (gRes && gRes.text) {
+          llmText = gRes.text;
+          modelUsed = gRes.modelUsed;
+        } else if (gRes && gRes.error) {
+          geminiDiagnostic = gRes.error;
+        }
+      } catch (e) {
+        geminiDiagnostic = e.message;
       }
       sendJson(res, 200, {
         ...grounded,
         aiNarrative: llmText,
+        modelUsed,
+        geminiDiagnostic,
         engineMode: llmText ? 'gemini_rag' : 'grounded_local_rag'
       }, origin);
       return;
