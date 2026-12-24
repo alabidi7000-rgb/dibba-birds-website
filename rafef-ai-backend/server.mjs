@@ -419,35 +419,24 @@ function buildGroundedResponse(question, modeHint) {
 
 async function enhanceWithGemini(question, grounded, history = []) {
   if (!GEMINI_API_KEY) return null;
-  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي المتخصص في الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.
+  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، خبير علمي متقدم في علم الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة، تعمل داخل منصة «رَفيف دِبّا» بسلطنة عُمان.
 
-أسلوبك في الإجابة:
-- أجب بأسلوب محادثة طبيعي، سلس، وعلمي غني بالفائدة (مثل ChatGPT / Gemini) بلغة عربية فصحى واضحة وسهلة الفهم، وليس كمجرد نسخ لبطاقات جافة.
-- افهم سياق المحادثة السابقة بالكامل (فإذا قال المستخدم «معلومات عنها» أو «متى أراها؟» فافهم أنه يقصد الطائر أو الموضوع الذي دار عنه الحديث للتو).
-- اكتب الاسم العلمي باللاتينية والاسم الإنجليزي بجانب الاسم العربي عند ذكر أي نوع.
-- اعتمد أولاً على البيانات الموثّقة من قاعدة بيانات رَفيف دِبّا المرفقة في السياق، ويمكنك إثراء الإجابة بمعلومات علمية عامة دقيقة في علم الطيور وسلوكها وموائلها مع التمييز الصريح بين:
-  1) ما هو مرصود وموثّق في ولاية دبا (ضمن الـ 55 نوعاً الحالية).
-  2) ما هو معروف علمياً بشكل عام عن الطائر أو سلوكه أو بيئته.
-- ممنوع اختلاق مراجع أو أرقام رصد سنوية (سجلات 2023–2026 غير محمّلة بعد).
-- نظّم إجابتك بفقرات واضحة ونقاط مرقّمة أو عناوين فرعية مختصرة عند الحاجة.`;
+أسلوبك ومعرفتك:
+- أجب بأسلوب محادثة طبيعي، غني، ومفيد جداً (مثل ChatGPT وGemini) بلغة عربية فصحى سلسة وواضحة.
+- أنت تملك معرفة علمية واسعة بكل الطيور في العالم وسلطنة عُمان (الجوارح، البوم، الرفراف، الطيور المغردة، الخواضة، البحرية، البلشونات، الهجرة، السلوك، التصوير، البيئة...) — فلا تقتصر إجابتك أبداً على الـ 55 نوعاً الموجودة في الموقع فقط!
+- افهم سياق المحادثة السابقة بالكامل عند أسئلة المتابعة (مثل «معلومات أكثر عنها»، «أين أجدها؟»، «قارن بينهما»).
+- اذكر الاسم العلمي باللاتينية والاسم الإنجليزي بجانب الاسم العربي.
+- عند الحديث عن ولاية دبا: إذا كان النوع ضمن الـ 55 نوعاً الموثّقة في قاعدة بيانات «رَفيف دِبّا» المرفقة، اذكر حالته المحلية الموثّقة؛ وإذا لم يكن مدرجاً بعد في الـ 55 نوعاً، قدّم إجابة علمية شاملة وممتعة عنه بشكل كامل، ثم أضف سطراً واحداً واضحاً أنه لم يُضف بعد إلى قاعدة الـ 55 نوعاً الموثّقة في دبا.
+- ممنوع اختلاق أرقام إحصائية لسنوات رصد 2023–2026 (غير محمّلة بعد).`;
 
   // Build compact species summary for context (all 55 species names + residency so Gemini knows the full Dibba list!)
   const dibbaListSummary = KB.species
     .map((s) => `#${s.number} ${s.nameAr} (${s.scientific}): ${s.residency}`)
     .join(' | ');
 
-  const contextMsg = `السياق الموثّق من قاعدة بيانات رَفيف دِبّا (55 نوعاً حالياً):
-- قائمة الأنواع الموثّقة في دبا: ${dibbaListSummary}
-- أقرب النتائج للسؤال الحالي: ${JSON.stringify({
-    title: grounded.title,
-    localStatus: grounded.localStatus,
-    summary: grounded.summary,
-    details: grounded.details,
-    matchedSpecies: grounded.matchedSpecies.map((s) => `${s.nameAr} (${s.scientific})`)
-  })}`;
+  const contextMsg = `قاعدة بيانات رَفيف دِبّا المحلية (55 نوعاً موثّقاً حتى الآن): ${dibbaListSummary}`;
 
   const contents = [];
-  // Inject prior conversation turns (last 8 messages max)
   if (Array.isArray(history)) {
     for (const turn of history.slice(-8)) {
       if (!turn || !turn.text) continue;
@@ -459,16 +448,14 @@ async function enhanceWithGemini(question, grounded, history = []) {
   }
   contents.push({
     role: 'user',
-    parts: [{ text: `${question}\n\n[سياق مرجعي داخلي للنظام — لا تكرره حرفياً بل وظّفه في إجابة طبيعية مفيدة]\n${contextMsg}` }]
+    parts: [{ text: `${question}\n\n[مرجع داخلي للأنواع الموثّقة محلياً في دبا فقط — أجب بحرية علمية كاملة عن سؤال المستخدم ولا تتقيّد بهذه القائمة إذا كان السؤال أوسع]\n${contextMsg}` }]
   });
 
   const modelsToTry = [
-    GEMINI_MODEL,
-    'gemini-2.5-flash',
+    'gemini-flash-latest',
     'gemini-2.5-flash-lite',
-    'gemini-2.0-flash',
-    'gemini-2.0-flash-lite',
-    'gemini-flash-latest'
+    'gemini-2.5-flash',
+    'gemini-2.0-flash'
   ].filter((v, i, a) => v && a.indexOf(v) === i);
 
   let lastErr = '';
