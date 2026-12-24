@@ -604,7 +604,14 @@
     const dietSec = document.getElementById('modalDietSection');
     const dietContainer = document.getElementById('modalDiet');
     if (bird.diet) {
-      const matched = dietRegistry.filter((item) => bird.diet.includes(item.key));
+      let remDiet = bird.diet;
+      const matched = [];
+      dietRegistry.forEach((item) => {
+        if (remDiet.includes(item.key)) {
+          matched.push(item);
+          remDiet = remDiet.replaceAll(item.key, '');
+        }
+      });
       if (matched.length) {
         dietContainer.innerHTML = matched.map((item) => `
           <div class="diet-icon-card">
