@@ -462,8 +462,14 @@ async function enhanceWithGemini(question, grounded, history = []) {
     parts: [{ text: `${question}\n\n[سياق مرجعي داخلي للنظام — لا تكرره حرفياً بل وظّفه في إجابة طبيعية مفيدة]\n${contextMsg}` }]
   });
 
-  const modelsToTry = [GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
-    .filter((v, i, a) => v && a.indexOf(v) === i);
+  const modelsToTry = [
+    GEMINI_MODEL,
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash',
+    'gemini-2.0-flash-lite',
+    'gemini-flash-latest'
+  ].filter((v, i, a) => v && a.indexOf(v) === i);
 
   let lastErr = '';
   for (const m of modelsToTry) {
