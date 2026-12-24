@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/rafef?route=$1" }
+  ],
+  "functions": {
+    "api/rafef.js": {
+      "maxDuration": 30,
+      "includeFiles": "knowledge/knowledge-index.json"
+    }
+  }
+}
