@@ -292,21 +292,37 @@ async function enhanceWithGemini(question, grounded, history, apiKey, model) {
     parts: [{ text: `${question}\n\n[سياق مرجعي داخلي للنظام — وظّفه في إجابة طبيعية مفيدة]\n${contextMsg}` }]
   });
 
-  const resp = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sys }] },
-        contents,
-        generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
-      })
+  const modelsToTry = [model, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
+    .filter((v, i, a) => v && a.indexOf(v) === i);
+
+  let lastErr = '';
+  for (const m of modelsToTry) {
+    try {
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sys }] },
+            contents,
+            generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
+          })
+        }
+      );
+      if (resp.ok) {
+        const data = await resp.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (text) return { text, modelUsed: m };
+      } else {
+        const errBody = await resp.text().catch(() => '');
+        lastErr = `${m}:HTTP_${resp.status}:${errBody.slice(0, 140)}`;
+      }
+    } catch (e) {
+      lastErr = `${m}:NET:${e.message}`;
     }
-  );
-  if (!resp.ok) return null;
-  const data = await resp.json();
-  return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+  }
+  return { text: null, error: lastErr };
 }
 
 module.exports = async function handler(req, res) {
@@ -364,14 +380,24 @@ module.exports = async function handler(req, res) {
         : question;
       const grounded = buildGroundedResponse(retrievalQuery, body.mode || 'auto');
       let aiNarrative = null;
+      let modelUsed = null;
+      let geminiDiagnostic = null;
       try {
-        aiNarrative = await enhanceWithGemini(question, grounded, history, GEMINI_API_KEY, GEMINI_MODEL);
-      } catch {
-        aiNarrative = null;
+        const gRes = await enhanceWithGemini(question, grounded, history, GEMINI_API_KEY, GEMINI_MODEL);
+        if (gRes && gRes.text) {
+          aiNarrative = gRes.text;
+          modelUsed = gRes.modelUsed;
+        } else if (gRes && gRes.error) {
+          geminiDiagnostic = gRes.error;
+        }
+      } catch (e) {
+        geminiDiagnostic = e.message;
       }
       res.status(200).json({
         ...grounded,
         aiNarrative,
+        modelUsed,
+        geminiDiagnostic,
         engineMode: aiNarrative ? 'gemini_rag' : 'grounded_local_rag'
       });
       return;
