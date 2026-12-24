@@ -462,7 +462,7 @@ async function enhanceWithGemini(question, grounded, history = []) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const resp = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
