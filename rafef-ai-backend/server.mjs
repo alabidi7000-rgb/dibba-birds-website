@@ -452,40 +452,47 @@ async function enhanceWithGemini(question, grounded, history = []) {
   });
 
   const modelsToTry = [
-    'gemini-flash-latest',
     'gemini-2.5-flash-lite',
-    'gemini-2.5-flash',
-    'gemini-2.0-flash'
-  ].filter((v, i, a) => v && a.indexOf(v) === i);
+    'gemini-flash-latest',
+    'gemini-2.5-flash'
+  ];
 
-  let lastErr = '';
+  const errs = [];
   for (const m of modelsToTry) {
-    try {
-      const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sys }] },
-            contents,
-            generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
-          })
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sys }] },
+              contents,
+              generationConfig: { temperature: 0.35, maxOutputTokens: 1400 }
+            })
+          }
+        );
+        if (resp.ok) {
+          const data = await resp.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (text) return { text, modelUsed: m };
+        } else {
+          const errBody = await resp.text().catch(() => '');
+          errs.push(`${m}#${attempt + 1}:HTTP_${resp.status}:${errBody.slice(0, 90)}`);
+          if (resp.status === 503 && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 700));
+            continue;
+          }
+          break;
         }
-      );
-      if (resp.ok) {
-        const data = await resp.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (text) return { text, modelUsed: m };
-      } else {
-        const errBody = await resp.text().catch(() => '');
-        lastErr = `${m}:HTTP_${resp.status}:${errBody.slice(0, 140)}`;
+      } catch (e) {
+        errs.push(`${m}:NET:${e.message}`);
+        break;
       }
-    } catch (e) {
-      lastErr = `${m}:NET:${e.message}`;
     }
   }
-  return { text: null, error: lastErr };
+  return { text: null, error: errs.join(' | ') };
 }
 
 async function handleImageIdentify(body) {
