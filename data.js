@@ -1,7 +1,13 @@
 /**
- * البيانات الحقيقية المستخرجة من: دليل الطيور الخواضة الساحلية (إعداد: علي العبيدي)
- * الصفحات 4–67 · الأنواع رقم 32 إلى 63 (32 نوعاً)
+ * مرصد طيور دبا — سجل البيانات المركزي القابل للتوسّع
+ * الإصدار الحالي: دليل طيور السواحل والأراضي الرطبة بولاية دبا
  * الجهة المشرفة: مركز دبا – إدارة البيئة بمحافظة مسندم
+ * إعداد المادة العلمية: علي العبيدي
+ *
+ * لإضافة مجموعة أنواع جديدة مستقبلاً (مثل: الطيور البحرية، البلشونات، الجوارح، أو حتى النباتات الساحلية):
+ *   1. أضف تعريف المجموعة في مصفوفة SPECIES_GROUPS أدناه.
+ *   2. أضف السجلات في data/ أو في مصفوفة GUIDE_BIRDS مع ضبط الحقل "group" مطابقاً لمعرّف المجموعة.
+ *   3. ستظهر تبويبات المجموعات والعدادات ومصفوفة المواسم تلقائياً في الموقع دون تعديل أي كود!
  *
  * رموز أشهر التواجد (يناير – ديسمبر):
  *   2 = سجل ميداني
@@ -12,6 +18,33 @@
 const MONTHS_AR = [
   'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
   'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+];
+
+/* سجل المجموعات — يظهر شريط التبديل بين المجموعات تلقائياً عند وجود أكثر من مجموعة نشطة */
+const SPECIES_GROUPS = [
+  {
+    id: 'waders',
+    label: 'الطيور الخواضة الساحلية',
+    shortLabel: 'الخواضة الساحلية',
+    category: 'birds',
+    description: 'الأنواع المرتبطة بالخيران والمسطحات المدّية والشواطئ الرملية وتجمعات المياه الضحلة.'
+  }
+  /* أمثلة جاهزة للتفعيل لاحقاً فور توفر بياناتها (لا تظهر في الواجهة ما دامت بلا سجلات):
+  , { id: 'herons', label: 'البلشونات والنُّحام واللقلق', shortLabel: 'البلشونات والنحام', category: 'birds', description: '' }
+  , { id: 'seabirds', label: 'الطيور البحرية والنوارس والخرشنات', shortLabel: 'الطيور البحرية', category: 'birds', description: '' }
+  , { id: 'waterfowl', label: 'البط والأوز والغطاسات', shortLabel: 'الطيور المائية', category: 'birds', description: '' }
+  , { id: 'raptors', label: 'الجوارح الساحلية', shortLabel: 'الجوارح', category: 'birds', description: '' }
+  */
+];
+
+/* سجل رموز الغذاء — أضف أي نوع غذاء جديد هنا ليتفعّل تلقائياً داخل بطاقة كل نوع */
+const DIET_ICONS = [
+  { key: 'الأسماك الصغيرة', label: 'الأسماك الصغيرة', icon: 'assets/diet/fish.png' },
+  { key: 'القشريات', label: 'القشريات', icon: 'assets/diet/crustaceans.png' },
+  { key: 'الحشرات المائية', label: 'الحشرات المائية', icon: 'assets/diet/water-insects.png' },
+  { key: 'الحشرات الأرضية', label: 'الحشرات الأرضية', icon: 'assets/diet/land-insects.png' },
+  { key: 'الرخويات', label: 'الرخويات', icon: 'assets/diet/mollusks.png' },
+  { key: 'ديدان', label: 'ديدان', icon: 'assets/diet/worms.png' }
 ];
 
 const HABITATS_DATA = {
@@ -46,11 +79,10 @@ const HABITATS_DATA = {
 };
 
 const GUIDE_META = {
+  platformName: 'مرصد طيور دبا',
   title: 'دليل طيور السواحل والأراضي الرطبة بولاية دبا',
   author: 'علي العبيدي',
   authority: 'مركز دبا – إدارة البيئة بمحافظة مسندم',
-  totalSpeciesInPart: 32,
-  rangeLabel: 'الأنواع 32 – 63',
   plannedTotal: 72
 };
 
@@ -96,7 +128,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1176087",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1176087"
+    "audioSourceUrl": "https://xeno-canto.org/1176087",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-33",
@@ -139,7 +173,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1167665",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1167665"
+    "audioSourceUrl": "https://xeno-canto.org/1167665",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-34",
@@ -182,7 +218,9 @@ const GUIDE_BIRDS = [
     "audioRecordist": "Robert Bain",
     "audioXcid": "XC1194218",
     "audioLicense": "CC BY-NC-SA/4.0",
-    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-35",
@@ -225,7 +263,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1149870",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1149870"
+    "audioSourceUrl": "https://xeno-canto.org/1149870",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-36",
@@ -268,7 +308,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC982447",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/982447"
+    "audioSourceUrl": "https://xeno-canto.org/982447",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-37",
@@ -311,7 +353,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1024911",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1024911"
+    "audioSourceUrl": "https://xeno-canto.org/1024911",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-38",
@@ -354,7 +398,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1176868",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1176868"
+    "audioSourceUrl": "https://xeno-canto.org/1176868",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-39",
@@ -397,7 +443,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1099259",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1099259"
+    "audioSourceUrl": "https://xeno-canto.org/1099259",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-40",
@@ -440,7 +488,9 @@ const GUIDE_BIRDS = [
     "audioRecordist": "Indra Kusuma",
     "audioXcid": "XC1190786",
     "audioLicense": "CC BY-NC-SA/4.0",
-    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-41",
@@ -483,7 +533,9 @@ const GUIDE_BIRDS = [
     "audioRecordist": "David Darrell-Lambert",
     "audioXcid": "XC1203336",
     "audioLicense": "CC BY-NC-SA/4.0",
-    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-42",
@@ -526,7 +578,9 @@ const GUIDE_BIRDS = [
     "audioRecordist": "Rojin Maharjan",
     "audioXcid": "XC1189226",
     "audioLicense": "CC BY-NC-SA/4.0",
-    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-43",
@@ -569,7 +623,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1168141",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1168141"
+    "audioSourceUrl": "https://xeno-canto.org/1168141",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-44",
@@ -612,7 +668,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1168755",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1168755"
+    "audioSourceUrl": "https://xeno-canto.org/1168755",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-45",
@@ -655,7 +713,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC813679",
     "audioLicense": "CC BY-NC-ND/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/813679"
+    "audioSourceUrl": "https://xeno-canto.org/813679",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-46",
@@ -698,7 +758,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1154770",
     "audioLicense": "CC BY-NC-ND/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1154770"
+    "audioSourceUrl": "https://xeno-canto.org/1154770",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-47",
@@ -741,7 +803,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1177091",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1177091"
+    "audioSourceUrl": "https://xeno-canto.org/1177091",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-48",
@@ -784,7 +848,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC580779",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/580779"
+    "audioSourceUrl": "https://xeno-canto.org/580779",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-49",
@@ -827,7 +893,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1157162",
     "audioLicense": "CC BY-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1157162"
+    "audioSourceUrl": "https://xeno-canto.org/1157162",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-50",
@@ -870,7 +938,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1140522",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1140522"
+    "audioSourceUrl": "https://xeno-canto.org/1140522",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-51",
@@ -913,7 +983,9 @@ const GUIDE_BIRDS = [
     "audioRecordist": "JJSUN",
     "audioXcid": "XC1188797",
     "audioLicense": "CC BY-NC-SA/4.0",
-    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-52",
@@ -956,7 +1028,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1168526",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1168526"
+    "audioSourceUrl": "https://xeno-canto.org/1168526",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-53",
@@ -999,7 +1073,9 @@ const GUIDE_BIRDS = [
     "audioRecordist": "Le Louaver Manuel",
     "audioXcid": "XC1201715",
     "audioLicense": "CC BY-NC-SA/4.0",
-    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-54",
@@ -1042,7 +1118,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC982489",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/982489"
+    "audioSourceUrl": "https://xeno-canto.org/982489",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-55",
@@ -1085,7 +1163,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1156167",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1156167"
+    "audioSourceUrl": "https://xeno-canto.org/1156167",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-56",
@@ -1128,7 +1208,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1168663",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1168663"
+    "audioSourceUrl": "https://xeno-canto.org/1168663",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-57",
@@ -1171,7 +1253,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1168651",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1168651"
+    "audioSourceUrl": "https://xeno-canto.org/1168651",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-58",
@@ -1214,7 +1298,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC976407",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/976407"
+    "audioSourceUrl": "https://xeno-canto.org/976407",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-59",
@@ -1257,7 +1343,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1167409",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1167409"
+    "audioSourceUrl": "https://xeno-canto.org/1167409",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-60",
@@ -1300,7 +1388,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1175163",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1175163"
+    "audioSourceUrl": "https://xeno-canto.org/1175163",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-61",
@@ -1343,7 +1433,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1167434",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1167434"
+    "audioSourceUrl": "https://xeno-canto.org/1167434",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-62",
@@ -1386,7 +1478,9 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1165832",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1165832"
+    "audioSourceUrl": "https://xeno-canto.org/1165832",
+    "category": "birds",
+    "group": "waders"
   },
   {
     "id": "bird-63",
@@ -1429,6 +1523,12 @@ const GUIDE_BIRDS = [
     "audioXcid": "XC1168559",
     "audioLicense": "CC BY-NC-SA/4.0",
     "audioLicenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "audioSourceUrl": "https://xeno-canto.org/1168559"
+    "audioSourceUrl": "https://xeno-canto.org/1168559",
+    "category": "birds",
+    "group": "waders"
   }
 ];
+
+if (typeof window !== 'undefined' && Array.isArray(window.EXTRA_SPECIES) && window.EXTRA_SPECIES.length) {
+  GUIDE_BIRDS.push(...window.EXTRA_SPECIES);
+}

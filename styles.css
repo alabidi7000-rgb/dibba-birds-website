@@ -2444,3 +2444,54 @@ select.form-control {
   text-decoration: underline;
   font-weight: 500;
 }
+
+/* Scalable Multi-Group Tabs (auto-shown when 2+ groups have records) */
+.group-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.group-tabs[hidden] {
+  display: none;
+}
+
+.group-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg-linen);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.group-tab-btn:hover {
+  border-color: var(--accent-khor);
+  color: var(--accent-khor);
+}
+
+.group-tab-btn.active {
+  background-color: var(--accent-khor);
+  border-color: var(--accent-khor);
+  color: #FFFFFF;
+}
+
+.group-tab-count {
+  font-size: 0.74rem;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background-color: rgba(24, 36, 40, 0.08);
+  color: inherit;
+}
+
+.group-tab-btn.active .group-tab-count {
+  background-color: rgba(255, 255, 255, 0.22);
+}

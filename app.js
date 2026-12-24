@@ -5,6 +5,7 @@
   const PAGE_SIZE = 12;
 
   const state = {
+    groupFilter: 'all',
     statusFilter: 'all',
     familyFilter: 'all',
     iucnFilter: 'all',
@@ -32,6 +33,7 @@
   const habitatDesc = document.getElementById('habitatDesc');
   const habitatRoles = document.getElementById('habitatRoles');
 
+  const groupTabs = document.getElementById('groupTabs');
   const birdSearch = document.getElementById('birdSearch');
   const statusFilters = document.getElementById('statusFilters');
   const familyFilter = document.getElementById('familyFilter');
@@ -119,6 +121,61 @@
     URL.revokeObjectURL(url);
   }
 
+  function getActiveGroups() {
+    const registry = (typeof SPECIES_GROUPS !== 'undefined' && Array.isArray(SPECIES_GROUPS))
+      ? SPECIES_GROUPS
+      : [];
+    const counts = {};
+    GUIDE_BIRDS.forEach((b) => {
+      const gid = b.group || 'default';
+      counts[gid] = (counts[gid] || 0) + 1;
+    });
+    const list = [];
+    const seen = new Set();
+    registry.forEach((g) => {
+      if (counts[g.id]) {
+        seen.add(g.id);
+        list.push({ ...g, count: counts[g.id] });
+      }
+    });
+    Object.keys(counts).forEach((gid) => {
+      if (!seen.has(gid)) {
+        list.push({ id: gid, label: gid, shortLabel: gid, count: counts[gid] });
+      }
+    });
+    return list;
+  }
+
+  function renderGroupTabs() {
+    if (!groupTabs) return;
+    const groups = getActiveGroups();
+    if (groups.length <= 1) {
+      groupTabs.hidden = true;
+      groupTabs.innerHTML = '';
+      return;
+    }
+    groupTabs.hidden = false;
+    groupTabs.innerHTML = [
+      `<button type="button" class="group-tab-btn ${state.groupFilter === 'all' ? 'active' : ''}" data-group="all" role="tab" aria-selected="${state.groupFilter === 'all'}"><span>جميع المجموعات</span><span class="group-tab-count">${GUIDE_BIRDS.length}</span></button>`,
+      ...groups.map((g) => `<button type="button" class="group-tab-btn ${state.groupFilter === g.id ? 'active' : ''}" data-group="${escapeHtml(g.id)}" role="tab" aria-selected="${state.groupFilter === g.id}"><span>${escapeHtml(g.shortLabel || g.label)}</span><span class="group-tab-count">${g.count}</span></button>`)
+    ].join('');
+  }
+
+  function getGroupPool() {
+    if (state.groupFilter === 'all') return GUIDE_BIRDS;
+    return GUIDE_BIRDS.filter((b) => (b.group || 'default') === state.groupFilter);
+  }
+
+  function refreshFamilyOptions() {
+    const pool = getGroupPool();
+    const families = Array.from(new Set(pool.map((b) => b.family))).sort((x, y) => x.localeCompare(y, 'ar'));
+    if (state.familyFilter !== 'all' && !families.includes(state.familyFilter)) {
+      state.familyFilter = 'all';
+    }
+    familyFilter.innerHTML = `<option value="all">جميع الفصائل (${families.length})</option>` +
+      families.map((fam) => `<option value="${escapeHtml(fam)}" ${state.familyFilter === fam ? 'selected' : ''}>${escapeHtml(fam)}</option>`).join('');
+  }
+
   /* Populate Dynamic Stats & Dropdowns */
   function initMeta() {
     const platesCount = GUIDE_BIRDS.filter((b) => Boolean(b.plate)).length;
@@ -129,7 +186,11 @@
     const elPl = document.getElementById('statPlatesCount');
     const elAu = document.getElementById('statAudioCount');
     const elTh = document.getElementById('statThreatCount');
-    if (elSp) elSp.textContent = `${GUIDE_BIRDS.length} نوعاً (${GUIDE_BIRDS[0].number}–${GUIDE_BIRDS[GUIDE_BIRDS.length - 1].number})`;
+    if (elSp) {
+      const nums = GUIDE_BIRDS.map((b) => Number(b.number)).filter((n) => !Number.isNaN(n)).sort((x, y) => x - y);
+      const isContiguous = nums.length > 1 && (nums[nums.length - 1] - nums[0] === nums.length - 1);
+      elSp.textContent = isContiguous ? `${GUIDE_BIRDS.length} نوعاً (${nums[0]}–${nums[nums.length - 1]})` : `${GUIDE_BIRDS.length} نوعاً موثقاً`;
+    }
     if (elPl) elPl.textContent = `${platesCount} لوحة متعددة الوضعيات`;
     if (elAu) elAu.textContent = audioCount >= 11 ? `${audioCount} تسجيلاً (MP3)` : `${audioCount} تسجيلات MP3`;
     if (elTh) elTh.textContent = `${threatCount} أنواع (NT / VU)`;
@@ -137,10 +198,12 @@
     const audioLabel = audioOnlyBtn.querySelector('span');
     if (audioLabel) audioLabel.textContent = `يضم صوتاً (${audioCount})`;
 
-    // Populate families filter
-    const families = Array.from(new Set(GUIDE_BIRDS.map((b) => b.family))).sort((a, b) => a.localeCompare(b, 'ar'));
-    familyFilter.innerHTML = `<option value="all">جميع الفصائل (${families.length})</option>` +
-      families.map((fam) => `<option value="${escapeHtml(fam)}">${escapeHtml(fam)}</option>`).join('');
+    const matrixAllBtn = document.getElementById('matrixAll');
+    if (matrixAllBtn) matrixAllBtn.textContent = `الكل (${GUIDE_BIRDS.length})`;
+
+    // Build dynamic group tabs (auto-hidden when only 1 active group exists)
+    renderGroupTabs();
+    refreshFamilyOptions();
 
     // Populate datalist in observation form
     if (speciesOptionsList) {
@@ -226,6 +289,7 @@
   function getFilteredBirds() {
     const q = state.searchQuery.trim().toLowerCase();
     return GUIDE_BIRDS.filter((bird) => {
+      const matchGroup = state.groupFilter === 'all' || (bird.group || 'default') === state.groupFilter;
       const matchStatus = state.statusFilter === 'all' || bird.statusKey === state.statusFilter;
       const matchFamily = state.familyFilter === 'all' || bird.family === state.familyFilter;
       const matchIucn = state.iucnFilter === 'all' || bird.iucnLevel === state.iucnFilter;
@@ -237,12 +301,13 @@
         bird.scientific.toLowerCase().includes(q) ||
         bird.family.toLowerCase().includes(q) ||
         String(bird.number) === q;
-      return matchStatus && matchFamily && matchIucn && matchAudio && matchQuery;
+      return matchGroup && matchStatus && matchFamily && matchIucn && matchAudio && matchQuery;
     });
   }
 
   function hasActiveFilter() {
-    return state.searchQuery.trim() !== '' ||
+    return state.groupFilter !== 'all' ||
+      state.searchQuery.trim() !== '' ||
       state.statusFilter !== 'all' ||
       state.familyFilter !== 'all' ||
       state.iucnFilter !== 'all' ||
@@ -322,8 +387,11 @@
   }
 
   function resetAllFilters() {
+    state.groupFilter = 'all';
     state.searchQuery = '';
     state.statusFilter = 'all';
+    renderGroupTabs();
+    refreshFamilyOptions();
     state.familyFilter = 'all';
     state.iucnFilter = 'all';
     state.audioOnly = false;
@@ -337,6 +405,19 @@
       b.classList.toggle('active', b.dataset.status === 'all');
     });
     renderBirds();
+  }
+
+  if (groupTabs) {
+    groupTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.group-tab-btn');
+      if (!btn) return;
+      state.groupFilter = btn.dataset.group;
+      state.visibleLimit = PAGE_SIZE;
+      renderGroupTabs();
+      refreshFamilyOptions();
+      renderBirds();
+      renderMatrix();
+    });
   }
 
   birdSearch.addEventListener('input', (e) => {
@@ -505,19 +586,12 @@
     document.getElementById('modalIucn').innerHTML = bird.iucnCode ? renderIucnChip(bird) : escapeHtml(bird.iucnLabel);
     document.getElementById('modalDescription').textContent = bird.description || '—';
 
-    const DIET_ICONS = [
-      { key: 'الأسماك الصغيرة', label: 'الأسماك الصغيرة', icon: 'assets/diet/fish.png' },
-      { key: 'القشريات', label: 'القشريات', icon: 'assets/diet/crustaceans.png' },
-      { key: 'الحشرات المائية', label: 'الحشرات المائية', icon: 'assets/diet/water-insects.png' },
-      { key: 'الحشرات الأرضية', label: 'الحشرات الأرضية', icon: 'assets/diet/land-insects.png' },
-      { key: 'الرخويات', label: 'الرخويات', icon: 'assets/diet/mollusks.png' },
-      { key: 'ديدان', label: 'ديدان', icon: 'assets/diet/worms.png' }
-    ];
+    const dietRegistry = (typeof DIET_ICONS !== 'undefined' && Array.isArray(DIET_ICONS)) ? DIET_ICONS : [];
 
     const dietSec = document.getElementById('modalDietSection');
     const dietContainer = document.getElementById('modalDiet');
     if (bird.diet) {
-      const matched = DIET_ICONS.filter((item) => bird.diet.includes(item.key));
+      const matched = dietRegistry.filter((item) => bird.diet.includes(item.key));
       if (matched.length) {
         dietContainer.innerHTML = matched.map((item) => `
           <div class="diet-icon-card">
@@ -620,10 +694,11 @@
 
   /* Seasonal Presence Matrix */
   function getMatrixRows() {
-    if (state.matrixFilter === 'resident') return GUIDE_BIRDS.filter((b) => b.statusKey === 'resident');
-    if (state.matrixFilter === 'threatened') return GUIDE_BIRDS.filter((b) => b.iucnLevel === 'nt' || b.iucnLevel === 'vu' || b.iucnLevel === 'en');
-    if (state.matrixFilter === 'audio') return GUIDE_BIRDS.filter((b) => Boolean(b.audio));
-    return GUIDE_BIRDS;
+    const pool = getGroupPool();
+    if (state.matrixFilter === 'resident') return pool.filter((b) => b.statusKey === 'resident');
+    if (state.matrixFilter === 'threatened') return pool.filter((b) => b.iucnLevel === 'nt' || b.iucnLevel === 'vu' || b.iucnLevel === 'en');
+    if (state.matrixFilter === 'audio') return pool.filter((b) => Boolean(b.audio));
+    return pool;
   }
 
   function renderMatrix() {
@@ -679,12 +754,12 @@
   /* Export Real 32-Species CSV Dataset */
   downloadSchemaBtn.addEventListener('click', () => {
     const headers = [
-      'Number', 'Name_Arabic', 'Local_Names', 'Name_English', 'Scientific_Name',
+      'Number', 'Category', 'Group', 'Name_Arabic', 'Local_Names', 'Name_English', 'Scientific_Name',
       'Family', 'Length', 'IUCN_Status', 'IUCN_Code', 'Global_Trend',
       'Residency_Status', 'Has_ID_Plate', 'Has_Audio', ...MONTHS_AR, 'QR_Drive_URL'
     ];
     const rows = GUIDE_BIRDS.map((b) => [
-      b.number, b.nameAr, b.altNames, b.nameEn, b.scientific,
+      b.number, b.category || 'birds', b.group || 'waders', b.nameAr, b.altNames, b.nameEn, b.scientific,
       b.family, b.length, b.iucnLabel, b.iucnCode, b.trend,
       b.residency, b.plate ? 'Yes' : 'No', b.audio ? 'Yes' : 'No',
       ...b.months.map((v) => (v === 2 ? 'سجل ميداني' : v === 1 ? 'وجود متوقع' : 'غير محدد')),
@@ -827,6 +902,18 @@
   function openBirdFromHash() {
     const hash = window.location.hash.replace(/^#/, '').trim();
     if (!hash) return;
+    if (hash.startsWith('group=')) {
+      const gid = decodeURIComponent(hash.slice(6));
+      if (getActiveGroups().some((g) => g.id === gid)) {
+        state.groupFilter = gid;
+        renderGroupTabs();
+        refreshFamilyOptions();
+        renderBirds();
+        renderMatrix();
+        document.getElementById('guide')?.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
     const match = GUIDE_BIRDS.find((b) => b.id === hash || String(b.number) === hash);
     if (match) openSpeciesModal(match);
   }
