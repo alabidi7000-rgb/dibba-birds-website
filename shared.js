@@ -17,7 +17,8 @@
     { id: 'articles', label: 'المقالات', href: 'articles.html' },
     { id: 'publications', label: 'الإصدارات', href: 'publications.html' },
     { id: 'sounds', label: 'الأصوات', href: 'sounds.html' },
-    { id: 'habitats', label: 'الموائل', href: 'habitats.html' }
+    { id: 'habitats', label: 'الموائل', href: 'habitats.html' },
+    { id: 'map', label: 'الخرائط', href: 'map.html' }
   ];
 
   function escapeHtml(value) {
