@@ -440,8 +440,8 @@ function buildLocalStatus(localHit, totalSp) {
       };
 }
 
-async function callGeminiMultimodal(promptText, inlineData, apiKey) {
-  const modelsToTry = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+async function callGeminiMultimodal(promptText, inlineData, apiKey, customModels) {
+  const modelsToTry = customModels || ['gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
@@ -449,8 +449,16 @@ async function callGeminiMultimodal(promptText, inlineData, apiKey) {
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 16000);
+      const timer = setTimeout(() => ctrl.abort(), 14000);
       try {
+        const genCfg = {
+          temperature: 0.15,
+          maxOutputTokens: 1100,
+          responseMimeType: 'application/json'
+        };
+        if (/2\.5-flash|flash-latest|flash-lite/.test(m)) {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        }
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
@@ -459,25 +467,22 @@ async function callGeminiMultimodal(promptText, inlineData, apiKey) {
             signal: ctrl.signal,
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: promptText }, { inlineData }] }],
-              generationConfig: {
-                temperature: 0.15,
-                maxOutputTokens: 1100,
-                responseMimeType: 'application/json',
-                thinkingConfig: { thinkingBudget: 0 }
-              }
+              generationConfig: genCfg
             })
           }
         );
-        clearTimeout(timer);
         if (!resp.ok) {
-          errs.push(`${m}:HTTP_${resp.status}`);
+          clearTimeout(timer);
+          const errTxt = await resp.text().catch(() => '');
+          errs.push(`${m}:HTTP_${resp.status}:${errTxt.slice(0, 80)}`);
           if (resp.status === 503 && attempt === 0) {
-            await new Promise((r) => setTimeout(r, 600));
+            await new Promise((r) => setTimeout(r, 500));
             continue;
           }
           break;
         }
         raw = await resp.json();
+        clearTimeout(timer);
         modelUsed = m;
         break;
       } catch (e) {
@@ -511,6 +516,7 @@ module.exports = async function handler(req, res) {
       res.status(200).json({
         service: 'RAFEF DIBBA AI ASSISTANT (رَفيف AI)',
         status: 'ok',
+        buildTag: '20261225-fast-audio',
         speciesCount: KB.species.length,
         comparisonsCount: KB.comparisons.length,
         referencesCount: KB.references.length,
