@@ -599,7 +599,7 @@ async function handleImageIdentify(body) {
 - أعطِ confidencePercent واقعياً (بين 0 و99).
 - اذكر حتى 2 إلى 3 احتمالات بديلة واقعية (alternatives) إذا كانت هناك أنواع قريبة الشكل.`;
 
-  const modelsToTry = ['gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'];
+  const modelsToTry = ['gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.0-flash', 'gemini-flash-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
@@ -607,8 +607,16 @@ async function handleImageIdentify(body) {
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const timer = setTimeout(() => ctrl.abort(), 18000);
       try {
+        const genCfg = {
+          temperature: 0.15,
+          maxOutputTokens: 1100,
+          responseMimeType: 'application/json'
+        };
+        if (m === 'gemini-2.5-flash') {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        }
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
           {
@@ -623,18 +631,14 @@ async function handleImageIdentify(body) {
                   { inlineData: { mimeType, data: imageBase64 } }
                 ]
               }],
-              generationConfig: {
-                temperature: 0.15,
-                maxOutputTokens: 1100,
-                responseMimeType: 'application/json',
-                thinkingConfig: { thinkingBudget: 0 }
-              }
+              generationConfig: genCfg
             })
           }
         );
         if (!resp.ok) {
           clearTimeout(timer);
-          errs.push(`${m}:HTTP_${resp.status}`);
+          const errTxt = await resp.text().catch(() => '');
+          errs.push(`${m}:HTTP_${resp.status}:${errTxt.slice(0, 90)}`);
           if (resp.status === 503 && attempt === 0) {
             await new Promise((r) => setTimeout(r, 500));
             continue;
@@ -655,7 +659,7 @@ async function handleImageIdentify(body) {
   }
 
   if (!raw) {
-    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة الرؤية الحاسوبية حالياً. يرجى المحاولة بعد لحظات.' } };
+    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة الرؤية الحاسوبية حالياً. يرجى المحاولة بعد لحظات.', diagnostics: errs } };
   }
 
   const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
@@ -839,7 +843,7 @@ async function handleAudioIdentify(body) {
 - أعطِ confidencePercent واقعياً (غالباً أقل من التعرف بالصورة إذا كان هناك ضوضاء خلفية).
 - اذكر حتى 2 إلى 3 احتمالات بديلة مشابهة الصوت في alternatives.`;
 
-  const modelsToTry = ['gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'];
+  const modelsToTry = ['gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.0-flash', 'gemini-flash-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
@@ -847,8 +851,16 @@ async function handleAudioIdentify(body) {
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const timer = setTimeout(() => ctrl.abort(), 18000);
       try {
+        const genCfg = {
+          temperature: 0.15,
+          maxOutputTokens: 1100,
+          responseMimeType: 'application/json'
+        };
+        if (m === 'gemini-2.5-flash') {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        }
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
           {
@@ -863,18 +875,14 @@ async function handleAudioIdentify(body) {
                   { inlineData: { mimeType: geminiMime, data: audioBase64 } }
                 ]
               }],
-              generationConfig: {
-                temperature: 0.15,
-                maxOutputTokens: 1100,
-                responseMimeType: 'application/json',
-                thinkingConfig: { thinkingBudget: 0 }
-              }
+              generationConfig: genCfg
             })
           }
         );
         if (!resp.ok) {
           clearTimeout(timer);
-          errs.push(`${m}:HTTP_${resp.status}`);
+          const errTxt = await resp.text().catch(() => '');
+          errs.push(`${m}:HTTP_${resp.status}:${errTxt.slice(0, 90)}`);
           if (resp.status === 503 && attempt === 0) {
             await new Promise((r) => setTimeout(r, 500));
             continue;
@@ -895,7 +903,7 @@ async function handleAudioIdentify(body) {
   }
 
   if (!raw) {
-    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة التحليل الصوتي حالياً. يرجى المحاولة بعد لحظات.' } };
+    return { status: 502, payload: { error: 'تعذر الاتصال بخدمة التحليل الصوتي حالياً. يرجى المحاولة بعد لحظات.', diagnostics: errs } };
   }
 
   const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
