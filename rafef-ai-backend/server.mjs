@@ -599,19 +599,22 @@ async function handleImageIdentify(body) {
 - أعطِ confidencePercent واقعياً (بين 0 و99).
 - اذكر حتى 2 إلى 3 احتمالات بديلة واقعية (alternatives) إذا كانت هناك أنواع قريبة الشكل.`;
 
-  const modelsToTry = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const modelsToTry = ['gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
 
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
             body: JSON.stringify({
               contents: [{
                 role: 'user',
@@ -620,22 +623,30 @@ async function handleImageIdentify(body) {
                   { inlineData: { mimeType, data: imageBase64 } }
                 ]
               }],
-              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+              generationConfig: {
+                temperature: 0.15,
+                maxOutputTokens: 1100,
+                responseMimeType: 'application/json',
+                thinkingConfig: { thinkingBudget: 0 }
+              }
             })
           }
         );
         if (!resp.ok) {
+          clearTimeout(timer);
           errs.push(`${m}:HTTP_${resp.status}`);
           if (resp.status === 503 && attempt === 0) {
-            await new Promise((r) => setTimeout(r, 800));
+            await new Promise((r) => setTimeout(r, 500));
             continue;
           }
           break;
         }
         raw = await resp.json();
+        clearTimeout(timer);
         modelUsed = m;
         break;
       } catch (e) {
+        clearTimeout(timer);
         errs.push(`${m}:${e.message}`);
         break;
       }
@@ -828,19 +839,22 @@ async function handleAudioIdentify(body) {
 - أعطِ confidencePercent واقعياً (غالباً أقل من التعرف بالصورة إذا كان هناك ضوضاء خلفية).
 - اذكر حتى 2 إلى 3 احتمالات بديلة مشابهة الصوت في alternatives.`;
 
-  const modelsToTry = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const modelsToTry = ['gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
 
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
             body: JSON.stringify({
               contents: [{
                 role: 'user',
@@ -849,22 +863,30 @@ async function handleAudioIdentify(body) {
                   { inlineData: { mimeType: geminiMime, data: audioBase64 } }
                 ]
               }],
-              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+              generationConfig: {
+                temperature: 0.15,
+                maxOutputTokens: 1100,
+                responseMimeType: 'application/json',
+                thinkingConfig: { thinkingBudget: 0 }
+              }
             })
           }
         );
         if (!resp.ok) {
+          clearTimeout(timer);
           errs.push(`${m}:HTTP_${resp.status}`);
           if (resp.status === 503 && attempt === 0) {
-            await new Promise((r) => setTimeout(r, 800));
+            await new Promise((r) => setTimeout(r, 500));
             continue;
           }
           break;
         }
         raw = await resp.json();
+        clearTimeout(timer);
         modelUsed = m;
         break;
       } catch (e) {
+        clearTimeout(timer);
         errs.push(`${m}:${e.message}`);
         break;
       }
@@ -930,6 +952,7 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, 200, {
         service: 'RAFEF DIBBA AI ASSISTANT (رَفيف AI)',
         status: 'ok',
+        buildTag: '20261225-fast-audio',
         speciesCount: KB.species.length,
         comparisonsCount: KB.comparisons.length,
         referencesCount: KB.references.length,
@@ -1000,6 +1023,46 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req, 7 * 1024 * 1024);
       const out = await handleAudioIdentify(body);
       sendJson(res, out.status, out.payload, origin);
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/transcribe-audio') {
+      const body = await readJsonBody(req, 5 * 1024 * 1024);
+      const cleanMime = String(body.mimeType || '').split(';')[0].trim().toLowerCase();
+      const mimeMap = {
+        'audio/webm': 'audio/webm', 'audio/mp4': 'audio/mp4', 'audio/m4a': 'audio/mp4',
+        'audio/x-m4a': 'audio/mp4', 'audio/mpeg': 'audio/mp3', 'audio/mp3': 'audio/mp3',
+        'audio/wav': 'audio/wav', 'audio/x-wav': 'audio/wav', 'audio/ogg': 'audio/ogg', 'audio/aac': 'audio/aac'
+      };
+      const geminiMime = mimeMap[cleanMime];
+      if (!body.audioBase64 || !geminiMime || !GEMINI_API_KEY) {
+        sendJson(res, 400, { error: 'صيغة الصوت غير مدعومة.' }, origin);
+        return;
+      }
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: 'حوّل الكلام المسموع إلى نص عربي واضح ودقيق. أجب بصيغة JSON فقط: {"transcript":"..."}' },
+                { inlineData: { mimeType: geminiMime, data: body.audioBase64 } }
+              ]
+            }],
+            generationConfig: { temperature: 0.1, maxOutputTokens: 300, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } }
+          })
+        }
+      );
+      const raw = resp.ok ? await resp.json() : {};
+      let transcript = '';
+      try {
+        const cleaned = (raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        transcript = String(JSON.parse(cleaned).transcript || '').trim();
+      } catch {}
+      sendJson(res, 200, { transcript }, origin);
       return;
     }
 
