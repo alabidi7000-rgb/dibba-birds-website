@@ -747,6 +747,49 @@ module.exports = async function handler(req, res) {
       return;
     }
 
+    if (req.method === 'POST' && route === 'transcribe-audio') {
+      const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+      const { audioBase64, mimeType: rawMime } = body;
+      const cleanMime = String(rawMime || '').split(';')[0].trim().toLowerCase();
+      const mimeMap = {
+        'audio/webm': 'audio/webm',
+        'audio/mp4': 'audio/mp4',
+        'audio/m4a': 'audio/mp4',
+        'audio/x-m4a': 'audio/mp4',
+        'audio/mpeg': 'audio/mp3',
+        'audio/mp3': 'audio/mp3',
+        'audio/wav': 'audio/wav',
+        'audio/x-wav': 'audio/wav',
+        'audio/ogg': 'audio/ogg',
+        'audio/aac': 'audio/aac'
+      };
+      const geminiMime = mimeMap[cleanMime];
+      if (!audioBase64 || !geminiMime) {
+        res.status(400).json({ error: 'صيغة الصوت غير مدعومة.' });
+        return;
+      }
+      if (!GEMINI_API_KEY) {
+        res.status(503).json({ error: 'خدمة تحويل الصوت إلى نص غير مفعّلة حالياً.' });
+        return;
+      }
+      const prompt = 'حوّل الكلام المسموع في هذا التسجيل الصوتي إلى نص عربي واضح ودقيق (أو إنجليزي إن كان المتحدث يتكلم بالإنجليزية). أجب بصيغة JSON فقط بدون markdown: {"transcript":"النص المنطوق فقط بدون أي تعليق أو شرح"}. إذا لم يوجد كلام واضح أعد {"transcript":""}.';
+      const { raw } = await callGeminiMultimodal(prompt, { mimeType: geminiMime, data: audioBase64 }, GEMINI_API_KEY);
+      if (!raw) {
+        res.status(502).json({ error: 'تعذر تحويل الصوت إلى نص حالياً.' });
+        return;
+      }
+      const txt = raw?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      let transcript = '';
+      try {
+        const cleaned = txt.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+        transcript = String(JSON.parse(cleaned).transcript || '').trim();
+      } catch {
+        transcript = '';
+      }
+      res.status(200).json({ transcript });
+      return;
+    }
+
     if (req.method === 'POST' && route === 'analyze-audio') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
       res.status(200).json({
