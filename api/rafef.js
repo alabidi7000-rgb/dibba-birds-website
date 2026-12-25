@@ -441,29 +441,38 @@ function buildLocalStatus(localHit, totalSp) {
 }
 
 async function callGeminiMultimodal(promptText, inlineData, apiKey) {
-  const modelsToTry = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const modelsToTry = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
   let raw = null;
   let modelUsed = null;
   const errs = [];
 
   for (const m of modelsToTry) {
     for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 16000);
       try {
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: promptText }, { inlineData }] }],
-              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+              generationConfig: {
+                temperature: 0.15,
+                maxOutputTokens: 1100,
+                responseMimeType: 'application/json',
+                thinkingConfig: { thinkingBudget: 0 }
+              }
             })
           }
         );
+        clearTimeout(timer);
         if (!resp.ok) {
           errs.push(`${m}:HTTP_${resp.status}`);
           if (resp.status === 503 && attempt === 0) {
-            await new Promise((r) => setTimeout(r, 800));
+            await new Promise((r) => setTimeout(r, 600));
             continue;
           }
           break;
@@ -472,6 +481,7 @@ async function callGeminiMultimodal(promptText, inlineData, apiKey) {
         modelUsed = m;
         break;
       } catch (e) {
+        clearTimeout(timer);
         errs.push(`${m}:${e.message}`);
         break;
       }
