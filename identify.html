@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="رَفيف دِبّا">
+  <meta name="apple-mobile-web-app-title" content="منصة رفيف">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
       </nav>
       <h1 class="page-banner-title">كاشف رَفيف · RAFEF ID</h1>
       <p class="page-banner-lead">
-        أداة التعرّف البصري والصوتي الخاصة بمنصة رَفيف دِبّا — صوّر الطائر أو سجّل صوته مباشرة ليحلّله الذكاء الاصطناعي ويربطه بدليل الـ 76 نوعاً وأصوات Xeno-canto الموثّقة.
+        أداة التعرّف البصري والصوتي الخاصة بمنصة رفيف — صوّر الطائر أو سجّل صوته مباشرة ليحلّله الذكاء الاصطناعي ويربطه بدليل الـ 76 نوعاً وأصوات Xeno-canto الموثّقة.
       </p>
     </div>
   </section>
@@ -194,7 +194,7 @@
         <section id="idLoadingCard" class="id-result-card" style="display:none;text-align:center;padding:2.4rem 1.25rem;">
           <div class="id-spinner" aria-hidden="true"></div>
           <h3 id="idLoadingTitle" style="font-family:var(--font-display);font-size:1.35rem;color:var(--brand-forest);margin:0.85rem 0 0.3rem;">جارٍ تحليل المنقار والريش والعلامات التشخيصية...</h3>
-          <p id="idLoadingSub" style="font-size:0.86rem;color:var(--ink-muted);margin:0;">يتم مطابقة البيانات مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) والمراجع العلمية</p>
+          <p id="idLoadingSub" style="font-size:0.86rem;color:var(--ink-muted);margin:0;">يتم مطابقة البيانات مع قاعدة بيانات منصة رفيف (76 نوعاً) والمراجع العلمية</p>
         </section>
 
         <!-- Result Card -->
@@ -641,8 +641,8 @@
           const refImgHtml = dibbaBird
             ? `
               <figure class="id-photo-box">
-                <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع رَفيف دِبّا" data-id-zoom="${esc(dibbaBird.photo)}" data-id-cap="${esc(dibbaBird.nameAr)} — دليل رَفيف دِبّا" style="cursor:zoom-in;">
-                <figcaption>صورة مرجعية من دليل رَفيف دِبّا (#${dibbaBird.number})</figcaption>
+                <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع منصة رفيف" data-id-zoom="${esc(dibbaBird.photo)}" data-id-cap="${esc(dibbaBird.nameAr)} — دليل منصة رفيف" style="cursor:zoom-in;">
+                <figcaption>صورة مرجعية من دليل منصة رفيف (#${dibbaBird.number})</figcaption>
               </figure>
             `
             : (r.externalPhoto && r.externalPhoto.photoUrl ? `
@@ -671,8 +671,8 @@
               </figure>
               ${dibbaBird ? `
                 <figure class="id-photo-box">
-                  <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع رَفيف دِبّا" data-id-zoom="${esc(dibbaBird.photo)}" data-id-cap="${esc(dibbaBird.nameAr)} — دليل رَفيف دِبّا" style="cursor:zoom-in;">
-                  <figcaption>صورة مرجعية من دليل رَفيف دِبّا (#${dibbaBird.number})</figcaption>
+                  <img src="${esc(dibbaBird.photo)}" alt="${esc(dibbaBird.nameAr)} — مرجع منصة رفيف" data-id-zoom="${esc(dibbaBird.photo)}" data-id-cap="${esc(dibbaBird.nameAr)} — دليل منصة رفيف" style="cursor:zoom-in;">
+                  <figcaption>صورة مرجعية من دليل منصة رفيف (#${dibbaBird.number})</figcaption>
                 </figure>
               ` : (r.externalPhoto && r.externalPhoto.photoUrl ? `
                 <figure class="id-photo-box">
@@ -889,7 +889,7 @@
         if (!currentImage) return;
         analyzeBtn.disabled = true;
         loadingTitle.textContent = 'جارٍ تحليل المنقار والريش والعلامات التشخيصية...';
-        loadingSub.textContent = 'يتم مطابقة الصورة مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) والمراجع العلمية';
+        loadingSub.textContent = 'يتم مطابقة الصورة مع قاعدة بيانات منصة رفيف (76 نوعاً) والمراجع العلمية';
         loadingCard.style.display = 'block';
         resultMount.style.display = 'none';
         try {
@@ -919,7 +919,7 @@
         if (!currentAudio) return;
         analyzeAudioBtn.disabled = true;
         loadingTitle.textContent = 'جارٍ تحليل الترددات والنداءات الصوتية للطائر...';
-        loadingSub.textContent = 'يتم مطابقة الصوت مع قاعدة بيانات رَفيف دِبّا (76 نوعاً) ومكتبة Xeno-canto المرجعية';
+        loadingSub.textContent = 'يتم مطابقة الصوت مع قاعدة بيانات منصة رفيف (76 نوعاً) ومكتبة Xeno-canto المرجعية';
         loadingCard.style.display = 'block';
         resultMount.style.display = 'none';
         try {

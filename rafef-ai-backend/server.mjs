@@ -180,7 +180,7 @@ function computeAnalytics() {
 
   return {
     updatedAt: KB.generatedAt,
-    source: 'قاعدة بيانات رَفيف دِبّا (data.js)',
+    source: 'قاعدة بيانات منصة رفيف (data.js)',
     totalSpecies,
     withPlates,
     withAudio,
@@ -235,7 +235,7 @@ function buildGroundedResponse(question, modeHint) {
       return {
         domain: 'comparison',
         title: matchedComp.title,
-        localStatus: 'مرصود وموثق في دليل رَفيف دِبّا',
+        localStatus: 'مرصود وموثق في دليل منصة رفيف',
         summary: matchedComp.guideText,
         details: [
           `الفروق السريعة من بطاقة «يشبه ماذا؟»: ${matchedComp.summary}`,
@@ -262,8 +262,8 @@ function buildGroundedResponse(question, modeHint) {
       return {
         domain: 'comparison',
         title: `مقارنة علمية: ${a.nameAr} مقابل ${b.nameAr}`,
-        localStatus: 'مقارنة مستخلصة من قاعدة بيانات رَفيف دِبّا',
-        summary: `فيما يلي أبرز الفروق الموثّقة بين ${a.nameAr} (${a.scientific}) و${b.nameAr} (${b.scientific}) وفق بيانات رَفيف دِبّا.`,
+        localStatus: 'مقارنة مستخلصة من قاعدة بيانات منصة رفيف',
+        summary: `فيما يلي أبرز الفروق الموثّقة بين ${a.nameAr} (${a.scientific}) و${b.nameAr} (${b.scientific}) وفق بيانات منصة رفيف.`,
         details: [
           `${a.nameAr}: ${a.description}`,
           `${b.nameAr}: ${b.description}`
@@ -290,7 +290,7 @@ function buildGroundedResponse(question, modeHint) {
   if (domain === 'analytics') {
     const asksYears = /(2023|2024|2025|2026|سنو|سنه|افراد|مشاهد)/.test(qNorm);
     const details = [
-      `إجمالي الأنواع الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا: ${analytics.totalSpecies} نوعاً موزّعة على 3 مجموعات (البلشونات: 10، الخواضة الساحلية: 32، الطيور البحرية والنوارس والخراشن: 13).`,
+      `إجمالي الأنواع الموثّقة حالياً في قاعدة بيانات منصة رفيف: ${analytics.totalSpecies} نوعاً موزّعة على 3 مجموعات (البلشونات: 10، الخواضة الساحلية: 32، الطيور البحرية والنوارس والخراشن: 13).`,
       `الأنواع القريبة أو المعرضة للخطر عالمياً (NT / VU) ضمن القائمة الحالية: ${analytics.threatened.length} أنواع (${analytics.threatened.map((t) => `${t.nameAr} [${t.iucnCode}]`).join('، ')}).`,
       `ملاحظة منهجية: يفرّق النظام بدقة بين «عدد الأنواع» (التنوع النوعي) و«عدد الأفراد» (الوفرة العددية) و«عدد المشاهدات» (تكرار الرصد).`
     ];
@@ -299,9 +299,9 @@ function buildGroundedResponse(question, modeHint) {
     }
     return {
       domain: 'analytics',
-      title: 'تحليل بيانات قاعدة رَفيف دِبّا',
-      localStatus: 'بيانات فعلية من قاعدة رَفيف دِبّا (بدون تقديرات افتراضية)',
-      summary: `تضم قاعدة بيانات رَفيف دِبّا حالياً ${analytics.totalSpecies} نوعاً موثقاً، منها ${analytics.withPlates} لوحة تعرف و${analytics.withAudio} تسجيلاً صوتياً موثقاً.`,
+      title: 'تحليل بيانات قاعدة منصة رفيف',
+      localStatus: 'بيانات فعلية من قاعدة منصة رفيف (بدون تقديرات افتراضية)',
+      summary: `تضم قاعدة بيانات منصة رفيف حالياً ${analytics.totalSpecies} نوعاً موثقاً، منها ${analytics.withPlates} لوحة تعرف و${analytics.withAudio} تسجيلاً صوتياً موثقاً.`,
       details,
       table: {
         headers: ['المجموعة', 'عدد الأنواع الموثّقة'],
@@ -334,7 +334,7 @@ function buildGroundedResponse(question, modeHint) {
       return {
         domain: 'audio',
         title: `التسجيل الصوتي الموثّق: ${sp.nameAr} (${sp.scientific})`,
-        localStatus: 'تسجيل مرجعي موثّق في مكتبة رَفيف دِبّا',
+        localStatus: 'تسجيل مرجعي موثّق في مكتبة منصة رفيف',
         summary: `يتوفر تسجيل صوتي موثّق لـ ${sp.nameAr} في مكتبة الأصوات بمرجع ${sp.audioCredit || 'Xeno-canto'}.`,
         details: [
           `المسجِّل: ${sp.audioRecordist || 'غير محدد'} · الرخصة: ${sp.audioLicense || 'CC'}`,
@@ -347,7 +347,7 @@ function buildGroundedResponse(question, modeHint) {
     }
     return {
       domain: 'audio',
-      title: 'مكتبة الأصوات والنداءات الموثّقة في رَفيف دِبّا',
+      title: 'مكتبة الأصوات والنداءات الموثّقة في منصة رفيف',
       localStatus: '55 تسجيلاً موثّقاً من Xeno-canto',
       summary: 'تضم المنصة 55 تسجيلاً صوتياً موثّقاً ومطابقاً للاسم العلمي لكل نوع، مع كامل بيانات المسجِّلين وتراخيص المشاع الإبداعي.',
       details: [
@@ -365,7 +365,7 @@ function buildGroundedResponse(question, modeHint) {
     return {
       domain: 'educational',
       title: 'المساعد التعليمي والتوعوي — حقائق علمية من طيور دبا',
-      localStatus: 'مادة علمية مبسّطة من دليل رَفيف دِبّا',
+      localStatus: 'مادة علمية مبسّطة من دليل منصة رفيف',
       summary: 'إليك مختارات علمية مبسّطة من سلوك وتكيّفات الطيور الموثّقة في سواحل وأراضي دبا الرطبة:',
       details: sample.map((s) => `${s.nameAr} (${s.scientific}): ${s.funFact || s.description}`),
       matchedSpecies: sample.map((s) => ({ id: s.id, number: s.number, nameAr: s.nameAr, nameEn: s.nameEn, scientific: s.scientific, photo: s.photo })),
@@ -384,7 +384,7 @@ function buildGroundedResponse(question, modeHint) {
     return {
       domain: 'species',
       title: `${sp.nameAr} — ${sp.nameEn} (${sp.scientific})`,
-      localStatus: 'مرصود وموثّق في قاعدة بيانات رَفيف دِبّا',
+      localStatus: 'مرصود وموثّق في قاعدة بيانات منصة رفيف',
       summary: sp.description,
       details: [
         `التصنيف المحلي: ${grp ? grp.label : 'الطيور'} · الفصيلة: ${sp.family} · الطول: ${sp.length}`,
@@ -404,9 +404,9 @@ function buildGroundedResponse(question, modeHint) {
   // 7. Not found in current 55-species database — honest anti-hallucination response!
   return {
     domain: 'general',
-    title: 'نتيجة البحث في قاعدة معرفة رَفيف دِبّا',
+    title: 'نتيجة البحث في قاعدة معرفة منصة رفيف',
     localStatus: 'غير متوفر في قاعدة البيانات الحالية (55 نوعاً)',
-    summary: 'لم يُعثر على تطابق مباشر لهذا الاستعلام ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا (البلشونات 1–10، الخواضة الساحلية 32–63، الطيور البحرية والنوارس والخراشن 64–76).',
+    summary: 'لم يُعثر على تطابق مباشر لهذا الاستعلام ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات منصة رفيف (البلشونات 1–10، الخواضة الساحلية 32–63، الطيور البحرية والنوارس والخراشن 64–76).',
     details: [
       'التزاماً بقواعد الدقة العلمية، لا يُنشئ رَفيف AI سجلات رصد أو معلومات غير موثّقة.',
       'يمكنك تجربة البحث بالاسم العربي أو الإنجليزي أو العلمي (مثل: بلشون الصخر، أبو المغازل، خرشنة متوجة، Ardea cinerea)، أو استعراض المراجع العلمية المعتمدة أدناه للتحقق على مستوى سلطنة عُمان والعالم.'
@@ -419,14 +419,14 @@ function buildGroundedResponse(question, modeHint) {
 
 async function enhanceWithGemini(question, grounded, history = []) {
   if (!GEMINI_API_KEY) return null;
-  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، خبير علمي متقدم في علم الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة، تعمل داخل منصة «رَفيف دِبّا» بسلطنة عُمان.
+  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، خبير علمي متقدم في علم الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة، تعمل داخل منصة «منصة رفيف» بسلطنة عُمان.
 
 أسلوبك ومعرفتك:
 - أجب بأسلوب محادثة طبيعي، غني، ومفيد جداً (مثل ChatGPT وGemini) بلغة عربية فصحى سلسة وواضحة.
 - أنت تملك معرفة علمية واسعة بكل الطيور في العالم وسلطنة عُمان (الجوارح، البوم، الرفراف، الطيور المغردة، الخواضة، البحرية، البلشونات، الهجرة، السلوك، التصوير، البيئة...) — فلا تقتصر إجابتك أبداً على الـ 55 نوعاً الموجودة في الموقع فقط!
 - افهم سياق المحادثة السابقة بالكامل عند أسئلة المتابعة (مثل «معلومات أكثر عنها»، «أين أجدها؟»، «قارن بينهما»).
 - اذكر الاسم العلمي باللاتينية والاسم الإنجليزي بجانب الاسم العربي.
-- عند الحديث عن ولاية دبا: إذا كان النوع ضمن الـ 55 نوعاً الموثّقة في قاعدة بيانات «رَفيف دِبّا» المرفقة، اذكر حالته المحلية الموثّقة؛ وإذا لم يكن مدرجاً بعد في الـ 55 نوعاً، قدّم إجابة علمية شاملة وممتعة عنه بشكل كامل، ثم أضف سطراً واحداً واضحاً أنه لم يُضف بعد إلى قاعدة الـ 55 نوعاً الموثّقة في دبا.
+- عند الحديث عن ولاية دبا: إذا كان النوع ضمن الـ 55 نوعاً الموثّقة في قاعدة بيانات «منصة رفيف» المرفقة، اذكر حالته المحلية الموثّقة؛ وإذا لم يكن مدرجاً بعد في الـ 55 نوعاً، قدّم إجابة علمية شاملة وممتعة عنه بشكل كامل، ثم أضف سطراً واحداً واضحاً أنه لم يُضف بعد إلى قاعدة الـ 55 نوعاً الموثّقة في دبا.
 - ممنوع اختلاق أرقام إحصائية لسنوات رصد 2023–2026 (غير محمّلة بعد).`;
 
   // Build compact species summary for context (all 55 species names + residency so Gemini knows the full Dibba list!)
@@ -434,7 +434,7 @@ async function enhanceWithGemini(question, grounded, history = []) {
     .map((s) => `#${s.number} ${s.nameAr} (${s.scientific}): ${s.residency}`)
     .join(' | ');
 
-  const contextMsg = `قاعدة بيانات رَفيف دِبّا المحلية (55 نوعاً موثّقاً حتى الآن): ${dibbaListSummary}`;
+  const contextMsg = `قاعدة بيانات منصة رفيف المحلية (55 نوعاً موثّقاً حتى الآن): ${dibbaListSummary}`;
 
   const contents = [];
   if (Array.isArray(history)) {
@@ -766,7 +766,7 @@ function buildLocalStatus(localHit, totalSp) {
       }
     : {
         recordedInDibba: false,
-        note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.`
+        note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات منصة رفيف.`
       };
 }
 

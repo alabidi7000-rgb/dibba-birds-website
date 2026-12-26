@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مكتب رَفيف دِبّا الافتراضي | RAFEF DIBBA AI OFFICE</title>
+  <title>مكتب منصة رفيف الافتراضي | RAFEF DIBBA AI OFFICE</title>
   <link rel="icon" type="image/png" href="assets/brand/rafef-dibba-emblem.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -229,13 +229,13 @@
   <main class="office-wrap">
     <section class="office-hero">
       <div class="office-hero-brand">
-        <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار رَفيف دِبّا" />
+        <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار منصة رفيف" />
         <div>
           <div class="office-badge">
             <span class="pulse-live"></span>
             متصل مباشرةً بمحرك Gemini API
           </div>
-          <h1 style="margin:0.35rem 0 0.15rem; font-size:1.35rem;">مكتب رَفيف دِبّا الافتراضي للذكاء الاصطناعي</h1>
+          <h1 style="margin:0.35rem 0 0.15rem; font-size:1.35rem;">مكتب منصة رفيف الافتراضي للذكاء الاصطناعي</h1>
           <div style="font-size:0.84rem; opacity:0.9;">هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</div>
         </div>
       </div>
@@ -248,7 +248,7 @@
     <!-- Panoramic Illustrated Virtual Office with Interactive Desk Hotspots -->
     <section class="office-scene-card">
       <div class="scene-stage">
-        <img src="assets/office/rafef-virtual-office.jpg" alt="مكتب رَفيف دِبّا الافتراضي — الأعضاء على مكاتبهم مع الحواسيب" />
+        <img src="assets/office/rafef-virtual-office.jpg" alt="مكتب منصة رفيف الافتراضي — الأعضاء على مكاتبهم مع الحواسيب" />
         <button class="desk-pin active" style="left:23%; top:58%;" onclick="focusMember('rafef_designer', this)">
           <span class="pulse-live"></span> المصمم البصري
         </button>
@@ -275,12 +275,12 @@
       <div class="panel">
         <h2>غرفة تنسيق جيمناي المباشرة (Gemini Office Coordinator)</h2>
         <div class="quick-pills">
-          <button onclick="sendQuick('اقترح وصفاً علمياً معتمداً ومختصراً لبطاقة #22 البط الخضاري في كتاب رفيف دبا')">صياغة وصف #22 البط الخضاري</button>
-          <button onclick="sendQuick('اقترح وصفاً علمياً معتمداً ومختصراً لبطاقة #23 الحذف الشتوي في كتاب رفيف دبا')">صياغة وصف #23 الحذف الشتوي</button>
+          <button onclick="sendQuick('اقترح وصفاً علمياً معتمداً ومختصراً لبطاقة #22 البط الخضاري في كتاب منصة رفيف')">صياغة وصف #22 البط الخضاري</button>
+          <button onclick="sendQuick('اقترح وصفاً علمياً معتمداً ومختصراً لبطاقة #23 الحذف الشتوي في كتاب منصة رفيف')">صياغة وصف #23 الحذف الشتوي</button>
           <button onclick="sendQuick('اقترح خطة تقسيم العمل بين الكتاب المطبوع في Canva والمنصة الرقمية للأسبوع القادم')">خطة تنسيق الأسبوع القادم</button>
         </div>
         <div id="geminiLog" class="gemini-log">
-          <div class="msg-bubble msg-gemini">مرحباً بك في مكتب رَفيف دِبّا الافتراضي! أنا متصل مباشرةً بمحرك <strong>Gemini</strong> وبقاعدة بيانات الـ 76 طائراً. وجّه أي سؤال أو مهمة للفريق وسأنسّقها فوراً.</div>
+          <div class="msg-bubble msg-gemini">مرحباً بك في مكتب منصة رفيف الافتراضي! أنا متصل مباشرةً بمحرك <strong>Gemini</strong> وبقاعدة بيانات الـ 76 طائراً. وجّه أي سؤال أو مهمة للفريق وسأنسّقها فوراً.</div>
         </div>
         <form class="gemini-form" onsubmit="askGemini(event)">
           <input id="geminiInput" type="text" placeholder="اكتب توجيهاً للفريق أو سؤالاً لـ Gemini..." required />
@@ -369,7 +369,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            question: '[سياق مكتب رَفيف دِبّا الافتراضي] ' + q,
+            question: '[سياق مكتب منصة رفيف الافتراضي] ' + q,
             mode: 'general'
           })
         });

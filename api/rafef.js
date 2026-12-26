@@ -124,7 +124,7 @@ function computeAnalytics() {
 
   return {
     updatedAt: KB.generatedAt,
-    source: 'قاعدة بيانات رَفيف دِبّا (data.js)',
+    source: 'قاعدة بيانات منصة رفيف (data.js)',
     totalSpecies,
     withPlates,
     withAudio,
@@ -164,7 +164,7 @@ function buildGroundedResponse(question, modeHint) {
     return {
       domain: 'comparison',
       title: matchedComp ? matchedComp.title : `مقارنة علمية: ${a.nameAr} مقابل ${b.nameAr}`,
-      localStatus: matchedComp ? 'مرصود وموثق في دليل رَفيف دِبّا' : 'مقارنة مستخلصة من قاعدة بيانات رَفيف دِبّا',
+      localStatus: matchedComp ? 'مرصود وموثق في دليل منصة رفيف' : 'مقارنة مستخلصة من قاعدة بيانات منصة رفيف',
       summary: matchedComp ? matchedComp.guideText : `مقارنة بين ${a.nameAr} (${a.scientific}) و${b.nameAr} (${b.scientific}).`,
       details: [`${a.nameAr}: ${a.description}`, `${b.nameAr}: ${b.description}`],
       table: {
@@ -187,9 +187,9 @@ function buildGroundedResponse(question, modeHint) {
   if (domain === 'analytics') {
     return {
       domain: 'analytics',
-      title: 'تحليل بيانات قاعدة رَفيف دِبّا',
-      localStatus: 'بيانات فعلية من قاعدة رَفيف دِبّا (بدون تقديرات افتراضية)',
-      summary: `تضم قاعدة بيانات رَفيف دِبّا حالياً ${analytics.totalSpecies} نوعاً موثقاً، منها ${analytics.withPlates} لوحة تعرف و${analytics.withAudio} تسجيلاً صوتياً موثقاً.`,
+      title: 'تحليل بيانات قاعدة منصة رفيف',
+      localStatus: 'بيانات فعلية من قاعدة منصة رفيف (بدون تقديرات افتراضية)',
+      summary: `تضم قاعدة بيانات منصة رفيف حالياً ${analytics.totalSpecies} نوعاً موثقاً، منها ${analytics.withPlates} لوحة تعرف و${analytics.withAudio} تسجيلاً صوتياً موثقاً.`,
       details: [
         `توزيع المجموعات: ${analytics.byGroup.map((g) => `${g.label} (${g.count})`).join(' · ')}.`,
         `الأنواع القريبة/المعرضة للخطر (NT/VU): ${analytics.threatened.length} أنواع.`,
@@ -224,7 +224,7 @@ function buildGroundedResponse(question, modeHint) {
     return {
       domain: 'species',
       title: `${sp.nameAr} — ${sp.nameEn} (${sp.scientific})`,
-      localStatus: 'مرصود وموثّق في قاعدة بيانات رَفيف دِبّا',
+      localStatus: 'مرصود وموثّق في قاعدة بيانات منصة رفيف',
       summary: sp.description,
       details: [
         `الفصيلة: ${sp.family} · الطول: ${sp.length} · حالة الحفظ: ${sp.iucnLabel} (${sp.iucnCode})`,
@@ -242,7 +242,7 @@ function buildGroundedResponse(question, modeHint) {
     domain: 'general',
     title: 'رَفيف AI — قاعدة المعرفة',
     localStatus: 'غير متوفر في قاعدة البيانات الحالية (55 نوعاً)',
-    summary: 'لم يُعثر على تطابق مباشر لهذا الاستعلام ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.',
+    summary: 'لم يُعثر على تطابق مباشر لهذا الاستعلام ضمن الأنواع الـ 55 الموثّقة حالياً في قاعدة بيانات منصة رفيف.',
     details: [],
     matchedSpecies: [],
     references: pickRefs(['rafef-dibba-guide', 'oman-birds', 'avilist', 'iucn', 'ebird']),
@@ -252,14 +252,14 @@ function buildGroundedResponse(question, modeHint) {
 
 async function enhanceWithGemini(question, grounded, history, apiKey, model) {
   if (!apiKey) return null;
-  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي لمنصة ومشروع رَفيف دِبّا المتخصص في الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.
-الجهة التابعة لها المنصة: يتبع مشروع رَفيف دِبّا «إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا».
+  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي لمنصة ومشروع منصة رفيف المتخصص في الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.
+الجهة التابعة لها المنصة: يتبع مشروع منصة رفيف «إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا».
 
 أسلوبك في الإجابة:
 - أجب بأسلوب محادثة طبيعي، سلس، وعلمي غني بالفائدة (مثل ChatGPT / Gemini) بلغة عربية فصحى واضحة وسهلة الفهم، وليس كمجرد نسخ لبطاقات جافة.
 - افهم سياق المحادثة السابقة بالكامل (فإذا قال المستخدم «معلومات عنها» أو «متى أراها؟» فافهم أنه يقصد الطائر أو الموضوع الذي دار عنه الحديث للتو).
 - اكتب الاسم العلمي باللاتينية والاسم الإنجليزي بجانب الاسم العربي عند ذكر أي نوع.
-- اعتمد أولاً على البيانات الموثّقة من قاعدة بيانات رَفيف دِبّا المرفقة في السياق، وأثرِ الإجابة بمعلومات علمية دقيقة في علم الطيور وسلوكها وموائلها مع التمييز الصريح بين:
+- اعتمد أولاً على البيانات الموثّقة من قاعدة بيانات منصة رفيف المرفقة في السياق، وأثرِ الإجابة بمعلومات علمية دقيقة في علم الطيور وسلوكها وموائلها مع التمييز الصريح بين:
   1) ما هو مرصود وموثّق في ولاية دبا (ضمن الـ ${KB.species.length} نوعاً الحالية).
   2) ما هو معروف علمياً بشكل عام عن الطائر أو سلوكه أو بيئته.
 - ممنوع اختلاق مراجع أو أرقام رصد سنوية (سجلات 2023–2026 غير محمّلة بعد).
@@ -269,7 +269,7 @@ async function enhanceWithGemini(question, grounded, history, apiKey, model) {
     .map((s) => `#${s.number} ${s.nameAr} (${s.scientific}): ${s.residency}`)
     .join(' | ');
 
-  const contextMsg = `السياق الموثّق من قاعدة بيانات رَفيف دِبّا (${KB.species.length} نوعاً — تابع لإدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا):
+  const contextMsg = `السياق الموثّق من قاعدة بيانات منصة رفيف (${KB.species.length} نوعاً — تابع لإدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا):
 - قائمة الأنواع الموثّقة في دبا: ${dibbaListSummary}
 - أقرب النتائج للسؤال: ${JSON.stringify({
     title: grounded.title,
@@ -436,7 +436,7 @@ function buildLocalStatus(localHit, totalSp) {
       }
     : {
         recordedInDibba: false,
-        note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات رَفيف دِبّا.`
+        note: `النوع المقترح غير مدرج ضمن الأنواع الـ ${totalSp} الموثّقة حالياً في قاعدة بيانات منصة رفيف.`
       };
 }
 

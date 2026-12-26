@@ -1,5 +1,5 @@
 {
-  "office": "مكتب رَفيف دِبّا للذكاء الاصطناعي | RAFEF DIBBA AI OFFICE",
+  "office": "مكتب منصة رفيف للذكاء الاصطناعي | RAFEF DIBBA AI OFFICE",
   "affiliation": "هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا",
   "version": "1.0.0",
   "lastUpdated": "2026-12-26T16:10:00Z",
@@ -115,7 +115,7 @@
         {
           "id": "W2-03",
           "owner": "rafef_web_engineer",
-          "title": "تحديث GUIDE_META (76 نوعاً + رَفيف دِبّا) وتنظيف الـ 25 شائبة OCR اللغوية",
+          "title": "تحديث GUIDE_META (76 نوعاً + منصة رفيف) وتنظيف الـ 25 شائبة OCR اللغوية",
           "status": "todo",
           "priority": "high"
         },
