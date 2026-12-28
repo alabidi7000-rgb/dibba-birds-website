@@ -1,5 +1,5 @@
 /**
- * منصة رفيف | RAFEF DIBBA — المكونات المشتركة للمنصة
+ * منصة رفيف | RAFEF — المكونات المشتركة للمنصة
  * يوفر الرأس الموحد والتذييل الموحد وعارض ملء الشاشة لجميع صفحات المنصة
  * لضمان هوية وتجربة استخدام متكاملة.
  */
@@ -48,13 +48,13 @@
     mount.innerHTML = `
       <header class="site-header" id="siteHeader">
         <div class="container header-inner">
-          <a href="index.html" class="brand" aria-label="منصة رفيف — RAFEF DIBBA">
+          <a href="index.html" class="brand" aria-label="منصة رفيف — RAFEF">
             <span class="brand-mark brand-mark-emblem" aria-hidden="true">
               <img src="assets/brand/rafef-dibba-emblem.png" alt="شعار منصة رفيف">
             </span>
             <span class="brand-text">
               <span class="brand-title">منصة رفيف</span>
-              <span class="brand-sub-latin" dir="ltr"><span class="brand-sub-dot"></span>RAFEF DIBBA<span class="brand-sub-dot"></span></span>
+              <span class="brand-sub-latin" dir="ltr"><span class="brand-sub-dot"></span>RAFEF<span class="brand-sub-dot"></span></span>
             </span>
           </a>
 
@@ -114,7 +114,7 @@
                 <img src="assets/brand/rafef-dibba-white.png" alt="الشعار الرسمي لمنصة رفيف" class="footer-brand-logo">
                 <div class="footer-brand-titles">
                   <div class="footer-brand">منصة رفيف</div>
-                  <div class="footer-brand-latin" dir="ltr">• RAFEF DIBBA •</div>
+                  <div class="footer-brand-latin" dir="ltr">• RAFEF •</div>
                 </div>
               </div>
               <p class="footer-desc">
@@ -153,7 +153,7 @@
           </div>
 
           <div class="footer-bottom">
-            <span>© 2026 منصة رفيف | RAFEF DIBBA — منصة توثيق الطيور والأراضي الرطبة بولاية دبا.</span>
+            <span>© 2026 منصة رفيف | RAFEF — منصة توثيق الطيور والأراضي الرطبة بولاية دبا.</span>
             <span>حقوق التسجيلات الصوتية محفوظة لمساهمي <a href="https://xeno-canto.org" target="_blank" rel="noopener" style="color:#E8C587;text-decoration:underline;">Xeno-canto</a> وفق تراخيص المشاع الإبداعي المبيّنة أسفل كل تسجيل.</span>
           </div>
         </div>

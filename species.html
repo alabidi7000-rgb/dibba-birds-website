@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>بطاقة النوع العلمية | منصة رفيف — RAFEF DIBBA</title>
-  <meta name="description" content="الصفحة العلمية المستقلة للنوع ضمن موسوعة الطيور في منصة رفيف | RAFEF DIBBA.">
+  <title>بطاقة النوع العلمية | منصة رفيف — RAFEF</title>
+  <meta name="description" content="الصفحة العلمية المستقلة للنوع ضمن موسوعة الطيور في منصة رفيف | RAFEF.">
   <meta name="theme-color" content="#0B3A2E">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -63,7 +63,7 @@
         licenseUrl: bird.audioLicenseUrl || ''
       }] : []);
 
-      document.title = `${bird.nameAr} (${bird.scientific}) | منصة رفيف — RAFEF DIBBA`;
+      document.title = `${bird.nameAr} (${bird.scientific}) | منصة رفيف — RAFEF`;
       document.getElementById('spCrumb').textContent = `#${bird.number} · ${bird.nameAr}`;
       document.getElementById('spTitle').textContent = `${bird.nameAr}`;
       document.getElementById('spSubtitle').innerHTML = `<span>${esc(bird.nameEn)}</span> · <em style="font-family:var(--font-latin);font-style:italic;">${esc(bird.scientific)}</em>${bird.altNames ? ` · أسماء بديلة: ${esc(bird.altNames)}` : ''}`;

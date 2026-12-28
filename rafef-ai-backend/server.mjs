@@ -1,7 +1,7 @@
 /**
- * RAFEF DIBBA AI ASSISTANT (رَفيف AI) — Cloud Run Backend API
+ * RAFEF AI ASSISTANT (رَفيف AI) — Cloud Run Backend API
  * Zero-dependency Node.js 22 service:
- * - Grounded Arabic RAG over RAFEF DIBBA verified knowledge-index.json (55 species, 5 comparisons, 5 habitats, 9 references)
+ * - Grounded Arabic RAG over RAFEF verified knowledge-index.json (55 species, 5 comparisons, 5 habitats, 9 references)
  * - Optional Gemini 2.5 Flash LLM & Multimodal Vision when GEMINI_API_KEY is set on server (never exposed to browser)
  * - Real statistical analytics & CSV data endpoints
  * - Rate limiting, CORS allowlist, strict MIME/size validation
@@ -419,7 +419,7 @@ function buildGroundedResponse(question, modeHint) {
 
 async function enhanceWithGemini(question, grounded, history = []) {
   if (!GEMINI_API_KEY) return null;
-  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، خبير علمي متقدم في علم الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة، تعمل داخل منصة «منصة رفيف» بسلطنة عُمان.
+  const sys = `أنت "رَفيف AI | RAFEF AI ASSISTANT"، خبير علمي متقدم في علم الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة، تعمل داخل منصة «منصة رفيف» بسلطنة عُمان.
 
 أسلوبك ومعرفتك:
 - أجب بأسلوب محادثة طبيعي، غني، ومفيد جداً (مثل ChatGPT وGemini) بلغة عربية فصحى سلسة وواضحة.
@@ -958,7 +958,7 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/api/health')) {
       sendJson(res, 200, {
-        service: 'RAFEF DIBBA AI ASSISTANT (رَفيف AI)',
+        service: 'RAFEF AI ASSISTANT (رَفيف AI)',
         status: 'ok',
         buildTag: '20261225-fast-audio',
         speciesCount: KB.species.length,

@@ -1,5 +1,5 @@
 /**
- * رَفيف AI | RAFEF DIBBA AI ASSISTANT — Frontend Controller
+ * رَفيف AI | RAFEF AI ASSISTANT — Frontend Controller
  * Connects securely to the Serverless Backend API (zero API keys in browser).
  * Includes automatic per-device multi-thread conversation memory (localStorage).
  */
