@@ -1,10 +1,10 @@
 /**
- * RAFEF DIBBA AI ASSISTANT (رَفيف AI) — Vercel Serverless API
+ * RAFEF AI ASSISTANT (رَفيف AI) — Vercel Serverless API
  * Zero-dependency Node.js handler serving:
  *   GET  /api/health
  *   GET  /api/analytics
  *   GET  /api/references
- *   POST /api/chat           (Gemini 2.5 Flash + Multi-turn Memory + Verified RAFEF DIBBA RAG)
+ *   POST /api/chat           (Gemini 2.5 Flash + Multi-turn Memory + Verified RAFEF RAG)
  *   POST /api/identify-image (Gemini 2.5 Flash Multimodal Vision + Local DB Cross-check)
  *   POST /api/analyze-audio
  */
@@ -252,7 +252,7 @@ function buildGroundedResponse(question, modeHint) {
 
 async function enhanceWithGemini(question, grounded, history, apiKey, model) {
   if (!apiKey) return null;
-  const sys = `أنت "رَفيف AI | RAFEF DIBBA AI ASSISTANT"، المساعد العلمي الذكي لمنصة ومشروع منصة رفيف المتخصص في الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.
+  const sys = `أنت "رَفيف AI | RAFEF AI ASSISTANT"، المساعد العلمي الذكي لمنصة ومشروع منصة رفيف المتخصص في الطيور والحياة الفطرية والبيئات الساحلية والأراضي الرطبة في ولاية دبا بسلطنة عُمان.
 الجهة التابعة لها المنصة: يتبع مشروع منصة رفيف «إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا».
 
 أسلوبك في الإجابة:
@@ -514,7 +514,7 @@ module.exports = async function handler(req, res) {
   try {
     if (req.method === 'GET' && (!route || route === 'health')) {
       res.status(200).json({
-        service: 'RAFEF DIBBA AI ASSISTANT (رَفيف AI)',
+        service: 'RAFEF AI ASSISTANT (رَفيف AI)',
         status: 'ok',
         buildTag: '20261225-fast-audio',
         speciesCount: KB.species.length,
