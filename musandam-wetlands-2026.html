@@ -3,49 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نتائج الهدف التشغيلي 2026 — مسوحات الطيور بالأراضي الرطبة الساحلية (محافظة مسندم)</title>
-  <meta name="description" content="لوحة تفاعلية تنفيذية لنتائج الهدف التشغيلي 2026 لمسوحات الطيور والحياة الفطرية في الأراضي الرطبة الساحلية بمحافظة مسندم (خور الميناء بدبا، خور قدا، خور نجد) — هيئة البيئة، سلطنة عُمان.">
+  <title>نتائج الهدف التشغيلي 2026 — العرض التفاعلي الإبداعي (محافظة مسندم)</title>
+  <meta name="description" content="عرض تفاعلي إبداعي لنتائج الهدف التشغيلي 2026 لمسوحات الطيور والحياة الفطرية في الأراضي الرطبة الساحلية بمحافظة مسندم — خريطة تفاعلية، رادار موسمي، مخطط 3D، إنفوجرافيك، ومعرض صور ميدانية.">
   <meta property="og:title" content="نتائج الهدف التشغيلي 2026 — مسوحات الأراضي الرطبة بمحافظة مسندم">
-  <meta property="og:description" content="1,985 فرداً · 52 نوعاً · 157 سجل رصد · 24 مسحاً ميدانياً · 165 صورة موثّقة — إنفوجرافيك ومخطط 3D ومعرض صور تفاعلي.">
-  <meta property="og:image" content="https://dibba-birds-website.vercel.app/assets/musandam-2026/photo-01.jpg">
+  <meta property="og:description" content="1,985 فرداً · 52 نوعاً · 157 سجل رصد · 24 مسحاً ميدانياً · 165 صورة — خريطة تفاعلية، رادار موسمي، ومخطط 3D.">
+  <meta property="og:image" content="https://alabidi7000-rgb.github.io/dibba-birds-website/assets/musandam-2026/photo-01.jpg">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#07343B">
+  <meta name="theme-color" content="#05242A">
   <link rel="icon" type="image/png" href="assets/brand/environment-authority-oman.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root, [data-theme="dark"] {
-      --bg: #06252B;
-      --bg-grad: radial-gradient(circle at 82% 10%, rgba(22, 138, 125, 0.34) 0%, transparent 44%),
-                 radial-gradient(circle at 12% 82%, rgba(14, 96, 122, 0.28) 0%, transparent 48%),
-                 linear-gradient(168deg, #0B4F5C 0%, #07343B 50%, #041D21 100%);
-      --card: rgba(255, 255, 255, 0.065);
-      --card-solid: #0A333A;
-      --surface: rgba(4, 24, 28, 0.56);
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #041C21;
+      --bg-grad:
+        radial-gradient(ellipse at 85% 8%, rgba(20, 184, 166, 0.28) 0%, transparent 45%),
+        radial-gradient(ellipse at 10% 85%, rgba(232, 139, 43, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 45%, rgba(14, 116, 144, 0.22) 0%, transparent 55%),
+        linear-gradient(170deg, #093C46 0%, #05252C 52%, #031519 100%);
+      --card: rgba(255, 255, 255, 0.055);
+      --card-hover: rgba(255, 255, 255, 0.09);
+      --card-solid: #082B32;
+      --surface: rgba(3, 21, 25, 0.62);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(45, 212, 191, 0.42);
       --fg: #FFFFFF;
       --muted: rgba(255, 255, 255, 0.72);
-      --primary: #E88B2B;
-      --primary-fg: #FFFFFF;
+      --primary: #F59E0B;
+      --primary-2: #2DD4BF;
+      --primary-fg: #041C21;
       --success: #10B981;
       --warning: #F59E0B;
       --c1: #2DD4BF;
       --c2: #F59E0B;
       --c3: #818CF8;
       --c4: #FB7185;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
     }
     [data-theme="light"] {
-      --bg: #F4F7F6;
-      --bg-grad: linear-gradient(170deg, #EEF5F4 0%, #F7F9F8 55%, #EFF3F2 100%);
-      --card: #FFFFFF;
+      --bg: #F3F8F7;
+      --bg-grad:
+        radial-gradient(ellipse at 85% 8%, rgba(13, 148, 136, 0.12) 0%, transparent 45%),
+        radial-gradient(ellipse at 10% 85%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+        linear-gradient(170deg, #EAF4F2 0%, #F7FAF9 55%, #EDF3F2 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-hover: #FFFFFF;
       --card-solid: #FFFFFF;
-      --surface: #F3F7F6;
-      --border: #D9E5E3;
-      --fg: #0B2D2A;
-      --muted: #4B6663;
-      --primary: #0F6A63;
+      --surface: #F1F6F5;
+      --border: #D5E4E1;
+      --border-strong: #0D9488;
+      --fg: #082926;
+      --muted: #4A6663;
+      --primary: #0F766E;
+      --primary-2: #D97706;
       --primary-fg: #FFFFFF;
       --success: #059669;
       --warning: #D97706;
@@ -53,8 +64,9 @@
       --c2: #D97706;
       --c3: #4F46E5;
       --c4: #E11D48;
-      --shadow: 0 10px 28px rgba(11, 45, 42, 0.07);
+      --shadow: 0 12px 32px rgba(8, 41, 38, 0.08);
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -64,130 +76,217 @@
       color: var(--fg);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 18px 16px 36px; display: flex; flex-direction: column; gap: 16px; }
-    .card {
-      background: var(--card);
+    .container { max-width: 1320px; margin: 0 auto; padding: 18px 16px 42px; display: flex; flex-direction: column; gap: 18px; }
+
+    /* ===== CINEMATIC HERO ===== */
+    .hero {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
+      background: var(--card-solid);
     }
-    .subcard {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('assets/musandam-2026/photo-01.jpg') center 40% / cover no-repeat;
+      opacity: 0.22;
+      filter: saturate(1.15);
+      transform: scale(1.03);
     }
-    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(108deg, rgba(4, 28, 33, 0.55) 0%, rgba(4, 28, 33, 0.88) 58%, rgba(4, 28, 33, 0.96) 100%);
+    }
+    [data-theme="light"] .hero-overlay {
+      background: linear-gradient(108deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.92) 58%, rgba(255,255,255,0.97) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; padding: 24px 24px 18px; display: flex; flex-direction: column; gap: 16px; }
+    .hero-wave { position: absolute; bottom: -2px; left: 0; right: 0; width: 100%; height: 28px; opacity: 0.18; pointer-events: none; z-index: 1; }
+
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .brand-row { display: flex; align-items: center; gap: 14px; max-width: 760px; }
     .ea-logo-box {
-      width: 58px; height: 58px; border-radius: 14px; background: #FFFFFF;
-      display: flex; align-items: center; justify-content: center; padding: 6px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.18); flex-shrink: 0;
+      width: 64px; height: 64px; border-radius: 16px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; padding: 7px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22); flex-shrink: 0;
     }
     .ea-logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-    .badge.primary { background: rgba(232,139,43,0.18); border-color: rgba(232,139,43,0.45); color: var(--primary); }
-    .badge.success { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.4); color: var(--success); }
-    h1 { margin: 0 0 4px; font-size: clamp(1.15rem, 2.4vw, 1.65rem); line-height: 1.3; }
-    h2 { margin: 0; font-size: 1.02rem; }
+    .badge { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+    .badge.glow { background: rgba(45,212,191,0.16); border-color: rgba(45,212,191,0.45); color: var(--c1); }
+    .badge.gold { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.45); color: var(--c2); }
+    h1 { margin: 0 0 5px; font-size: clamp(1.25rem, 2.7vw, 1.85rem); line-height: 1.28; }
+    h2 { margin: 0; font-size: 1.05rem; }
     h3 { margin: 0; font-size: 0.94rem; }
     .muted { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.6; }
+
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 8px 14px;
-      border-radius: 11px; border: 1px solid var(--border); background: var(--surface);
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
       color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: all 0.18s ease; backdrop-filter: blur(8px);
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
-    .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    .btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 700; }
+    .btn.tour { background: linear-gradient(135deg, var(--c1), #0EA5E9); border: none; color: #041C21; font-weight: 700; box-shadow: 0 6px 20px rgba(45,212,191,0.32); }
+
+    /* ===== STORY SPOTLIGHT BANNER (Guided Tour) ===== */
+    .tour-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(45,212,191,0.16), rgba(245,158,11,0.14));
+      border: 1px solid var(--border-strong);
+      animation: fadeSlide 0.35s ease;
+    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== GLASS CARDS & GRIDS ===== */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px 20px; box-shadow: var(--shadow); backdrop-filter: blur(14px);
+    }
+    .subcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; }
     .filters-bar {
-      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+      padding-top: 14px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .pill {
-      font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 11px;
-      border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
-      color: var(--fg); cursor: pointer; transition: all 0.15s ease;
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--fg); cursor: pointer; transition: all 0.16s ease;
     }
+    .pill:hover { border-color: var(--primary); }
     .pill[data-active="true"], .tab[aria-selected="true"] {
-      background: var(--primary); border-color: var(--primary); color: var(--primary-fg);
+      background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 700;
     }
     select, input[type="search"] {
-      font-family: inherit; font-size: 12.5px; padding: 7px 11px; border-radius: 9px;
+      font-family: inherit; font-size: 12.5px; padding: 7px 11px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--card-solid); color: var(--fg);
     }
+
+    /* ===== ANIMATED KPI STRIP ===== */
     .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    .kpi-val { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
-    .kpi-val.accent { color: var(--primary); }
-    .kpi-val.ok { color: var(--success); }
+    .kpi-card {
+      position: relative; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px 18px; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .kpi-card::after {
+      content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+      background: var(--kpi-accent, var(--c1)); opacity: 0.85;
+    }
+    .kpi-val { font-size: clamp(1.55rem, 2.7vw, 2.15rem); font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
+
+    /* ===== TROPHY RECORD-BREAKERS RIBBON ===== */
+    .trophies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .trophy {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px 14px; display: flex; align-items: flex-start; gap: 11px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .trophy:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .trophy-ico {
+      width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.3);
+    }
+
+    /* ===== TABS ===== */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .tab {
-      font-family: inherit; font-size: 13px; font-weight: 600; padding: 9px 15px; white-space: nowrap;
-      border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--fg);
-      cursor: pointer; transition: all 0.15s ease;
+      font-family: inherit; font-size: 13px; font-weight: 600; padding: 10px 16px; white-space: nowrap;
+      border-radius: 13px; border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; transition: all 0.16s ease;
     }
+    .tab:hover { border-color: var(--primary); }
     .hidden { display: none !important; }
+
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .grid-2-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr); gap: 14px; }
+    .grid-2-1 { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .donut-card { display: flex; align-items: center; gap: 12px; }
-    .bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .canvas-wrap { position: relative; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
-    #canvas3d { width: 100%; height: 440px; display: block; touch-action: none; cursor: grab; }
+    .bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    /* ===== INTERACTIVE MUSANDAM MAP ===== */
+    .map-stage {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 35% 30%, rgba(45,212,191,0.16), rgba(4,28,33,0.92));
+      min-height: 360px;
+    }
+    [data-theme="light"] .map-stage {
+      background: radial-gradient(circle at 35% 30%, rgba(13,148,136,0.15), #E2F1EF);
+    }
+    .hotspot-pulse { animation: pulseRing 2.2s infinite ease-out; transform-origin: center; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .map-pin { cursor: pointer; transition: transform 0.2s ease; }
+    .map-pin:hover { filter: brightness(1.2); }
+
+    /* ===== 3D CANVAS ===== */
+    .canvas-wrap { position: relative; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+    #canvas3d { width: 100%; height: 460px; display: block; touch-action: none; cursor: grab; }
     #canvas3d:active { cursor: grabbing; }
     .tooltip3d {
       position: absolute; top: 14px; right: 14px; pointer-events: none;
-      background: var(--card-solid); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 12px; font-size: 12.5px; box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+      background: var(--card-solid); border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 9px 13px; font-size: 12.5px; box-shadow: 0 10px 26px rgba(0,0,0,0.38);
     }
+
+    /* ===== GALLERY ===== */
     .photo-card {
-      text-align: right; border-radius: 15px; overflow: hidden; border: 1px solid var(--border);
+      text-align: right; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
       background: var(--surface); cursor: pointer; padding: 0; color: var(--fg); font-family: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .photo-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .photo-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-    .photo-meta { padding: 10px 12px; }
+    .photo-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 14px 30px rgba(0,0,0,0.3); }
+    .photo-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .photo-card:hover img { transform: scale(1.04); }
+    .photo-meta { padding: 11px 13px; }
+
     .sp-row {
       width: 100%; text-align: right; padding: 9px 11px; border-radius: 12px; font-family: inherit;
       border: 1px solid transparent; background: transparent; color: var(--fg); cursor: pointer;
     }
     .sp-row:hover { background: var(--surface); }
-    .sp-row.active { background: rgba(232,139,43,0.14); border-color: var(--primary); }
+    .sp-row.active { background: rgba(245,158,11,0.14); border-color: var(--primary); }
+
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: right; }
     th { background: var(--surface); color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
     tr:hover td { background: var(--surface); }
+
     .lightbox {
-      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.82);
+      position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.86); backdrop-filter: blur(6px);
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .lightbox-box {
-      max-width: 820px; width: 100%; background: var(--card-solid); border: 1px solid var(--border);
-      border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      max-width: 860px; width: 100%; background: var(--card-solid); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,0.55);
     }
-    .lightbox-box img { max-height: 70vh; width: 100%; object-fit: contain; background: #000; display: block; }
-    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 12px; }
+    .lightbox-box img { max-height: 68vh; width: 100%; object-fit: contain; background: #000; display: block; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 0 14px; }
+
     @media (max-width: 1024px) {
       .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trophies, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2-1 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .trophies, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       #canvas3d { height: 350px; }
     }
   </style>
@@ -195,179 +294,279 @@
 <body>
   <div class="container">
 
-    <!-- Executive Header -->
-    <header class="card">
-      <div class="header-top">
-        <div class="brand-row">
-          <div class="ea-logo-box">
-            <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
-          </div>
-          <div>
-            <div class="badges">
-              <span class="badge primary">الهدف التشغيلي 2026</span>
-              <span class="badge">هيئة البيئة · إدارة البيئة بمحافظة مسندم</span>
-              <span class="badge success">منجز: 8 أشهر · 24 مسحاً ميدانياً</span>
-            </div>
-            <h1>نتائج مسوحات الطيور والحياة الفطرية في الأراضي الرطبة الساحلية</h1>
-            <p class="muted">بوابة تفاعلية مستقلة لنتائج مسوحات 2026 عبر الأخوار الثلاثة المعتمدة بمحافظة مسندم (خور الميناء بدبا · خور قدا · خور نجد) — إنفوجرافيك، مخطط 3D، وصور ميدانية حقيقية.</p>
-          </div>
-        </div>
-        <div class="actions">
-          <button id="themeBtn" type="button" class="btn">☀️ الوضع الفاتح</button>
-          <button id="copyLinkBtn" type="button" class="btn">🔗 نسخ الرابط للمشاركة</button>
-          <button id="exportCsvBtn" type="button" class="btn">⬇ تصدير CSV</button>
-          <a href="https://drive.google.com/drive/folders/13VC7a-lFjOW1cuYvsDaHLaIlF1vgmkQI" target="_blank" rel="noopener" class="btn primary">📁 مجلد Drive</a>
-        </div>
-      </div>
+    <!-- CINEMATIC EXECUTIVE HERO -->
+    <header class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="var(--c1)" d="M0,42 C240,84 480,0 720,40 C960,80 1200,12 1440,46 L1440,80 L0,80 Z"/></svg>
 
-      <!-- Interactive Global Filters -->
-      <div class="filters-bar">
-        <div class="pill-group">
-          <span class="muted" style="font-weight:600;">الربع:</span>
-          <div id="quarterFilters" class="pill-group">
-            <button data-q="all" data-active="true" class="pill">الكل (2026)</button>
-            <button data-q="0" class="pill">الربع الأول</button>
-            <button data-q="1" class="pill">الربع الثاني</button>
-            <button data-q="2" class="pill">الربع الثالث</button>
+      <div class="hero-inner">
+        <div class="header-top">
+          <div class="brand-row">
+            <div class="ea-logo-box">
+              <img src="assets/brand/environment-authority-oman.png" alt="شعار هيئة البيئة — سلطنة عُمان">
+            </div>
+            <div>
+              <div class="badges">
+                <span class="badge gold">الهدف التشغيلي 2026</span>
+                <span class="badge">هيئة البيئة · إدارة البيئة بمحافظة مسندم</span>
+                <span class="badge glow">✦ عرض تفاعلي إبداعي · 8 أشهر منجزة</span>
+              </div>
+              <h1>مسوحات الطيور والحياة الفطرية في الأراضي الرطبة الساحلية</h1>
+              <p class="muted">تجربة استكشاف تفاعلية لنتائج مسوحات 2026 في محافظة مسندم — خريطة الأخوار الساحلية، رادار الهجرة الموسمي، مجسّم 3D تفاعلي، إنفوجرافيك المؤشرات، ومعرض الصور الميدانية الحقيقية.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="tourBtn" type="button" class="btn tour">▶ جولة العرض التقديمي</button>
+            <button id="themeBtn" type="button" class="btn">☀️ فاتح</button>
+            <button id="copyLinkBtn" type="button" class="btn">🔗 نسخ الرابط</button>
+            <button id="exportCsvBtn" type="button" class="btn">⬇ CSV</button>
+            <a href="https://drive.google.com/drive/folders/13VC7a-lFjOW1cuYvsDaHLaIlF1vgmkQI" target="_blank" rel="noopener" class="btn primary">📁 Drive</a>
           </div>
         </div>
-        <div class="pill-group">
-          <select id="siteFilter" aria-label="تصفية حسب الموقع">
-            <option value="all">جميع الأخوار (3 مواقع)</option>
-            <option value="0">خور الميناء (ولاية دبا)</option>
-            <option value="1">خور قدا (ولاية خصب)</option>
-            <option value="2">خور نجد (ولاية خصب)</option>
-          </select>
-          <select id="periodFilter" aria-label="تصفية حسب الفترة">
-            <option value="all">صباحاً ومساءً</option>
-            <option value="صباحاً">صباحاً فقط</option>
-            <option value="مساءً">مساءً فقط</option>
-          </select>
-          <button id="resetFiltersBtn" type="button" class="pill">إعادة ضبط</button>
+
+        <!-- Guided Presentation Tour Banner -->
+        <div id="tourBanner" class="tour-banner hidden">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="tourStepBadge" class="badge gold">1 / 5</span>
+            <div>
+              <strong id="tourTitle" style="font-size:13.5px;"></strong>
+              <p id="tourDesc" class="muted" style="font-size:12.5px;"></p>
+            </div>
+          </div>
+          <div class="pill-group">
+            <button id="tourPrev" type="button" class="pill">➡️ السابق</button>
+            <button id="tourNext" type="button" class="pill" data-active="true">التالي ⬅️</button>
+            <button id="tourStop" type="button" class="pill">✕ إنهاء</button>
+          </div>
+        </div>
+
+        <!-- Global Interactive Filters -->
+        <div class="filters-bar">
+          <div class="pill-group">
+            <span class="muted" style="font-weight:600;">تصفية حيّة:</span>
+            <div id="quarterFilters" class="pill-group">
+              <button data-q="all" data-active="true" class="pill">الكل (2026)</button>
+              <button data-q="0" class="pill">الربع الأول</button>
+              <button data-q="1" class="pill">الربع الثاني</button>
+              <button data-q="2" class="pill">الربع الثالث</button>
+            </div>
+          </div>
+          <div class="pill-group">
+            <select id="siteFilter" aria-label="الموقع">
+              <option value="all">جميع الأخوار (3 مواقع)</option>
+              <option value="0">خور الميناء (ولاية دبا)</option>
+              <option value="1">خور قدا (ولاية خصب)</option>
+              <option value="2">خور نجد (ولاية خصب)</option>
+            </select>
+            <select id="periodFilter" aria-label="الفترة">
+              <option value="all">صباحاً ومساءً</option>
+              <option value="صباحاً">صباحاً فقط</option>
+              <option value="مساءً">مساءً فقط</option>
+            </select>
+            <button id="resetFiltersBtn" type="button" class="pill">↺ الكل</button>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- 5 Live KPI Cards -->
+    <!-- 5 ANIMATED KPI CARDS -->
     <section class="kpi-grid">
-      <div class="card">
+      <div class="kpi-card" style="--kpi-accent:var(--c2);">
         <div class="muted">إجمالي الأفراد المرصودة</div>
-        <div id="kpiIndividuals" class="kpi-val accent">1,985</div>
+        <div id="kpiIndividuals" class="kpi-val" style="color:var(--c2);">1,985</div>
         <div class="muted">فبراير – سبتمبر 2026</div>
       </div>
-      <div class="card">
+      <div class="kpi-card" style="--kpi-accent:var(--c1);">
         <div class="muted">الأنواع المميزة</div>
-        <div id="kpiSpecies" class="kpi-val">52</div>
-        <div class="muted">الأعلى تنوعاً: خور الميناء (43)</div>
+        <div id="kpiSpecies" class="kpi-val" style="color:var(--c1);">52</div>
+        <div class="muted">الأعلى تنوّعاً: خور الميناء (43)</div>
       </div>
-      <div class="card">
+      <div class="kpi-card" style="--kpi-accent:var(--c3);">
         <div class="muted">سجلات الرصد الموثّقة</div>
         <div id="kpiRecords" class="kpi-val">157</div>
         <div class="muted">استمارة مسندم الموحّدة</div>
       </div>
-      <div class="card">
+      <div class="kpi-card" style="--kpi-accent:var(--success);">
         <div class="muted">المسوحات المكتملة</div>
-        <div id="kpiSurveys" class="kpi-val ok">24</div>
+        <div id="kpiSurveys" class="kpi-val" style="color:var(--success);">24</div>
         <div id="kpiSurveysSub" class="muted">من أصل 36 مسحاً (67%)</div>
       </div>
-      <div class="card">
+      <div class="kpi-card" style="--kpi-accent:var(--c4);">
         <div class="muted">التوثيق الميداني</div>
         <div class="kpi-val">165</div>
-        <div class="muted">صورة + 8 تقارير رسمية</div>
+        <div class="muted">صورة ميدانية + 8 تقارير</div>
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
+    <!-- RECORD-BREAKERS TROPHY RIBBON -->
+    <section class="trophies">
+      <div class="trophy">
+        <div class="trophy-ico">🏆</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700;">أكبر سرب في رصد واحد</div>
+          <div style="font-size:14px;font-weight:700;color:var(--c2);" class="tabular">1,000 غاق سقطري</div>
+          <div class="muted" style="font-size:11.5px;">مايو 2026 · خور قدا (صباحاً)</div>
+        </div>
+      </div>
+      <div class="trophy">
+        <div class="trophy-ico" style="background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.35);">🌿</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700;">أغنى شهر بالتنوع الأحيائي</div>
+          <div style="font-size:14px;font-weight:700;color:var(--c1);" class="tabular">26 نوعاً في سبتمبر</div>
+          <div class="muted" style="font-size:11.5px;">ذروة وصول طيور هجرة الخريف</div>
+        </div>
+      </div>
+      <div class="trophy">
+        <div class="trophy-ico" style="background:rgba(129,140,248,0.16);border-color:rgba(129,140,248,0.35);">🏝</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700;">أعلى خور في التنوع</div>
+          <div style="font-size:14px;font-weight:700;color:var(--c3);" class="tabular">خور الميناء (43 نوعاً)</div>
+          <div class="muted" style="font-size:11.5px;">82.7% من إجمالي أنواع مسندم</div>
+        </div>
+      </div>
+      <div class="trophy">
+        <div class="trophy-ico" style="background:rgba(251,113,133,0.16);border-color:rgba(251,113,133,0.35);">🦅</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700;">رصدات نوعية مميّزة</div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--c4);">عقاب نساري · رفراف · فلروب</div>
+          <div class="muted" style="font-size:11.5px;">إلى جانب أبو ملعقة والخرشنة الملكية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATIVE NAVIGATION TABS -->
     <nav class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="infographic" class="tab">🎨 الإنفوجرافيك والمخططات</button>
-      <button role="tab" aria-selected="false" data-tab="chart3d" class="tab">🧊 المخطط التفاعلي 3D</button>
-      <button role="tab" aria-selected="false" data-tab="photos" class="tab">📸 الصور الميدانية (165)</button>
+      <button role="tab" aria-selected="true" data-tab="story" class="tab">🗺 خريطة الأخوار والرادار الموسمي</button>
+      <button role="tab" aria-selected="false" data-tab="chart3d" class="tab">🧊 المجسّم ثلاثي الأبعاد 3D</button>
+      <button role="tab" aria-selected="false" data-tab="infographic" class="tab">🎨 الإنفوجرافيك والمخططات</button>
+      <button role="tab" aria-selected="false" data-tab="photos" class="tab">📸 المعرض الميداني (165)</button>
       <button role="tab" aria-selected="false" data-tab="species" class="tab">🐦 أكثر الأنواع رصداً</button>
       <button role="tab" aria-selected="false" data-tab="records" class="tab">📋 السجل الكامل (157)</button>
     </nav>
 
-    <!-- TAB 1: INFOGRAPHIC & CHARTS -->
-    <section id="tab-infographic" style="display:flex;flex-direction:column;gap:14px;">
-      <div class="card" style="display:flex;flex-direction:column;gap:16px;">
-        <div class="row-between" style="flex-wrap:wrap;">
-          <div>
-            <h2>إنفوجرافيك مؤشرات الأداء البيئي والتشغيلي (2026)</h2>
-            <p class="muted">مخططات دائرية حيّة تتحدّث فورياً مع الفلاتر أعلاه</p>
+    <!-- TAB 1: INTERACTIVE MUSANDAM COASTAL MAP + POLAR MIGRATION RADAR -->
+    <section id="tab-story" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="grid-2-1">
+        <!-- Interactive Stylized Musandam Map -->
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row-between" style="flex-wrap:wrap;">
+            <div>
+              <h2>🗺 خريطة الأخوار الساحلية التفاعلية — محافظة مسندم</h2>
+              <p class="muted">اضغط على أي نقطة مضيئة في الخريطة لاستكشاف هويته البيئية وأهم أنواعه وصورته الميدانية</p>
+            </div>
+            <span class="badge glow">3 مواقع مسح معتمدة</span>
           </div>
-          <span class="badge">محافظة مسندم · 3 أخوار ساحلية</span>
-        </div>
-        <div id="donutGauges" class="grid-4"></div>
+          <div class="map-stage">
+            <svg viewBox="0 0 680 370" style="width:100%;height:auto;display:block;">
+              <defs>
+                <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#154F52" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#0B2E34" stop-opacity="0.95"/>
+                </linearGradient>
+                <pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="680" height="370" fill="url(#gridPat)"/>
+              <!-- Stylized Musandam Peninsula Silhouette -->
+              <path d="M180,365 L190,290 L165,245 L182,190 L218,145 L242,88 L272,42 L318,28 L352,48 L368,92 L352,132 L386,160 L372,205 L398,258 L380,318 L394,365 Z"
+                    fill="url(#landGrad)" stroke="rgba(45,212,191,0.45)" stroke-width="2"/>
+              <!-- Sea Labels -->
+              <text x="112" y="108" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">مضيق هرمز</text>
+              <text x="530" y="185" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">بحر عُمان</text>
+              <text x="278" y="210" fill="rgba(255,255,255,0.32)" font-size="15" font-weight="700" text-anchor="middle">جبال محافظة مسندم</text>
 
-        <div style="border-top:1px solid var(--border);padding-top:14px;">
-          <div style="font-size:13px;font-weight:700;margin-bottom:10px;">مسار النبض الموسمي للطيور في مسندم خلال 2026:</div>
-          <div class="grid-3">
-            <div class="subcard">
-              <div class="row-between" style="margin-bottom:6px;">
-                <strong style="color:var(--c1);font-size:13px;">❄ الربع الأول (فبراير – مارس)</strong>
-                <strong class="tabular" style="font-size:12.5px;">196 فرداً</strong>
-              </div>
-              <p class="muted">حضور شتوي مستقر للنوارس والخواضات (نورس السهوب، النورس أسود الرأس، أبو ملعقة) بحرارة معتدلة 18°–27°م.</p>
-            </div>
-            <div class="subcard">
-              <div class="row-between" style="margin-bottom:6px;">
-                <strong style="color:var(--c2);font-size:13px;">☀ الربع الثاني (أبريل – يونيو)</strong>
-                <strong class="tabular" style="font-size:12.5px;">1,430 فرداً</strong>
-              </div>
-              <p class="muted">ذروة الوفرة العددية السنوية في مايو (1,199 فرداً) بفضل سرب الغاق السقطري (1,000) والخرشنة بيضاء الخد (150) في خور قدا.</p>
-            </div>
-            <div class="subcard">
-              <div class="row-between" style="margin-bottom:6px;">
-                <strong style="color:var(--c3);font-size:13px;">🍂 الربع الثالث (يوليو – سبتمبر)</strong>
-                <strong class="tabular" style="font-size:12.5px;">359 فرداً</strong>
-              </div>
-              <p class="muted">ذروة التنوع الأحيائي في سبتمبر (26 نوعاً في شهر واحد) مع وصول المهاجرات الخريفية (الرفراف، الفلروب، البقويقة، الخرشنة المتوجة).</p>
-            </div>
+              <!-- Connecting Coastal Route Line -->
+              <path d="M242,108 Q325,135 352,152 T388,282" fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65"/>
+
+              <!-- Hotspot 1: Khor Qada (Khasab) -->
+              <g class="map-pin" data-mapsite="1" transform="translate(242,108)">
+                <circle r="22" fill="var(--c2)" opacity="0.25" class="hotspot-pulse"/>
+                <circle r="11" fill="var(--c2)" stroke="#fff" stroke-width="2.5"/>
+                <rect x="-126" y="-20" width="110" height="40" rx="10" fill="rgba(4,28,33,0.88)" stroke="var(--c2)" stroke-width="1.2"/>
+                <text x="-71" y="-3" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">خور قدا</text>
+                <text x="-71" y="13" fill="var(--c2)" font-size="11" font-weight="600" text-anchor="middle">1,372 فرداً · 17 نوعاً</text>
+              </g>
+
+              <!-- Hotspot 2: Khawr Najd (Khasab) -->
+              <g class="map-pin" data-mapsite="2" transform="translate(352,152)">
+                <circle r="20" fill="var(--c3)" opacity="0.25" class="hotspot-pulse"/>
+                <circle r="10" fill="var(--c3)" stroke="#fff" stroke-width="2.5"/>
+                <rect x="18" y="-20" width="118" height="40" rx="10" fill="rgba(4,28,33,0.88)" stroke="var(--c3)" stroke-width="1.2"/>
+                <text x="77" y="-3" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">خور نجد</text>
+                <text x="77" y="13" fill="var(--c3)" font-size="11" font-weight="600" text-anchor="middle">211 فرداً · 13 نوعاً</text>
+              </g>
+
+              <!-- Hotspot 3: Khor Al Mina (Dibba) -->
+              <g class="map-pin" data-mapsite="0" transform="translate(388,282)">
+                <circle r="24" fill="var(--c1)" opacity="0.28" class="hotspot-pulse"/>
+                <circle r="12" fill="var(--c1)" stroke="#fff" stroke-width="2.5"/>
+                <rect x="20" y="-22" width="136" height="44" rx="10" fill="rgba(4,28,33,0.9)" stroke="var(--c1)" stroke-width="1.4"/>
+                <text x="88" y="-4" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">خور الميناء (دبا)</text>
+                <text x="88" y="13" fill="var(--c1)" font-size="11" font-weight="600" text-anchor="middle">43 نوعاً · 402 فرداً</text>
+              </g>
+            </svg>
           </div>
         </div>
+
+        <!-- Dynamic Site Spotlight Card -->
+        <div id="mapSiteCard" class="card" style="display:flex;flex-direction:column;gap:12px;"></div>
       </div>
 
+      <!-- POLAR SEASONAL MIGRATION RADAR + QUICK INSIGHTS -->
       <div class="grid-2-1">
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
           <div class="row-between" style="flex-wrap:wrap;">
             <div>
-              <h2>المخطط البياني الشهري (فبراير – سبتمبر 2026)</h2>
-              <p class="muted">اضغط على أي عمود لعرض تفاصيل الشهر</p>
+              <h2>🧭 رادار الهجرة والتنوّع الموسمي (فبراير – سبتمبر 2026)</h2>
+              <p class="muted">مخطط قطبي إبداعي يكشف تباين ذروة التنوع الأحيائي (سبتمبر) عن ذروة الوفرة العددية (مايو)</p>
             </div>
             <div class="pill-group">
-              <button data-metric="individuals" data-active="true" class="metric-btn pill">الأفراد</button>
-              <button data-metric="species" class="metric-btn pill">الأنواع</button>
-              <button data-metric="temp" class="metric-btn pill">الحرارة °م</button>
+              <button data-radar="species" data-active="true" class="radar-btn pill">رادار التنوع (الأنواع)</button>
+              <button data-radar="individuals" class="radar-btn pill">رادار الوفرة (الأفراد)</button>
             </div>
           </div>
-          <div id="monthlyChartWrap" style="width:100%;overflow-x:auto;"></div>
-          <div id="monthDetailBanner" class="subcard muted">اضغط على أي شهر في المخطط لعرض إحصائياته التفصيلية هنا.</div>
+          <div id="polarRadarWrap" style="display:flex;justify-content:center;"></div>
         </div>
 
-        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <h2>مقارنة الأخوار الساحلية الثلاثة</h2>
-          <div id="siteComparisonList" style="display:flex;flex-direction:column;gap:10px;"></div>
-          <div style="border-top:1px solid var(--border);padding-top:10px;">
-            <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">حالة إنجاز الأرباع الأربعة (2026):</div>
-            <div id="quarterMiniList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>📈 أبرز الاستنتاجات العلمية لـ 2026</h2>
+          <div class="subcard">
+            <strong style="color:var(--c1);font-size:13px;">1. تكامل بيئي بين الأخوار الثلاثة</strong>
+            <p class="muted" style="margin-top:4px;">لا يتكرر نفس النمط في كل موقع: <strong>خور الميناء بدبا</strong> يعمل كمحطة استراحة عالية التنوع للخواضات والطيور المهاجرة (43 نوعاً)، بينما يجذب <strong>خور قدا</strong> أسراب التغذية الكبرى (1,372 فرداً).</p>
+          </div>
+          <div class="subcard">
+            <strong style="color:var(--c2);font-size:13px;">2. ذروة مايو الاستثنائية</strong>
+            <p class="muted" style="margin-top:4px;">استحوذ شهر مايو وحده على <strong>60.4%</strong> من إجمالي الأفراد السنوية (1,199 فرداً) بفضل تجمع 1,000 فرد من الغاق السقطري و150 خرشنة بيضاء الخد.</p>
+          </div>
+          <div class="subcard">
+            <strong style="color:var(--c3);font-size:13px;">3. موجة هجرة الخريف المبكرة</strong>
+            <p class="muted" style="margin-top:4px;">سجّل سبتمبر قفزة قياسية بـ <strong>26 نوعاً</strong> في شهر واحد، مع ظهور الرفراف الشائع والفلروب أحمر الرقبة والبقويقة والبلشون الأبيض الصغير.</p>
+          </div>
+          <div class="subcard">
+            <strong style="color:var(--success);font-size:13px;">4. جاهزية الربع الرابع</strong>
+            <p class="muted" style="margin-top:4px;">اكتملت الأرباع الثلاثة الأولى بنسبة <strong>100% (24 مسحاً)</strong>، ومع إضافة مسوحات الربع الرابع (أكتوبر–ديسمبر) ستكتمل الدورة السنوية الكاملة (36 مسحاً).</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: INTERACTIVE 3D CHART -->
+    <!-- TAB 2: UPGRADED INTERACTIVE 3D HOLOGRAPHIC CHART -->
     <section id="tab-chart3d" class="hidden">
       <div class="card" style="display:flex;flex-direction:column;gap:14px;">
         <div class="row-between" style="flex-wrap:wrap;">
           <div>
-            <h2>🧊 المخطط التفاعلي ثلاثي الأبعاد (3D) — الأشهر × الأخوار الثلاثة</h2>
-            <p class="muted">اسحب بالماوس أو الإصبع لتدوير المجسم 360° وتغيير زاوية الميل، ومرّر المؤشر فوق أي عمود لعرض القيمة.</p>
+            <h2>🧊 المجسّم التفاعلي ثلاثي الأبعاد (3D) — 8 أشهر × 3 أخوار</h2>
+            <p class="muted">اسحب بالماوس أو الإصبع لتدوير المجسّم 360° وتغيير زاوية الميل، أو اختر زاوية كاميرا جاهزة.</p>
           </div>
           <div class="pill-group">
             <button data-m3d="individuals" data-active="true" class="m3d-btn pill">الأفراد</button>
             <button data-m3d="species" class="m3d-btn pill">الأنواع</button>
             <button data-m3d="records" class="m3d-btn pill">السجلات</button>
+            <button id="camIsoBtn" type="button" class="pill">زاوية بانورامية</button>
+            <button id="camTopBtn" type="button" class="pill">منظور علوي</button>
             <button id="toggleSpinBtn" type="button" class="pill">⏸ إيقاف الدوران</button>
-            <button id="reset3dBtn" type="button" class="pill">↺ إعادة الزاوية</button>
           </div>
         </div>
         <div class="canvas-wrap">
@@ -385,13 +584,43 @@
       </div>
     </section>
 
-    <!-- TAB 3: REAL FIELD PHOTOS -->
+    <!-- TAB 3: INFOGRAPHIC & CHARTS -->
+    <section id="tab-infographic" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <h2>🎨 إنفوجرافيك مؤشرات الأداء البيئي والتشغيلي (2026)</h2>
+        <div id="donutGauges" class="grid-4"></div>
+      </div>
+      <div class="grid-2-1">
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row-between" style="flex-wrap:wrap;">
+            <div>
+              <h2>المخطط البياني الشهري التفاعلي</h2>
+              <p class="muted">اضغط على أي عمود لعرض تفاصيل الشهر</p>
+            </div>
+            <div class="pill-group">
+              <button data-metric="individuals" data-active="true" class="metric-btn pill">الأفراد</button>
+              <button data-metric="species" class="metric-btn pill">الأنواع</button>
+              <button data-metric="temp" class="metric-btn pill">الحرارة °م</button>
+            </div>
+          </div>
+          <div id="monthlyChartWrap" style="width:100%;overflow-x:auto;"></div>
+          <div id="monthDetailBanner" class="subcard muted">اضغط على أي شهر في المخطط لعرض إحصائياته التفصيلية هنا.</div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <h2>مقارنة الأخوار والأرباع</h2>
+          <div id="siteComparisonList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div id="quarterMiniList" style="display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REAL FIELD PHOTOS -->
     <section id="tab-photos" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="card" style="display:flex;flex-direction:column;gap:14px;">
         <div class="row-between" style="flex-wrap:wrap;">
           <div>
             <h2>📸 معرض الصور الميدانية الحقيقية من مسوحات 2026</h2>
-            <p class="muted">مختارات حقيقية من مسوحات خور الميناء بدبا وخور قدا وخور نجد — اضغط على أي صورة للتكبير.</p>
+            <p class="muted">اضغط على أي صورة للتكبير والتنقل بالأسهم بين الصور الميدانية</p>
           </div>
           <div id="photoSitePills" class="pill-group">
             <button data-psite="all" data-active="true" class="pill">الكل (9)</button>
@@ -402,7 +631,6 @@
         </div>
         <div id="photoGrid" class="grid-3"></div>
       </div>
-
       <div class="grid-2">
         <div class="card" style="display:flex;flex-direction:column;gap:10px;">
           <h3>توزيع أرشيف الصور الميدانية الكامل (165 صورة + فيديو)</h3>
@@ -415,7 +643,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: TOP SPECIES -->
+    <!-- TAB 5: TOP SPECIES -->
     <section id="tab-species" class="hidden">
       <div class="grid-2-1">
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
@@ -435,7 +663,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: FULL RECORDS TABLE -->
+    <!-- TAB 6: FULL RECORDS TABLE -->
     <section id="tab-records" class="hidden">
       <div class="card" style="display:flex;flex-direction:column;gap:12px;">
         <div class="row-between" style="flex-wrap:wrap;">
@@ -448,9 +676,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>#</th><th>الشهر</th><th>الربع</th><th>الموقع الساحلي</th><th>اسم الطائر</th><th>العدد</th><th>الفترة</th><th>الحرارة</th>
-              </tr>
+              <tr><th>#</th><th>الشهر</th><th>الربع</th><th>الموقع الساحلي</th><th>اسم الطائر</th><th>العدد</th><th>الفترة</th><th>الحرارة</th></tr>
             </thead>
             <tbody id="recordsTbody"></tbody>
           </table>
@@ -463,12 +689,16 @@
     </footer>
   </div>
 
-  <!-- Lightbox Modal -->
+  <!-- Lightbox Modal with Prev/Next -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <div class="lightbox-box">
       <div class="row-between" style="padding:12px 16px;border-bottom:1px solid var(--border);">
         <strong id="lbTitle"></strong>
-        <button id="lbClose" type="button" class="pill">✕ إغلاق</button>
+        <div class="pill-group">
+          <button id="lbPrev" type="button" class="pill">➡️ السابقة</button>
+          <button id="lbNext" type="button" class="pill">التالية ⬅️</button>
+          <button id="lbClose" type="button" class="pill">✕ إغلاق</button>
+        </div>
       </div>
       <img id="lbImg" src="" alt="">
       <div id="lbMeta" class="row-between muted" style="padding:10px 16px;"></div>
@@ -480,6 +710,11 @@
     const QUARTERS = ['الربع الأول', 'الربع الثاني', 'الربع الثالث'];
     const SITES = ['خور الميناء (دبا)', 'خور قدا', 'خور نجد'];
     const SITE_COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
+    const SITE_META = [
+      { badge: 'الأعلى تنوّعاً أحيائياً', wilayat: 'ولاية دبا', photo: 'assets/musandam-2026/photo-01.jpg', desc: 'محطة استراحة غنية للخواضات الساحلية والنوارس والبلشونات والطيور المهاجرة، ويضم وحده 82.7% من إجمالي الأنواع المرصودة في المحافظة.' },
+      { badge: 'الأعلى في وفرة الأسراب', wilayat: 'ولاية خصب', photo: 'assets/musandam-2026/photo-06.jpg', desc: 'خور ساحلي مفتوح يشهد تجمعات كبرى للغاق السقطري (وصلت إلى 1,000 فرد في مايو) والخرشنات الساحلية على مدار الموسم.' },
+      { badge: 'بيئة الخور الجبلي الفريد', wilayat: 'ولاية خصب', photo: 'assets/musandam-2026/photo-05.jpg', desc: 'يمتاز بتداخل الجروف الجبلية مع المياه الساحلية، مما يجذب أنواعاً مميزة مثل العقاب النساري وسنونو الجرف الأوراسي والأبلق الهيومي.' }
+    ];
 
     const RAW_DATA = [[0, 0, 1, "قطقاط رمل صغير", 15, "مساءً", 19.0], [0, 0, 1, "كروان ماء صغير", 1, "مساءً", 19.0], [0, 0, 1, "بلشون أخضر ظهر", 1, "مساءً", 19.0], [0, 0, 2, "كروان ماء صغير", 2, "مساءً", 18.0], [0, 0, 2, "نورس سهوب", 1, "مساءً", 18.0], [0, 0, 0, "بلشون صخر", 1, "صباحاً", 24.0], [0, 0, 0, "دريجة بيضاء", 4, "صباحاً", 24.0], [0, 0, 0, "قطقاط مطوق شائع", 3, "صباحاً", 24.0], [0, 0, 0, "قطقاط أحمر لغد", 2, "صباحاً", 24.0], [0, 0, 0, "طيطوي شائع", 2, "صباحاً", 24.0], [0, 0, 0, "غراب المنزل", 1, "صباحاً", 24.0], [0, 0, 0, "بلشون رمادي", 1, "صباحاً", 24.0], [0, 0, 0, "ذعرة بيضاء", 1, "صباحاً", 24.0], [0, 0, 0, "فاخنة النخيل", 1, "صباحاً", 24.0], [0, 0, 0, "نورس أسخم", 5, "صباحاً", 24.0], [0, 0, 0, "نورس سهوب", 25, "صباحاً", 24.0], [0, 0, 0, "نورس أسود رأس", 18, "صباحاً", 24.0], [0, 0, 0, "خرشنة قزوينية", 2, "صباحاً", 24.0], [1, 0, 1, "بلشون صخر", 1, "صباحاً", 25.0], [1, 0, 1, "كروان ماء صغير", 1, "صباحاً", 25.0], [1, 0, 1, "بلشون أخضر ظهر", 1, "صباحاً", 25.0], [1, 0, 2, "كروان ماء صغير", 1, "صباحاً", 25.0], [1, 0, 0, "بلشون صخر", 1, "صباحاً", 27.0], [1, 0, 0, "دريجة بيضاء", 5, "صباحاً", 27.0], [1, 0, 0, "قطقاط مطوق شائع", 3, "صباحاً", 27.0], [1, 0, 0, "قطقاط أحمر لغد", 2, "صباحاً", 27.0], [1, 0, 0, "قطقاط اسكندراني", 5, "صباحاً", 27.0], [1, 0, 0, "طيطوي شائع", 2, "صباحاً", 27.0], [1, 0, 0, "أبو ملعقة", 2, "صباحاً", 27.0], [1, 0, 0, "بلشون رمادي", 1, "صباحاً", 27.0], [1, 0, 0, "ذعرة بيضاء", 2, "صباحاً", 27.0], [1, 0, 0, "نورس أسخم", 15, "صباحاً", 27.0], [1, 0, 0, "نورس سهوب", 38, "صباحاً", 27.0], [1, 0, 0, "نورس أسود رأس", 26, "صباحاً", 27.0], [1, 0, 0, "خرشنة قزوينية", 4, "صباحاً", 27.0], [2, 1, 1, "بلشون رمادي", 1, "صباحاً", 28.0], [2, 1, 1, "كروان ماء صغير", 2, "صباحاً", 28.0], [2, 1, 1, "بلشون أخضر ظهر", 1, "صباحاً", 28.0], [2, 1, 2, "كروان ماء صغير", 1, "مساءً", 24.0], [2, 1, 2, "طيطوي شائع", 1, "مساءً", 24.0], [2, 1, 0, "قطقاط أحمر لغد", 2, "صباحاً", 34.0], [2, 1, 0, "بلشون رمادي", 1, "صباحاً", 34.0], [2, 1, 0, "قطقاط مطوق شائع", 5, "صباحاً", 34.0], [2, 1, 0, "بلشون صخر", 1, "صباحاً", 34.0], [2, 1, 0, "طيطوي شائع", 1, "صباحاً", 34.0], [2, 1, 0, "طيطوي أخضر ساق", 1, "صباحاً", 34.0], [2, 1, 0, "غاق كبير", 1, "صباحاً", 34.0], [3, 1, 1, "خرشنة بيضاء خد", 150, "صباحاً", 33.0], [3, 1, 1, "بلشون رمادي", 3, "صباحاً", 33.0], [3, 1, 1, "غاق سقطري", 1000, "صباحاً", 33.0], [3, 1, 1, "مينا اعتيادية", 3, "صباحاً", 33.0], [3, 1, 2, "سنونو جرف اوراسي", 1, "صباحاً", 35.0], [3, 1, 2, "أبلق هيومي", 1, "صباحاً", 35.0], [3, 1, 2, "يمامة مطوقة", 1, "صباحاً", 35.0], [3, 1, 2, "قطقاط أحمر لغد", 1, "صباحاً", 35.0], [3, 1, 2, "غاق سقطري", 20, "صباحاً", 35.0], [3, 1, 0, "بلشون صخر", 1, "صباحاً", 35.0], [3, 1, 0, "طيطوي شائع", 2, "صباحاً", 35.0], [3, 1, 0, "نورس سهوب", 1, "صباحاً", 35.0], [3, 1, 0, "قطقاط أحمر لغد", 3, "صباحاً", 35.0], [3, 1, 0, "قطقاط مطوق شائع", 2, "صباحاً", 35.0], [3, 1, 0, "بلشون رمادي", 1, "صباحاً", 35.0], [3, 1, 0, "خرشنة شائعة", 5, "صباحاً", 35.0], [3, 1, 0, "بلشون ليل", 1, "صباحاً", 35.0], [3, 1, 0, "غراب دوري", 2, "صباحاً", 35.0], [3, 1, 0, "مينا شائع", 1, "صباحاً", 35.0], [4, 1, 1, "غاق سقطري", 35, "صباحاً", 37.0], [4, 1, 2, "عقاب نساري", 2, "صباحاً", 38.0], [4, 1, 2, "غاق سقطري", 45, "صباحاً", 38.0], [4, 1, 2, "خرشنة بيضاء خد", 35, "صباحاً", 38.0], [4, 1, 2, "بلشون صخر", 1, "صباحاً", 38.0], [4, 1, 2, "غراب أبقع", 2, "صباحاً", 38.0], [4, 1, 2, "حمام صخري", 13, "صباحاً", 38.0], [4, 1, 2, "أبلق هيومي", 1, "صباحاً", 38.0], [4, 1, 2, "سنونو جرف اوراسي", 16, "صباحاً", 38.0], [4, 1, 0, "بلشون ليل أسود التاج", 1, "مساءً", 35.0], [4, 1, 0, "بلشون أخضر ظهر", 1, "مساءً", 35.0], [4, 1, 0, "بلشون رمادي", 1, "مساءً", 35.0], [4, 1, 0, "بلشون صخر", 1, "مساءً", 35.0], [4, 1, 0, "قطقاط أحمر لغد", 10, "مساءً", 35.0], [4, 1, 0, "قطقاط رمل صغير", 4, "مساءً", 35.0], [4, 1, 0, "طيطوي شائع", 1, "مساءً", 35.0], [4, 1, 0, "خرشنة ملكية", 1, "مساءً", 35.0], [4, 1, 0, "خرشنة بيضاء خد", 24, "مساءً", 35.0], [4, 1, 0, "خرشنة سوندرز", 2, "مساءً", 35.0], [4, 1, 0, "غراب هندي", 2, "مساءً", 35.0], [4, 1, 0, "مينا شائعة", 15, "مساءً", 35.0], [5, 2, 1, "غاق سقطري", 70, "صباحاً", 32.0], [5, 2, 1, "كروان ماء صغير", 2, "صباحاً", 32.0], [5, 2, 1, "مينا شائع", 10, "صباحاً", 32.0], [5, 2, 1, "بلشون صخر", 2, "صباحاً", 32.0], [5, 2, 1, "خرشنة شائعة", 12, "صباحاً", 32.0], [5, 2, 1, "نورس نحيف المنقار", 1, "صباحاً", 32.0], [5, 2, 2, "غاق سقطري", 20, "صباحاً", 32.0], [5, 2, 2, "كروان ماء صغير", 3, "صباحاً", 32.0], [5, 2, 2, "طيطوي شائع", 4, "صباحاً", 32.0], [5, 2, 2, "بلشون صخر", 2, "صباحاً", 32.0], [5, 2, 2, "خرشنة بيضاء خد", 13, "صباحاً", 32.0], [5, 2, 0, "كروان ماء صغير", 8, "صباحاً", 35.0], [5, 2, 0, "بلشون أخضر ظهر", 1, "صباحاً", 35.0], [5, 2, 0, "بلشون رمادي", 1, "صباحاً", 35.0], [5, 2, 0, "بلشون قطعان", 2, "صباحاً", 35.0], [5, 2, 0, "قطقاط أحمر لغد", 4, "صباحاً", 35.0], [5, 2, 0, "قطقاط اسكندراني", 1, "صباحاً", 35.0], [5, 2, 0, "نورس نحيف المنقار", 1, "صباحاً", 35.0], [5, 2, 0, "طيطوي أحمر ساق", 2, "صباحاً", 35.0], [5, 2, 0, "خرشنة شائعة", 8, "صباحاً", 35.0], [5, 2, 0, "خرشنة بيضاء خد", 12, "صباحاً", 35.0], [6, 2, 1, "بلشون أخضر ظهر", 1, "صباحاً", 35.0], [6, 2, 1, "كروان ماء صغير", 2, "صباحاً", 35.0], [6, 2, 1, "بلشون صخر", 2, "صباحاً", 35.0], [6, 2, 1, "غاق سقطري", 12, "صباحاً", 35.0], [6, 2, 1, "قطقاط اسكندراني", 1, "صباحاً", 35.0], [6, 2, 1, "بلشون رمادي", 1, "صباحاً", 35.0], [6, 2, 1, "طيطوي نكات", 1, "صباحاً", 35.0], [6, 2, 1, "خرشنة شائعة", 8, "صباحاً", 35.0], [6, 2, 2, "غاق سقطري", 12, "صباحاً", 33.0], [6, 2, 2, "كروان ماء صغير", 3, "صباحاً", 33.0], [6, 2, 2, "طيطوي شائع", 1, "صباحاً", 33.0], [6, 2, 2, "خرشنة بيضاء خد", 7, "صباحاً", 33.0], [6, 2, 0, "غاق سقطري", 1, "صباحاً", 35.0], [6, 2, 0, "قطقاط أحمر لغد", 4, "صباحاً", 35.0], [6, 2, 0, "بلشون أخضر ظهر", 1, "صباحاً", 35.0], [6, 2, 0, "بلشون رمادي", 1, "صباحاً", 35.0], [6, 2, 0, "قطقاط رمل كبير", 1, "صباحاً", 35.0], [7, 2, 1, "خرشنة متوجة صغيرة", 12, "صباحاً", 33.0], [7, 2, 1, "خرشنة ساندويتش", 5, "صباحاً", 33.0], [7, 2, 1, "خرشنة بيضاء خد", 3, "صباحاً", 33.0], [7, 2, 1, "بلشون أخضر ظهر", 1, "صباحاً", 33.0], [7, 2, 1, "كروان ماء صغير", 2, "صباحاً", 33.0], [7, 2, 1, "بلشون صخر", 3, "صباحاً", 33.0], [7, 2, 1, "بلشون رمادي", 1, "صباحاً", 33.0], [7, 2, 1, "غاق سقطري", 2, "صباحاً", 33.0], [7, 2, 1, "قطقاط رمل كبير", 2, "صباحاً", 33.0], [7, 2, 1, "طيطوي شائع", 1, "صباحاً", 33.0], [7, 2, 2, "طيطوي شائع", 1, "صباحاً", 33.0], [7, 2, 0, "بلشون قطعان", 1, "مساءً", 35.0], [7, 2, 0, "قطقاط أحمر لغد", 22, "مساءً", 35.0], [7, 2, 0, "كروان ماء صغير", 4, "مساءً", 35.0], [7, 2, 0, "خرشنة شائعة", 20, "مساءً", 35.0], [7, 2, 0, "بلشون صخر", 1, "مساءً", 35.0], [7, 2, 0, "قطقاط رمل صغير", 1, "مساءً", 35.0], [7, 2, 0, "قطقاط رمل كبير", 1, "مساءً", 35.0], [7, 2, 0, "طيطوي شائع", 2, "مساءً", 35.0], [7, 2, 0, "قطقاط مطوق شائع", 4, "مساءً", 35.0], [7, 2, 0, "قطقاط ذهبي هادئ", 1, "مساءً", 35.0], [7, 2, 0, "طيطوي غياط", 1, "مساءً", 35.0], [7, 2, 0, "بلشون رمادي", 2, "مساءً", 35.0], [7, 2, 0, "بلشون أبيض صغير", 14, "مساءً", 35.0], [7, 2, 0, "نورس سهوب", 4, "مساءً", 35.0], [7, 2, 0, "طيطوي نكات", 1, "مساءً", 35.0], [7, 2, 0, "بقويقة سوداء مخططة الذيل", 2, "مساءً", 35.0], [7, 2, 0, "دريجة بيضاء", 2, "مساءً", 35.0], [7, 2, 0, "غراب المنزل", 2, "مساءً", 35.0], [7, 2, 0, "رفراف شائع", 1, "مساءً", 35.0], [7, 2, 0, "دريجة رهيز", 1, "مساءً", 35.0], [7, 2, 0, "فلروب أحمر رقبة", 1, "مساءً", 35.0]];
 
@@ -508,7 +743,15 @@
       { folder: 'سبتمبر — خور نجد', count: 1, quarter: 'الربع الثالث' }
     ];
 
-    const state = { quarter: 'all', site: 'all', period: 'all', metric: 'individuals', metric3d: 'individuals', photoSite: 'all', search: '', selectedSpecies: 'غاق سقطري' };
+    const TOUR_STEPS = [
+      { tab: 'story', site: 0, title: '1. خريطة الأخوار الثلاثة وتكاملها البيئي', desc: 'استكشف خور الميناء بدبا (الأعلى تنوعاً بـ 43 نوعاً) وخور قدا (الأعلى عدداً بـ 1,372 فرداً) وخور نجد الجبلي.' },
+      { tab: 'chart3d', title: '2. المجسّم التفاعلي ثلاثي الأبعاد (3D)', desc: 'شاهد التوزيع ثلاثي الأبعاد للأفراد عبر الأشهر الثمانية والأخوار الثلاثة — يمكنك تدوير المجسّم بحرية 360°.' },
+      { tab: 'infographic', title: '3. إنفوجرافيك المؤشرات والأرباع السنوية', desc: 'مؤشرات الإنجاز الدائرية: اكتملت الأرباع الثلاثة الأولى بنسبة 100% (24 مسحاً ميدانياً).' },
+      { tab: 'photos', title: '4. التوثيق البصري الميداني (165 صورة)', desc: 'استعرض صوراً حقيقية مباشرة من مسوحات 2026 مع إمكانية التكبير الكامل.' },
+      { tab: 'species', title: '5. الأنواع الأكثر رصداً وتوزيعها الشهري', desc: 'تعرّف على أعلى 15 نوعاً مرصوداً وتوزيع كل نوع عبر الأشهر والأخوار.' }
+    ];
+
+    const state = { quarter: 'all', site: 'all', period: 'all', metric: 'individuals', metric3d: 'individuals', radar: 'species', mapSite: 0, photoSite: 'all', search: '', selectedSpecies: 'غاق سقطري', lbIdx: 0, lbList: FIELD_PHOTOS, tourIdx: -1 };
     const fmt = n => Number(n || 0).toLocaleString('en-US');
 
     function getFiltered() {
@@ -520,9 +763,89 @@
       });
     }
 
+    function switchTab(target) {
+      document.querySelectorAll('[role="tab"]').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === target ? 'true' : 'false'));
+      ['story', 'chart3d', 'infographic', 'photos', 'species', 'records'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
+      });
+      if (target === 'chart3d') setTimeout(draw3D, 30);
+    }
+
+    function renderMapSiteCard() {
+      const idx = state.mapSite, meta = SITE_META[idx];
+      const sr = RAW_DATA.filter(r => r[2] === idx);
+      const ind = sr.reduce((s, r) => s + r[4], 0);
+      const spp = new Set(sr.map(r => r[3])).size;
+      const topMap = new Map();
+      sr.forEach(r => topMap.set(r[3], (topMap.get(r[3]) || 0) + r[4]));
+      const top3 = [...topMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+
+      document.getElementById('mapSiteCard').innerHTML = `
+        <div class="row-between">
+          <div>
+            <span class="badge glow" style="border-color:${SITE_COLORS[idx]};color:${SITE_COLORS[idx]};">${meta.badge}</span>
+            <h2 style="margin-top:6px;">${SITES[idx]}</h2>
+            <div class="muted" style="font-size:12px;">${meta.wilayat} · محافظة مسندم</div>
+          </div>
+          <div class="pill-group">
+            ${SITES.map((_, i) => `<button type="button" class="pill map-switch" data-ms="${i}" data-active="${i === idx}">${i + 1}</button>`).join('')}
+          </div>
+        </div>
+        <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);">
+          <img src="${meta.photo}" alt="${SITES[idx]}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+          <div class="subcard" style="padding:9px;"><div style="font-size:16px;font-weight:700;color:${SITE_COLORS[idx]};" class="tabular">${fmt(ind)}</div><div class="muted" style="font-size:11px;">فرداً</div></div>
+          <div class="subcard" style="padding:9px;"><div style="font-size:16px;font-weight:700;" class="tabular">${spp}</div><div class="muted" style="font-size:11px;">نوعاً</div></div>
+          <div class="subcard" style="padding:9px;"><div style="font-size:16px;font-weight:700;" class="tabular">${sr.length}</div><div class="muted" style="font-size:11px;">سجلاً</div></div>
+        </div>
+        <p class="muted" style="font-size:12.5px;">${meta.desc}</p>
+        <div class="subcard" style="padding:10px 12px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">أبرز 3 أنواع في ${SITES[idx]}:</div>
+          ${top3.map(([n, c]) => `<div class="row-between" style="font-size:12px;padding:2px 0;"><span>• ${n}</span><strong class="tabular" style="color:${SITE_COLORS[idx]};">${fmt(c)} فرد</strong></div>`).join('')}
+        </div>`;
+      document.querySelectorAll('.map-switch').forEach(b => b.addEventListener('click', () => { state.mapSite = Number(b.dataset.ms); renderMapSiteCard(); }));
+    }
+
+    function renderPolarRadar(rows) {
+      const vals = MONTHS.map((m, i) => {
+        const mr = rows.filter(r => r[0] === i);
+        return state.radar === 'species' ? new Set(mr.map(r => r[3])).size : mr.reduce((s, r) => s + r[4], 0);
+      });
+      const maxV = Math.max(1, ...vals);
+      const cx = 190, cy = 175, maxR = 122;
+      const color = state.radar === 'species' ? 'var(--c1)' : 'var(--c2)';
+
+      const rings = [0.25, 0.5, 0.75, 1].map(f => `<circle cx="${cx}" cy="${cy}" r="${(maxR * f).toFixed(1)}" fill="none" stroke="var(--border)" stroke-dasharray="${f < 1 ? '3 3' : ''}"/>`).join('');
+      const axes = MONTHS.map((m, i) => {
+        const ang = (i / 8) * Math.PI * 2 - Math.PI / 2;
+        const x2 = cx + Math.cos(ang) * maxR, y2 = cy + Math.sin(ang) * maxR;
+        const lx = cx + Math.cos(ang) * (maxR + 28), ly = cy + Math.sin(ang) * (maxR + 22);
+        return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--border)"/>
+                <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">${m}</text>`;
+      }).join('');
+
+      const polyPts = vals.map((v, i) => {
+        const ang = (i / 8) * Math.PI * 2 - Math.PI / 2;
+        const r = state.radar === 'individuals' ? (Math.sqrt(v) / Math.sqrt(maxV)) * maxR : (v / maxV) * maxR;
+        return [cx + Math.cos(ang) * Math.max(10, r), cy + Math.sin(ang) * Math.max(10, r), v];
+      });
+      const polyStr = polyPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const dots = polyPts.map(([x, y, v]) => `
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${color}" stroke="#fff" stroke-width="1.8"/>
+        <text x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}" text-anchor="middle" fill="${color}" font-size="11.5" font-weight="700">${fmt(v)}</text>`).join('');
+
+      document.getElementById('polarRadarWrap').innerHTML = `
+        <svg viewBox="0 0 380 350" style="width:100%;max-width:390px;height:auto;">
+          ${rings}${axes}
+          <polygon points="${polyStr}" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2.5"/>
+          ${dots}
+        </svg>`;
+    }
+
     function donutSvg(pct, color, label, sub) {
       const r = 34, c = 2 * Math.PI * r, dash = (Math.max(0, Math.min(100, pct)) / 100) * c;
-      return `<div class="subcard donut-card">
+      return `<div class="subcard" style="display:flex;align-items:center;gap:12px;">
         <svg viewBox="0 0 84 84" width="66" height="66" style="flex-shrink:0;">
           <circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--border)" stroke-width="8" />
           <circle cx="42" cy="42" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-dasharray="${dash.toFixed(1)} ${c.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 42 42)" />
@@ -548,9 +871,7 @@
     }
 
     function renderKPIs(rows) {
-      const ind = rows.reduce((s, r) => s + r[4], 0);
-      const spp = new Set(rows.map(r => r[3])).size;
-      const surveys = new Set(rows.map(r => `${r[0]}-${r[2]}`)).size;
+      const ind = rows.reduce((s, r) => s + r[4], 0), spp = new Set(rows.map(r => r[3])).size, surveys = new Set(rows.map(r => `${r[0]}-${r[2]}`)).size;
       document.getElementById('kpiIndividuals').textContent = fmt(ind);
       document.getElementById('kpiSpecies').textContent = fmt(spp);
       document.getElementById('kpiRecords').textContent = fmt(rows.length);
@@ -561,8 +882,7 @@
     function renderMonthlyChart(rows) {
       const mStats = MONTHS.map((m, i) => {
         const mr = rows.filter(r => r[0] === i);
-        const ind = mr.reduce((s, r) => s + r[4], 0);
-        const spp = new Set(mr.map(r => r[3])).size;
+        const ind = mr.reduce((s, r) => s + r[4], 0), spp = new Set(mr.map(r => r[3])).size;
         const temps = mr.map(r => r[6]).filter(t => typeof t === 'number');
         const temp = temps.length ? +(temps.reduce((a, b) => a + b, 0) / temps.length).toFixed(1) : 0;
         return { i, m, ind, spp, temp, recs: mr.length };
@@ -572,7 +892,6 @@
       const W = 640, H = 225, padL = 14, padR = 14, padT = 26, padB = 34, chartH = H - padT - padB;
       const colW = (W - padL - padR) / MONTHS.length;
       const barColor = state.metric === 'individuals' ? 'var(--c1)' : state.metric === 'species' ? 'var(--c2)' : 'var(--c4)';
-
       document.getElementById('monthlyChartWrap').innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:440px;height:auto;display:block;">
           <line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="var(--border)" stroke-width="1" />
@@ -587,29 +906,22 @@
             </g>`;
           }).join('')}
         </svg>`;
-
       document.querySelectorAll('.month-bar').forEach(el => el.addEventListener('click', () => {
         const st = mStats[Number(el.dataset.m)];
-        document.getElementById('monthDetailBanner').innerHTML =
-          `<strong style="color:var(--fg);">شهر ${st.m} 2026:</strong> ${st.recs} سجل رصد · <strong>${fmt(st.ind)}</strong> فرداً · <strong>${st.spp}</strong> نوعاً مميزاً · متوسط الحرارة <strong>${st.temp ? st.temp + '°م' : '—'}</strong>.`;
+        document.getElementById('monthDetailBanner').innerHTML = `<strong style="color:var(--fg);">شهر ${st.m} 2026:</strong> ${st.recs} سجل رصد · <strong>${fmt(st.ind)}</strong> فرداً · <strong>${st.spp}</strong> نوعاً · متوسط الحرارة <strong>${st.temp ? st.temp + '°م' : '—'}</strong>.`;
       }));
     }
 
     function renderSiteComparison(rows) {
       const totalInd = Math.max(1, rows.reduce((s, r) => s + r[4], 0));
       document.getElementById('siteComparisonList').innerHTML = SITES.map((sName, idx) => {
-        const sr = rows.filter(r => r[2] === idx), ind = sr.reduce((s, r) => s + r[4], 0), spp = new Set(sr.map(r => r[3])).size;
-        const pct = Math.round((ind / totalInd) * 100);
+        const sr = rows.filter(r => r[2] === idx), ind = sr.reduce((s, r) => s + r[4], 0), spp = new Set(sr.map(r => r[3])).size, pct = Math.round((ind / totalInd) * 100);
         return `<div class="subcard">
-          <div class="row-between" style="font-size:13px;margin-bottom:6px;">
-            <strong>${sName}</strong>
-            <strong class="tabular" style="color:${SITE_COLORS[idx]};">${fmt(ind)} فرد (${pct}%)</strong>
-          </div>
+          <div class="row-between" style="font-size:13px;margin-bottom:6px;"><strong>${sName}</strong><strong class="tabular" style="color:${SITE_COLORS[idx]};">${fmt(ind)} فرد (${pct}%)</strong></div>
           <div class="bar-track" style="margin-bottom:6px;"><div class="bar-fill" style="width:${pct}%;background:${SITE_COLORS[idx]};"></div></div>
           <div class="row-between muted" style="font-size:12px;"><span>${spp} نوعاً مميزاً</span><span>${sr.length} سجل رصد</span></div>
         </div>`;
       }).join('');
-
       document.getElementById('quarterMiniList').innerHTML = [
         { t: 'الربع الأول (فبراير–مارس)', b: 'مكتمل (6/6)', ok: true },
         { t: 'الربع الثاني (أبريل–يونيو)', b: 'مكتمل (9/9)', ok: true },
@@ -618,35 +930,29 @@
       ].map(q => `<div class="subcard row-between" style="padding:8px 11px;font-size:12px;"><span>${q.t}</span><strong style="color:${q.ok ? 'var(--success)' : 'var(--warning)'};">${q.b}</strong></div>`).join('');
     }
 
-    // ===== 3D ROTATABLE CANVAS ENGINE =====
+    // ===== 3D HOLOGRAPHIC ENGINE =====
     let yaw = -0.58, pitch = 0.44, autoSpin = true, dragging = false, lastX = 0, lastY = 0, projectedBars = [];
-    const canvas = document.getElementById('canvas3d');
-    const ctx = canvas.getContext('2d');
-
+    const canvas = document.getElementById('canvas3d'), ctx = canvas.getContext('2d');
     function getPal() {
-      const cs = getComputedStyle(document.documentElement);
-      const g = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+      const cs = getComputedStyle(document.documentElement), g = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
       return { fg: g('--fg', '#fff'), muted: g('--muted', '#94a3b8'), border: g('--border', 'rgba(255,255,255,0.16)'), c1: g('--c1', '#2DD4BF'), c2: g('--c2', '#F59E0B'), c3: g('--c3', '#818CF8') };
     }
     function shade(hex, f) {
       const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-      if (!m) return hex;
-      return `rgb(${Math.min(255,Math.round(parseInt(m[1],16)*f))},${Math.min(255,Math.round(parseInt(m[2],16)*f))},${Math.min(255,Math.round(parseInt(m[3],16)*f))})`;
+      return m ? `rgb(${Math.min(255,Math.round(parseInt(m[1],16)*f))},${Math.min(255,Math.round(parseInt(m[2],16)*f))},${Math.min(255,Math.round(parseInt(m[3],16)*f))})` : hex;
     }
     function proj(x, y, z, w, h) {
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
-      const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
-      const scale = (Math.min(w, h) * 1.15) / (12.5 + z2);
-      return { x: w / 2 + x1 * scale, y: h * 0.62 - y2 * scale, z: z2 };
+      const x1 = x * cy - z * sy, z1 = x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const scale = (Math.min(w, h) * 1.18) / (12.4 + z2);
+      return { x: w / 2 + x1 * scale, y: h * 0.63 - y2 * scale, z: z2 };
     }
     function draw3D() {
       if (document.getElementById('tab-chart3d').classList.contains('hidden')) return;
       const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
       const W = Math.max(300, rect.width), H = Math.max(320, rect.height);
       if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const pal = getPal(), siteCols = [pal.c1, pal.c2, pal.c3], rows = getFiltered();
       const mat = []; let maxVal = 1;
       for (let m = 0; m < 8; m++) for (let s = 0; s < 3; s++) {
@@ -658,24 +964,22 @@
       ctx.strokeStyle = pal.border; ctx.lineWidth = 1;
       for (let m = 0; m <= 8; m++) { const x = (m - 4) * 1.15, p1 = proj(x, 0, -2, W, H), p2 = proj(x, 0, 2, W, H); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
       for (let s = 0; s <= 3; s++) { const z = (s - 1.5) * 1.3, p1 = proj(-4.6, 0, z, W, H), p2 = proj(4.6, 0, z, W, H); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
-
       const prisms = mat.map(it => {
         const cx = (it.m - 3.5) * 1.15, cz = (it.s - 1) * 1.3;
-        const nh = state.metric3d === 'individuals' ? (Math.sqrt(it.v) / Math.sqrt(maxVal)) * 3.6 : (it.v / maxVal) * 3.6;
+        const nh = state.metric3d === 'individuals' ? (Math.sqrt(it.v) / Math.sqrt(maxVal)) * 3.7 : (it.v / maxVal) * 3.7;
         const h = it.v > 0 ? Math.max(0.18, nh) : 0.04;
         return { ...it, cx, cz, h, depth: proj(cx, h / 2, cz, W, H).z };
       }).sort((a, b) => b.depth - a.depth);
-
       projectedBars = []; const bw = 0.36;
       for (const p of prisms) {
         const col = siteCols[p.s], x0 = p.cx - bw, x1 = p.cx + bw, z0 = p.cz - bw, z1 = p.cz + bw;
         const pts = [proj(x0,0,z0,W,H), proj(x1,0,z0,W,H), proj(x1,0,z1,W,H), proj(x0,0,z1,W,H), proj(x0,p.h,z0,W,H), proj(x1,p.h,z0,W,H), proj(x1,p.h,z1,W,H), proj(x0,p.h,z1,W,H)];
-        const faces = [{idx:[4,5,6,7],sh:1.18},{idx:[0,1,5,4],sh:0.82},{idx:[2,3,7,6],sh:0.94},{idx:[1,2,6,5],sh:0.72},{idx:[3,0,4,7],sh:0.86}];
+        const faces = [{idx:[4,5,6,7],sh:1.2},{idx:[0,1,5,4],sh:0.8},{idx:[2,3,7,6],sh:0.95},{idx:[1,2,6,5],sh:0.7},{idx:[3,0,4,7],sh:0.88}];
         faces.sort((a, b) => (b.idx.reduce((s,i)=>s+pts[i].z,0) - a.idx.reduce((s,i)=>s+pts[i].z,0)));
         for (const f of faces) {
           ctx.beginPath(); f.idx.forEach((vi, k) => k ? ctx.lineTo(pts[vi].x, pts[vi].y) : ctx.moveTo(pts[vi].x, pts[vi].y)); ctx.closePath();
-          ctx.fillStyle = shade(col, f.sh); ctx.globalAlpha = p.v > 0 ? 0.92 : 0.2; ctx.fill();
-          ctx.globalAlpha = 0.24; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.7; ctx.stroke();
+          ctx.fillStyle = shade(col, f.sh); ctx.globalAlpha = p.v > 0 ? 0.94 : 0.2; ctx.fill();
+          ctx.globalAlpha = 0.28; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.7; ctx.stroke();
         }
         ctx.globalAlpha = 1;
         const tc = proj(p.cx, p.h + 0.22, p.cz, W, H);
@@ -686,12 +990,11 @@
       for (let m = 0; m < 8; m++) { const lp = proj((m - 3.5) * 1.15, 0, 2.55, W, H); ctx.fillText(MONTHS[m], lp.x, lp.y); }
     }
     (function loop() { if (autoSpin && !dragging && !document.getElementById('tab-chart3d').classList.contains('hidden')) { yaw += 0.004; draw3D(); } requestAnimationFrame(loop); })();
-
     canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointerup', () => { dragging = false; });
     canvas.addEventListener('pointermove', e => {
       const rect = canvas.getBoundingClientRect();
-      if (dragging) { yaw += (e.clientX - lastX) * 0.01; pitch = Math.max(0.12, Math.min(1.15, pitch + (e.clientY - lastY) * 0.008)); lastX = e.clientX; lastY = e.clientY; draw3D(); }
+      if (dragging) { yaw += (e.clientX - lastX) * 0.01; pitch = Math.max(0.12, Math.min(1.2, pitch + (e.clientY - lastY) * 0.008)); lastX = e.clientX; lastY = e.clientY; draw3D(); }
       else {
         const mx = e.clientX - rect.left, my = e.clientY - rect.top;
         const hit = projectedBars.find(b => Math.hypot(b.x - mx, b.y - my) < 28);
@@ -702,9 +1005,18 @@
     });
     window.addEventListener('resize', draw3D);
 
+    // ===== GALLERY & LIGHTBOX =====
+    function openLightbox(idx) {
+      state.lbIdx = (idx + state.lbList.length) % state.lbList.length;
+      const p = state.lbList[state.lbIdx];
+      document.getElementById('lbImg').src = p.src;
+      document.getElementById('lbTitle').textContent = `${p.title} (${state.lbIdx + 1}/${state.lbList.length})`;
+      document.getElementById('lbMeta').innerHTML = `<span>الموقع: ${p.site} · ${p.quarter}</span><span>${p.file}</span>`;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
     function renderPhotos() {
-      const list = state.photoSite === 'all' ? FIELD_PHOTOS : FIELD_PHOTOS.filter(p => p.site === state.photoSite);
-      document.getElementById('photoGrid').innerHTML = list.map((p, idx) => `
+      state.lbList = state.photoSite === 'all' ? FIELD_PHOTOS : FIELD_PHOTOS.filter(p => p.site === state.photoSite);
+      document.getElementById('photoGrid').innerHTML = state.lbList.map((p, idx) => `
         <button type="button" data-pidx="${idx}" class="photo-card">
           <img src="${p.src}" alt="${p.title}" loading="lazy">
           <div class="photo-meta">
@@ -712,15 +1024,8 @@
             <div class="row-between muted" style="font-size:12px;"><span>${p.quarter}</span><span>🔍 تكبير</span></div>
           </div>
         </button>`).join('');
-      document.querySelectorAll('.photo-card').forEach(btn => btn.addEventListener('click', () => {
-        const p = list[Number(btn.dataset.pidx)];
-        document.getElementById('lbImg').src = p.src;
-        document.getElementById('lbTitle').textContent = p.title;
-        document.getElementById('lbMeta').innerHTML = `<span>الموقع: ${p.site} · ${p.quarter}</span><span>${p.file}</span>`;
-        document.getElementById('lightbox').classList.remove('hidden');
-      }));
+      document.querySelectorAll('.photo-card').forEach(btn => btn.addEventListener('click', () => openLightbox(Number(btn.dataset.pidx))));
     }
-
     function renderArchiveLists() {
       const maxP = Math.max(...PHOTO_FOLDERS.map(x => x.count));
       document.getElementById('photosList').innerHTML = PHOTO_FOLDERS.map(pf => `
@@ -736,121 +1041,115 @@
         </div>`;
       }).join('');
     }
-
     function renderSpeciesTab(rows) {
       const map = new Map();
-      for (const r of rows) {
-        const cur = map.get(r[3]) || { name: r[3], count: 0, recs: 0, months: new Set(), sites: new Set() };
-        cur.count += r[4]; cur.recs += 1; cur.months.add(r[0]); cur.sites.add(r[2]); map.set(r[3], cur);
-      }
+      for (const r of rows) { const cur = map.get(r[3]) || { name: r[3], count: 0, recs: 0, months: new Set(), sites: new Set() }; cur.count += r[4]; cur.recs += 1; cur.months.add(r[0]); cur.sites.add(r[2]); map.set(r[3], cur); }
       const list = [...map.values()].sort((a, b) => b.count - a.count), top = list.slice(0, 15), maxC = Math.max(1, top[0]?.count || 1);
       document.getElementById('speciesCountBadge').textContent = `الإجمالي: ${list.length} نوعاً`;
       document.getElementById('topSpeciesBars').innerHTML = top.map((sp, i) => `
         <button type="button" data-sp="${sp.name}" class="sp-row ${sp.name === state.selectedSpecies ? 'active' : ''}">
-          <div class="row-between" style="font-size:12.5px;margin-bottom:5px;">
-            <strong>${i + 1}. ${sp.name}</strong>
-            <span class="muted tabular"><strong style="color:var(--fg);">${fmt(sp.count)}</strong> فرد · ${sp.months.size} أشهر</span>
-          </div>
+          <div class="row-between" style="font-size:12.5px;margin-bottom:5px;"><strong>${i + 1}. ${sp.name}</strong><span class="muted tabular"><strong style="color:var(--fg);">${fmt(sp.count)}</strong> فرد · ${sp.months.size} أشهر</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round((sp.count / maxC) * 100))}%;background:var(--c1);"></div></div>
         </button>`).join('') || '<div class="muted">لا توجد بيانات مطابقة.</div>';
       document.querySelectorAll('.sp-row').forEach(btn => btn.addEventListener('click', () => { state.selectedSpecies = btn.dataset.sp; renderSpeciesTab(rows); }));
       const chosen = map.get(state.selectedSpecies) || top[0]; if (!chosen) return;
       const spRows = rows.filter(r => r[3] === chosen.name);
       document.getElementById('speciesDetailPanel').innerHTML = `
-        <div class="subcard">
-          <div style="font-size:16px;font-weight:700;margin-bottom:4px;">${chosen.name}</div>
+        <div class="subcard"><div style="font-size:16px;font-weight:700;margin-bottom:4px;">${chosen.name}</div>
           <div class="muted">إجمالي الأفراد: <strong style="color:var(--primary);">${fmt(chosen.count)}</strong> · السجلات: <strong>${chosen.recs}</strong></div>
           <div class="muted">الأخوار: <strong style="color:var(--fg);">${[...chosen.sites].map(i => SITES[i]).join('، ')}</strong></div>
         </div>
         <div style="font-weight:700;font-size:13px;">التوزيع الشهري (2026):</div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">${MONTHS.map((m, idx) => {
           const mc = spRows.filter(r => r[0] === idx).reduce((s, r) => s + r[4], 0);
-          return `<div class="subcard" style="text-align:center;padding:8px;${mc ? 'border-color:var(--primary);background:rgba(232,139,43,0.14);' : 'opacity:0.45;'}">
-            <div style="font-size:11.5px;">${m}</div><strong class="tabular">${mc || '—'}</strong>
-          </div>`;
+          return `<div class="subcard" style="text-align:center;padding:8px;${mc ? 'border-color:var(--primary);background:rgba(245,158,11,0.14);' : 'opacity:0.45;'}"><div style="font-size:11.5px;">${m}</div><strong class="tabular">${mc || '—'}</strong></div>`;
         }).join('')}</div>`;
     }
-
     function renderTable(rows) {
       const q = state.search.trim().toLowerCase();
       const flt = q ? rows.filter(r => r[3].toLowerCase().includes(q) || SITES[r[2]].includes(q) || MONTHS[r[0]].includes(q)) : rows;
       document.getElementById('tableCountHint').textContent = `يعرض ${fmt(flt.length)} سجل رصد بإجمالي ${fmt(flt.reduce((s, r) => s + r[4], 0))} فرداً`;
       document.getElementById('recordsTbody').innerHTML = flt.map((r, i) => `
-        <tr>
-          <td class="tabular muted">${i + 1}</td><td>${MONTHS[r[0]]}</td><td class="muted">${QUARTERS[r[1]]}</td>
-          <td>${SITES[r[2]]}</td><td><strong>${r[3]}</strong></td><td class="tabular" style="color:var(--primary);font-weight:700;">${fmt(r[4])}</td>
-          <td class="muted">${r[5]}</td><td class="tabular muted">${r[6] != null ? r[6] + '°م' : '—'}</td>
-        </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;padding:24px;" class="muted">لا توجد نتائج مطابقة.</td></tr>';
+        <tr><td class="tabular muted">${i + 1}</td><td>${MONTHS[r[0]]}</td><td class="muted">${QUARTERS[r[1]]}</td><td>${SITES[r[2]]}</td><td><strong>${r[3]}</strong></td><td class="tabular" style="color:var(--primary);font-weight:700;">${fmt(r[4])}</td><td class="muted">${r[5]}</td><td class="tabular muted">${r[6] != null ? r[6] + '°م' : '—'}</td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;padding:24px;" class="muted">لا توجد نتائج مطابقة.</td></tr>';
     }
-
     function renderAll() {
       const rows = getFiltered();
-      renderKPIs(rows); renderDonutGauges(rows); renderMonthlyChart(rows); renderSiteComparison(rows); renderSpeciesTab(rows); renderTable(rows); draw3D();
+      renderKPIs(rows); renderPolarRadar(rows); renderDonutGauges(rows); renderMonthlyChart(rows); renderSiteComparison(rows); renderSpeciesTab(rows); renderTable(rows); draw3D();
+    }
+
+    // Guided Tour Logic
+    function showTourStep(idx) {
+      state.tourIdx = (idx + TOUR_STEPS.length) % TOUR_STEPS.length;
+      const st = TOUR_STEPS[state.tourIdx];
+      document.getElementById('tourBanner').classList.remove('hidden');
+      document.getElementById('tourStepBadge').textContent = `${state.tourIdx + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tourTitle').textContent = st.title;
+      document.getElementById('tourDesc').textContent = st.desc;
+      if (st.site != null) { state.mapSite = st.site; renderMapSiteCard(); }
+      switchTab(st.tab);
     }
 
     // Event Wiring
+    document.getElementById('tourBtn').addEventListener('click', () => showTourStep(0));
+    document.getElementById('tourNext').addEventListener('click', () => showTourStep(state.tourIdx + 1));
+    document.getElementById('tourPrev').addEventListener('click', () => showTourStep(state.tourIdx - 1));
+    document.getElementById('tourStop').addEventListener('click', () => { state.tourIdx = -1; document.getElementById('tourBanner').classList.add('hidden'); });
+    document.querySelectorAll('.map-pin').forEach(p => p.addEventListener('click', () => { state.mapSite = Number(p.dataset.mapsite); renderMapSiteCard(); }));
+    document.querySelectorAll('.radar-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.radar = btn.dataset.radar;
+      document.querySelectorAll('.radar-btn').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
+      renderPolarRadar(getFiltered());
+    }));
     document.getElementById('themeBtn').addEventListener('click', e => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      const next = cur === 'dark' ? 'light' : 'dark';
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      e.target.textContent = next === 'dark' ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن';
+      e.target.textContent = next === 'dark' ? '☀️ فاتح' : '🌙 داكن';
       setTimeout(draw3D, 20);
     });
     document.getElementById('copyLinkBtn').addEventListener('click', e => {
-      navigator.clipboard?.writeText(window.location.href).then(() => {
-        const old = e.target.textContent;
-        e.target.textContent = '✅ تم نسخ الرابط!';
-        setTimeout(() => { e.target.textContent = old; }, 2200);
-      }).catch(() => {});
+      navigator.clipboard?.writeText(window.location.href).then(() => { const old = e.target.textContent; e.target.textContent = '✅ تم النسخ'; setTimeout(() => { e.target.textContent = old; }, 2200); }).catch(() => {});
     });
     document.querySelectorAll('#quarterFilters button').forEach(btn => btn.addEventListener('click', () => {
-      state.quarter = btn.dataset.q;
-      document.querySelectorAll('#quarterFilters button').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
-      renderAll();
+      state.quarter = btn.dataset.q; document.querySelectorAll('#quarterFilters button').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false'); renderAll();
     }));
     document.getElementById('siteFilter').addEventListener('change', e => { state.site = e.target.value; renderAll(); });
     document.getElementById('periodFilter').addEventListener('change', e => { state.period = e.target.value; renderAll(); });
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
       state.quarter = 'all'; state.site = 'all'; state.period = 'all'; state.search = '';
       document.getElementById('siteFilter').value = 'all'; document.getElementById('periodFilter').value = 'all'; document.getElementById('speciesSearch').value = '';
-      document.querySelectorAll('#quarterFilters button').forEach(b => b.dataset.active = (b.dataset.q === 'all') ? 'true' : 'false');
-      renderAll();
+      document.querySelectorAll('#quarterFilters button').forEach(b => b.dataset.active = (b.dataset.q === 'all') ? 'true' : 'false'); renderAll();
     });
     document.querySelectorAll('.metric-btn').forEach(btn => btn.addEventListener('click', () => {
-      state.metric = btn.dataset.metric;
-      document.querySelectorAll('.metric-btn').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
-      renderMonthlyChart(getFiltered());
+      state.metric = btn.dataset.metric; document.querySelectorAll('.metric-btn').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false'); renderMonthlyChart(getFiltered());
     }));
     document.querySelectorAll('.m3d-btn').forEach(btn => btn.addEventListener('click', () => {
-      state.metric3d = btn.dataset.m3d;
-      document.querySelectorAll('.m3d-btn').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
-      draw3D();
+      state.metric3d = btn.dataset.m3d; document.querySelectorAll('.m3d-btn').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false'); draw3D();
     }));
+    document.getElementById('camIsoBtn').addEventListener('click', () => { yaw = -0.58; pitch = 0.44; draw3D(); });
+    document.getElementById('camTopBtn').addEventListener('click', () => { yaw = 0; pitch = 1.15; draw3D(); });
     document.getElementById('toggleSpinBtn').addEventListener('click', e => { autoSpin = !autoSpin; e.target.textContent = autoSpin ? '⏸ إيقاف الدوران' : '▶ تشغيل الدوران'; });
-    document.getElementById('reset3dBtn').addEventListener('click', () => { yaw = -0.58; pitch = 0.44; draw3D(); });
     document.querySelectorAll('#photoSitePills button').forEach(btn => btn.addEventListener('click', () => {
-      state.photoSite = btn.dataset.psite;
-      document.querySelectorAll('#photoSitePills button').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
-      renderPhotos();
+      state.photoSite = btn.dataset.psite; document.querySelectorAll('#photoSitePills button').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false'); renderPhotos();
     }));
     document.getElementById('speciesSearch').addEventListener('input', e => { state.search = e.target.value; renderTable(getFiltered()); });
     document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
+    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(state.lbIdx - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openLightbox(state.lbIdx + 1));
     document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.add('hidden'); });
-    document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
-      const target = tab.dataset.tab;
-      document.querySelectorAll('[role="tab"]').forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
-      ['infographic', 'chart3d', 'photos', 'species', 'records'].forEach(id => document.getElementById('tab-' + id).classList.toggle('hidden', id !== target));
-      if (target === 'chart3d') setTimeout(draw3D, 30);
-    }));
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('lightbox').classList.contains('hidden')) return;
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.add('hidden');
+      if (e.key === 'ArrowLeft') openLightbox(state.lbIdx + 1);
+      if (e.key === 'ArrowRight') openLightbox(state.lbIdx - 1);
+    });
+    document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
       const rows = getFiltered();
-      const header = ['الشهر', 'الربع', 'الموقع', 'اسم الطائر', 'العدد', 'الفترة', 'درجة الحرارة'];
-      const lines = [header.join(','), ...rows.map(r => [MONTHS[r[0]], QUARTERS[r[1]], SITES[r[2]], `"${r[3]}"`, r[4], r[5], r[6] ?? ''].join(','))];
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'musandam_wetlands_goal_2026.csv'; a.click();
+      const lines = [['الشهر','الربع','الموقع','اسم الطائر','العدد','الفترة','درجة الحرارة'].join(','), ...rows.map(r => [MONTHS[r[0]], QUARTERS[r[1]], SITES[r[2]], `"${r[3]}"`, r[4], r[5], r[6] ?? ''].join(','))];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'musandam_wetlands_goal_2026.csv'; a.click();
     });
 
-    renderArchiveLists(); renderPhotos(); renderAll();
+    renderMapSiteCard(); renderArchiveLists(); renderPhotos(); renderAll();
   </script>
 </body>
 </html>
