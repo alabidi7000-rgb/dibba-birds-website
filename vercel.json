@@ -1,6 +1,7 @@
 {
   "version": 2,
   "rewrites": [
+    { "source": "/musandam-2026", "destination": "/musandam-wetlands-2026.html" },
     { "source": "/api/telegram", "destination": "/api/telegram" },
     { "source": "/api/(.*)", "destination": "/api/rafef?route=$1" }
   ],
