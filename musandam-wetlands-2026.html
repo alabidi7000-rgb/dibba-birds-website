@@ -14,6 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root, [data-theme="dark"] {
       --bg: #041C21;
@@ -273,6 +275,43 @@
     }
     .map-pin { cursor: pointer; transition: transform 0.2s ease; }
     .map-pin:hover { filter: brightness(1.2); }
+    #musandamLeafletMap { width: 100%; height: 490px; border-radius: 16px; z-index: 1; background: #072A32; }
+    .leaflet-container { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+    .khor-hub-pin {
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .khor-hub-dot {
+      width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #041C21; border: 2.5px solid #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(45,212,191,0.28), 0 6px 16px rgba(0,0,0,0.45);
+      transition: transform 0.18s ease;
+    }
+    .khor-hub-pin:hover .khor-hub-dot { transform: scale(1.12); }
+    .khor-hub-label {
+      background: rgba(4, 24, 28, 0.9); color: #FFFFFF; border-radius: 999px;
+      padding: 2px 9px; font-size: 11px; font-weight: 700; white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.28); box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .bird-map-badge {
+      position: relative; width: 44px; height: 44px; border-radius: 50%;
+      background: #FFFFFF; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.48); cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .bird-map-badge:hover { transform: scale(1.18); z-index: 999 !important; box-shadow: 0 10px 24px rgba(0,0,0,0.6); }
+    .bird-map-badge img { width: 36px; height: 36px; border-radius: 50%; object-fit: contain; display: block; }
+    .bird-map-count {
+      position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%);
+      padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+      color: #041C21; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    .map-overlay-pill {
+      position: absolute; top: 12px; right: 12px; z-index: 450; pointer-events: none;
+      background: rgba(4, 24, 28, 0.88); color: #FFFFFF; border: 1px solid var(--c1);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35); backdrop-filter: blur(8px);
+    }
+    @media (max-width: 640px) { #musandamLeafletMap { height: 400px; } }
 
     /* ===== 3D CANVAS ===== */
     .canvas-wrap { position: relative; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
@@ -536,8 +575,23 @@
             <button data-mm="7" class="pill">سبتمبر</button>
           </div>
 
-          <div class="map-stage" style="min-height:420px;">
-            <svg id="musandamBirdMap" viewBox="0 0 720 430" style="width:100%;height:auto;display:block;"></svg>
+          <!-- Map Layer & Quick Fly-To Khor Bar -->
+          <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+            <div id="mapFlyPills" class="pill-group" style="gap:5px;">
+              <button data-fly="all" data-active="true" class="pill">🗺 كل مسندم</button>
+              <button data-fly="0" class="pill">📍 خور الميناء (دبا)</button>
+              <button data-fly="1" class="pill">📍 خور قدا (خصب)</button>
+              <button data-fly="2" class="pill">📍 خور نجد (خصب)</button>
+            </div>
+            <div id="mapLayerPills" class="pill-group" style="gap:5px;">
+              <button data-layer="satellite" data-active="true" class="pill">🛰 قمر صناعي طبيعي</button>
+              <button data-layer="topo" class="pill">🏔 تضاريس طبيعية</button>
+            </div>
+          </div>
+
+          <div class="map-stage" style="min-height:490px;">
+            <div id="mapMonthOverlay" class="map-overlay-pill">📅 فبراير – سبتمبر 2026</div>
+            <div id="musandamLeafletMap"></div>
           </div>
 
           <!-- Bird Guild Legend -->
@@ -848,27 +902,96 @@
         sorted.map(([sp, c]) => `<option value="${sp}">${classifyGuild(sp).icon} ${sp} (${fmt(c)})</option>`).join('');
     }
 
+    // ===== REAL NATURAL SATELLITE & TOPO MAP (Leaflet + Esri World Imagery) =====
+    let leafletMap = null, tileLayers = null, activeTileLayer = null, birdLayerGroup = null;
+    const KHOR_GPS = [
+      { idx: 0, lat: 25.6305, lng: 56.2710, color: '#2DD4BF', name: 'خور الميناء (دبا)', zoom: 13 },
+      { idx: 1, lat: 26.2085, lng: 56.2155, color: '#F59E0B', name: 'خور قدا (خصب)', zoom: 13 },
+      { idx: 2, lat: 26.0775, lng: 56.3420, color: '#818CF8', name: 'خور نجد (خصب)', zoom: 13 }
+    ];
+
+    function initNaturalMap() {
+      if (leafletMap || typeof L === 'undefined') return;
+      leafletMap = L.map('musandamLeafletMap', {
+        center: [25.92, 56.27],
+        zoom: 9,
+        minZoom: 8,
+        maxZoom: 16,
+        zoomControl: true
+      });
+      tileLayers = {
+        satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Esri World Imagery · هيئة البيئة مسندم',
+          maxZoom: 17
+        }),
+        topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          attribution: 'OpenTopoMap · هيئة البيئة مسندم',
+          maxZoom: 16
+        })
+      };
+      activeTileLayer = tileLayers.satellite.addTo(leafletMap);
+      birdLayerGroup = L.layerGroup().addTo(leafletMap);
+      leafletMap.on('zoomend', () => renderBirdMap());
+    }
+
+    function flyToKhor(val) {
+      if (!leafletMap) return;
+      document.querySelectorAll('#mapFlyPills button').forEach(b => b.dataset.active = (b.dataset.fly === String(val)) ? 'true' : 'false');
+      if (val === 'all') {
+        leafletMap.flyTo([25.92, 56.27], 9, { duration: 0.9 });
+      } else {
+        const k = KHOR_GPS[Number(val)];
+        if (k) {
+          state.mapSite = k.idx;
+          renderMapSiteCard();
+          leafletMap.flyTo([k.lat, k.lng], k.zoom, { duration: 1.0 });
+        }
+      }
+    }
+
     function renderBirdMap() {
+      initNaturalMap();
       const rows = getMapFiltered();
       const totalInd = rows.reduce((s, r) => s + r[4], 0);
       const totalSpp = new Set(rows.map(r => r[3])).size;
       const mLabel = state.mapMonth === 'all' ? 'فبراير – سبتمبر 2026' : `شهر ${MONTHS[Number(state.mapMonth)]} 2026`;
       document.getElementById('mapStatusNote').textContent = `${mLabel} · ${fmt(totalInd)} فرداً · ${totalSpp} نوعاً`;
+      const ov = document.getElementById('mapMonthOverlay');
+      if (ov) ov.textContent = `📅 ${mLabel} · ${fmt(totalInd)} فرداً`;
 
-      const KHOR_COORDS = [
-        { idx: 0, x: 425, y: 318, lx: 585, ly: 318, anchor: 'middle', color: '#2DD4BF', name: 'خور الميناء (دبا)' },
-        { idx: 1, x: 256, y: 122, lx: 96, ly: 158, anchor: 'middle', color: '#F59E0B', name: 'خور قدا (خصب)' },
-        { idx: 2, x: 378, y: 175, lx: 572, ly: 168, anchor: 'middle', color: '#818CF8', name: 'خور نجد (خصب)' }
-      ];
+      if (!leafletMap || !birdLayerGroup) return;
+      birdLayerGroup.clearLayers();
 
-      const siteNodes = KHOR_COORDS.map(k => {
+      // Dynamic geographic orbit radius so bird icons stay neatly spaced at every zoom level!
+      const z = leafletMap.getZoom();
+      const degRadius = 0.085 * Math.pow(2, 9 - z);
+
+      // Subtle dashed coastal route connecting the 3 Musandam Khors
+      L.polyline([[26.2085, 56.2155], [26.0775, 56.3420], [25.6305, 56.2710]], {
+        color: '#F59E0B', weight: 2, dashArray: '6 7', opacity: 0.55
+      }).addTo(birdLayerGroup);
+
+      KHOR_GPS.forEach(k => {
         const sr = rows.filter(r => r[2] === k.idx);
         const ind = sr.reduce((s, r) => s + r[4], 0);
         const spp = new Set(sr.map(r => r[3])).size;
-        const active = state.mapSite === k.idx;
-        const radius = ind > 0 ? Math.min(28, Math.max(12, 10 + Math.sqrt(ind) * 0.55)) : 8;
 
-        // Top distinct species present at this Khor with their OWN white-background bird icons!
+        // Khor central hub marker
+        const hubHtml = `<div class="khor-hub-pin">
+          <div class="khor-hub-dot" style="background:${k.color};">${ind > 0 ? fmt(ind) : '0'}</div>
+          <div class="khor-hub-label" style="border-color:${k.color};">${k.name} (${spp})</div>
+        </div>`;
+        const hubMarker = L.marker([k.lat, k.lng], {
+          icon: L.divIcon({ className: '', html: hubHtml, iconSize: [120, 56], iconAnchor: [60, 20] }),
+          zIndexOffset: 200
+        }).addTo(birdLayerGroup);
+        hubMarker.on('click', () => {
+          state.mapSite = k.idx;
+          renderMapSiteCard();
+          flyToKhor(k.idx);
+        });
+
+        // Distinct per-species pure-white-background circular bird icons orbiting each Khor
         const spMap = new Map();
         sr.forEach(r => spMap.set(r[3], (spMap.get(r[3]) || 0) + r[4]));
         const topSpp = [...spMap.entries()]
@@ -876,79 +999,35 @@
           .sort((a, b) => (b.media ? 1 : 0) - (a.media ? 1 : 0) || b.count - a.count)
           .slice(0, 6);
 
-        const orbitR = radius + 34;
-        const baseAngle = k.idx === 1 ? -2.35 : (k.idx === 2 ? -0.95 : 2.15);
-        const guildPins = topSpp.map((sp, si) => {
-          const ang = baseAngle + (si - (topSpp.length - 1) / 2) * 0.64;
-          const gx = k.x + Math.cos(ang) * orbitR;
-          const gy = k.y + Math.sin(ang) * orbitR;
-          const clipId = `clip-k${k.idx}-s${si}`;
-          const safeName = sp.name.replace(/"/g, '&quot;');
-          if (sp.media && sp.media.icon) {
-            return `
-            <g class="map-pin sp-map-pin" data-mapsite="${k.idx}" data-spname="${safeName}" transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})">
-              <title>${safeName} (${fmt(sp.count)} فرد) — اضغط لعرض الصورة والرسمة العلمية</title>
-              <line x1="${(k.x - gx).toFixed(1)}" y1="${(k.y - gy).toFixed(1)}" x2="0" y2="0" stroke="${sp.g.color}" stroke-width="1.3" opacity="0.55"/>
-              <defs><clipPath id="${clipId}"><circle r="20" cx="0" cy="0"/></clipPath></defs>
-              <circle r="21.5" fill="#FFFFFF" stroke="${sp.g.color}" stroke-width="2.4"/>
-              <image href="${sp.media.icon}" x="-20" y="-20" width="40" height="40" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid meet"/>
-              <rect x="-20" y="15" width="40" height="14" rx="7" fill="${sp.g.color}"/>
-              <text y="25" text-anchor="middle" fill="#041C21" font-size="9.5" font-weight="700">${fmt(sp.count)}</text>
-            </g>`;
-          }
-          return `
-            <g class="map-pin sp-map-pin" data-mapsite="${k.idx}" data-spname="${safeName}" transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})">
-              <title>${safeName} (${fmt(sp.count)} فرد)</title>
-              <line x1="${(k.x - gx).toFixed(1)}" y1="${(k.y - gy).toFixed(1)}" x2="0" y2="0" stroke="${sp.g.color}" stroke-width="1.2" opacity="0.55"/>
-              <circle r="18" fill="#FFFFFF" stroke="${sp.g.color}" stroke-width="2"/>
-              <text y="6" text-anchor="middle" font-size="16">${sp.g.icon}</text>
-              <rect x="-19" y="13" width="38" height="14" rx="7" fill="${sp.g.color}"/>
-              <text y="23" text-anchor="middle" fill="#041C21" font-size="9.5" font-weight="700">${fmt(sp.count)}</text>
-            </g>`;
-        }).join('');
+        const baseAng = k.idx === 1 ? Math.PI * 0.85 : (k.idx === 2 ? Math.PI * 0.12 : -Math.PI * 0.15);
+        topSpp.forEach((sp, si) => {
+          const ang = baseAng + (si - (topSpp.length - 1) / 2) * 0.62;
+          const bLat = k.lat + Math.sin(ang) * degRadius;
+          const bLng = k.lng + Math.cos(ang) * degRadius * 1.12;
 
-        return `
-          ${guildPins}
-          <g class="map-pin" data-mapsite="${k.idx}" transform="translate(${k.x},${k.y})">
-            ${ind > 0 ? `<circle r="${(radius + 10).toFixed(1)}" fill="${k.color}" opacity="0.22" class="hotspot-pulse"/>` : ''}
-            <circle r="${radius.toFixed(1)}" fill="${k.color}" fill-opacity="${ind > 0 ? 0.88 : 0.25}" stroke="${active ? '#FFFFFF' : k.color}" stroke-width="${active ? 3 : 1.5}"/>
-            <text y="4" text-anchor="middle" fill="#041C21" font-size="11" font-weight="700">${ind > 0 ? fmt(ind) : '0'}</text>
-          </g>
-          <g class="map-pin" data-mapsite="${k.idx}">
-            <line x1="${k.x}" y1="${k.y}" x2="${k.lx}" y2="${k.ly}" stroke="${k.color}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"/>
-            <rect x="${k.lx - 78}" y="${k.ly - 22}" width="156" height="44" rx="11" fill="rgba(4,24,28,0.92)" stroke="${active ? '#FFFFFF' : k.color}" stroke-width="${active ? 2 : 1.2}"/>
-            <text x="${k.lx}" y="${k.ly - 4}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${k.name}</text>
-            <text x="${k.lx}" y="${k.ly + 13}" text-anchor="middle" fill="${k.color}" font-size="11" font-weight="600">${ind > 0 ? `${fmt(ind)} فرد · ${spp} نوعاً` : 'لا يوجد رصد لهذا الفلتر'}</text>
-          </g>`;
-      }).join('');
+          L.polyline([[k.lat, k.lng], [bLat, bLng]], {
+            color: sp.g.color, weight: 1.5, opacity: 0.65
+          }).addTo(birdLayerGroup);
 
-      document.getElementById('musandamBirdMap').innerHTML = `
-        <defs>
-          <linearGradient id="landGrad2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#17575A" stop-opacity="0.88"/>
-            <stop offset="100%" stop-color="#0A2C32" stop-opacity="0.96"/>
-          </linearGradient>
-          <pattern id="gridPat2" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-          </pattern>
-        </defs>
-        <rect width="720" height="430" fill="url(#gridPat2)"/>
-        <path d="M195,425 L208,340 L182,285 L202,220 L238,165 L260,104 L292,50 L340,34 L378,56 L396,104 L378,150 L416,184 L400,234 L430,296 L410,364 L424,425 Z"
-              fill="url(#landGrad2)" stroke="rgba(45,212,191,0.45)" stroke-width="2"/>
-        <text x="115" y="64" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">مضيق هرمز</text>
-        <text x="615" y="96" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">بحر عُمان</text>
-        <text x="306" y="246" fill="rgba(255,255,255,0.28)" font-size="15" font-weight="700" text-anchor="middle">جبال مسندم</text>
-        <rect x="16" y="14" width="196" height="30" rx="15" fill="rgba(4,24,28,0.85)" stroke="var(--c1)" stroke-width="1"/>
-        <text x="114" y="33" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">📅 ${mLabel}</text>
-        <path d="M256,122 Q342,148 378,175 T425,318" fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5"/>
-        ${siteNodes}`;
+          const inner = (sp.media && sp.media.icon)
+            ? `<img src="${sp.media.icon}" alt="${sp.name}">`
+            : `<span style="font-size:20px;">${sp.g.icon}</span>`;
+          const badgeHtml = `<div class="bird-map-badge" style="border:2.5px solid ${sp.g.color};" title="${sp.name} (${fmt(sp.count)} فرد) — اضغط للصورة والرسمة العلمية">
+            ${inner}
+            <span class="bird-map-count" style="background:${sp.g.color};">${fmt(sp.count)}</span>
+          </div>`;
 
-      document.querySelectorAll('#musandamBirdMap .map-pin').forEach(el => {
-        el.addEventListener('click', () => {
-          state.mapSite = Number(el.dataset.mapsite);
-          renderBirdMap();
-          renderMapSiteCard();
-          if (el.dataset.spname) openSpeciesModal(el.dataset.spname);
+          const bMarker = L.marker([bLat, bLng], {
+            icon: L.divIcon({ className: '', html: badgeHtml, iconSize: [44, 44], iconAnchor: [22, 22] }),
+            zIndexOffset: 300 + si
+          }).addTo(birdLayerGroup);
+
+          bMarker.bindTooltip(`<strong>${sp.name}</strong><br>${fmt(sp.count)} فرد — ${k.name}`, { direction: 'top', offset: [0, -18] });
+          bMarker.on('click', () => {
+            state.mapSite = k.idx;
+            renderMapSiteCard();
+            openSpeciesModal(sp.name);
+          });
         });
       });
     }
@@ -968,6 +1047,7 @@
         document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
       });
       if (target === 'chart3d') setTimeout(draw3D, 30);
+      if (target === 'story' && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 60);
     }
 
     function renderMapSiteCard() {
@@ -1435,6 +1515,15 @@
     document.getElementById('smBtnPlate').addEventListener('click', () => setSpeciesModalMode('plate'));
     document.getElementById('smClose').addEventListener('click', () => document.getElementById('speciesModal').classList.add('hidden'));
     document.getElementById('speciesModal').addEventListener('click', e => { if (e.target.id === 'speciesModal') document.getElementById('speciesModal').classList.add('hidden'); });
+
+    document.querySelectorAll('#mapFlyPills button').forEach(btn => btn.addEventListener('click', () => flyToKhor(btn.dataset.fly)));
+    document.querySelectorAll('#mapLayerPills button').forEach(btn => btn.addEventListener('click', () => {
+      if (!leafletMap || !tileLayers) return;
+      const key = btn.dataset.layer;
+      document.querySelectorAll('#mapLayerPills button').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
+      if (activeTileLayer) leafletMap.removeLayer(activeTileLayer);
+      activeTileLayer = tileLayers[key].addTo(leafletMap);
+    }));
 
     populateMapSpeciesSelect(); renderBirdMap(); renderMapSiteCard(); renderArchiveLists(); renderPhotos(); renderAll();
   </script>
