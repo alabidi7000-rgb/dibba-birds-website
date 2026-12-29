@@ -135,6 +135,46 @@
     .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 700; }
     .btn.tour { background: linear-gradient(135deg, var(--c1), #0EA5E9); border: none; color: #041C21; font-weight: 700; box-shadow: 0 6px 20px rgba(45,212,191,0.32); }
 
+    /* ===== HERO FIELD PHOTOS MOSAIC STRIP ===== */
+    .hero-photos-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hero-photo-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+      padding: 0;
+      background: #041C21;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hero-photo-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+    .hero-photo-tile img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .hero-photo-tile:hover img { transform: scale(1.06); }
+    .hero-photo-cap {
+      position: absolute; inset-inline: 0; bottom: 0;
+      padding: 18px 10px 7px;
+      background: linear-gradient(to top, rgba(4, 24, 28, 0.92), transparent);
+      color: #FFFFFF;
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    @media (max-width: 780px) {
+      .hero-photos-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* ===== STORY SPOTLIGHT BANNER (Guided Tour) ===== */
     .tour-banner {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -323,6 +363,26 @@
             <button id="exportCsvBtn" type="button" class="btn">⬇ CSV</button>
             <a href="https://drive.google.com/drive/folders/13VC7a-lFjOW1cuYvsDaHLaIlF1vgmkQI" target="_blank" rel="noopener" class="btn primary">📁 Drive</a>
           </div>
+        </div>
+
+        <!-- Live Field Photos Visual Strip in Hero -->
+        <div class="hero-photos-strip" aria-label="صور ميدانية من أخوار محافظة مسندم 2026">
+          <button type="button" class="hero-photo-tile" onclick="openHeroPhoto(0)">
+            <img src="assets/musandam-2026/photo-01.jpg" alt="النحام الأكبر — خور الميناء بدبا">
+            <span class="hero-photo-cap"><span>النحام الأكبر · خور الميناء</span><span>🔍</span></span>
+          </button>
+          <button type="button" class="hero-photo-tile" onclick="openHeroPhoto(5)">
+            <img src="assets/musandam-2026/photo-06.jpg" alt="مسوحات سبتمبر — خور قدا">
+            <span class="hero-photo-cap"><span>مسح سبتمبر · خور قدا</span><span>🔍</span></span>
+          </button>
+          <button type="button" class="hero-photo-tile" onclick="openHeroPhoto(4)">
+            <img src="assets/musandam-2026/photo-05.jpg" alt="مسوحات أغسطس — خور نجد">
+            <span class="hero-photo-cap"><span>مسح أغسطس · خور نجد</span><span>🔍</span></span>
+          </button>
+          <button type="button" class="hero-photo-tile" onclick="openHeroPhoto(1)">
+            <img src="assets/musandam-2026/photo-02.jpg" alt="سرب الحنكور — خور الميناء بدبا">
+            <span class="hero-photo-cap"><span>سرب الحنكور · خور الميناء</span><span>🔍</span></span>
+          </button>
         </div>
 
         <!-- Guided Presentation Tour Banner -->
@@ -1014,6 +1074,10 @@
       document.getElementById('lbMeta').innerHTML = `<span>الموقع: ${p.site} · ${p.quarter}</span><span>${p.file}</span>`;
       document.getElementById('lightbox').classList.remove('hidden');
     }
+    window.openHeroPhoto = function (idx) {
+      state.lbList = FIELD_PHOTOS;
+      openLightbox(idx);
+    };
     function renderPhotos() {
       state.lbList = state.photoSite === 'all' ? FIELD_PHOTOS : FIELD_PHOTOS.filter(p => p.site === state.photoSite);
       document.getElementById('photoGrid').innerHTML = state.lbList.map((p, idx) => `
