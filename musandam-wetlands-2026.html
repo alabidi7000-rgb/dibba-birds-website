@@ -266,7 +266,7 @@
     [data-theme="light"] .map-stage {
       background: radial-gradient(circle at 35% 30%, rgba(13,148,136,0.15), #E2F1EF);
     }
-    .hotspot-pulse { animation: pulseRing 2.2s infinite ease-out; transform-origin: center; }
+    .hotspot-pulse { animation: pulseRing 2.2s infinite ease-out; transform-box: fill-box; transform-origin: center; }
     @keyframes pulseRing {
       0% { transform: scale(0.8); opacity: 0.9; }
       100% { transform: scale(2.4); opacity: 0; }
@@ -830,9 +830,9 @@
       document.getElementById('mapStatusNote').textContent = `${mLabel} · ${fmt(totalInd)} فرداً · ${totalSpp} نوعاً`;
 
       const KHOR_COORDS = [
-        { idx: 0, x: 425, y: 318, lx: 565, ly: 318, anchor: 'middle', color: '#2DD4BF', name: 'خور الميناء (دبا)' },
-        { idx: 1, x: 256, y: 122, lx: 118, ly: 116, anchor: 'middle', color: '#F59E0B', name: 'خور قدا (خصب)' },
-        { idx: 2, x: 378, y: 175, lx: 548, ly: 168, anchor: 'middle', color: '#818CF8', name: 'خور نجد (خصب)' }
+        { idx: 0, x: 425, y: 318, lx: 585, ly: 318, anchor: 'middle', color: '#2DD4BF', name: 'خور الميناء (دبا)' },
+        { idx: 1, x: 256, y: 122, lx: 96, ly: 158, anchor: 'middle', color: '#F59E0B', name: 'خور قدا (خصب)' },
+        { idx: 2, x: 378, y: 175, lx: 572, ly: 168, anchor: 'middle', color: '#818CF8', name: 'خور نجد (خصب)' }
       ];
 
       const siteNodes = KHOR_COORDS.map(k => {
