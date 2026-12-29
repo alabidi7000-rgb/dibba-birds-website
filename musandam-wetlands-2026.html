@@ -508,65 +508,48 @@
     <!-- TAB 1: INTERACTIVE MUSANDAM COASTAL MAP + POLAR MIGRATION RADAR -->
     <section id="tab-story" style="display:flex;flex-direction:column;gap:14px;">
       <div class="grid-2-1">
-        <!-- Interactive Stylized Musandam Map -->
+        <!-- Interactive Professional Monthly Bird Map of Musandam Khors -->
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="row-between" style="flex-wrap:wrap;">
+          <div class="row-between" style="flex-wrap:wrap;gap:10px;">
             <div>
-              <h2>🗺 خريطة الأخوار الساحلية التفاعلية — محافظة مسندم</h2>
-              <p class="muted">اضغط على أي نقطة مضيئة في الخريطة لاستكشاف هويته البيئية وأهم أنواعه وصورته الميدانية</p>
+              <h2>🗺 خريطة طيور أخوار مسندم التفاعلية (حسب الأشهر والأنواع)</h2>
+              <p class="muted">اختر الشهر أو النوع — أو اضغط «▶ تشغيل» لمشاهدة حركة أسراب الطيور ورموزها فوق الأخوار الثلاثة شهراً بشهر</p>
             </div>
-            <span class="badge glow">3 مواقع مسح معتمدة</span>
+            <div class="pill-group">
+              <button id="mapPlayBtn" type="button" class="pill" data-active="true">▶ تشغيل الأشهر</button>
+              <select id="mapSpeciesFilter" aria-label="تصفية الخريطة حسب النوع" style="max-width:190px;">
+                <option value="all">كل الأنواع (52 نوعاً)</option>
+              </select>
+            </div>
           </div>
-          <div class="map-stage">
-            <svg viewBox="0 0 680 370" style="width:100%;height:auto;display:block;">
-              <defs>
-                <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#154F52" stop-opacity="0.85"/>
-                  <stop offset="100%" stop-color="#0B2E34" stop-opacity="0.95"/>
-                </linearGradient>
-                <pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse">
-                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="680" height="370" fill="url(#gridPat)"/>
-              <!-- Stylized Musandam Peninsula Silhouette -->
-              <path d="M180,365 L190,290 L165,245 L182,190 L218,145 L242,88 L272,42 L318,28 L352,48 L368,92 L352,132 L386,160 L372,205 L398,258 L380,318 L394,365 Z"
-                    fill="url(#landGrad)" stroke="rgba(45,212,191,0.45)" stroke-width="2"/>
-              <!-- Sea Labels -->
-              <text x="112" y="108" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">مضيق هرمز</text>
-              <text x="530" y="185" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">بحر عُمان</text>
-              <text x="278" y="210" fill="rgba(255,255,255,0.32)" font-size="15" font-weight="700" text-anchor="middle">جبال محافظة مسندم</text>
 
-              <!-- Connecting Coastal Route Line -->
-              <path d="M242,108 Q325,135 352,152 T388,282" fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65"/>
+          <!-- Month Timeline Bar on Map -->
+          <div id="mapMonthPills" class="pill-group" style="gap:5px;">
+            <button data-mm="all" data-active="true" class="pill">الكل (فبراير–سبتمبر)</button>
+            <button data-mm="0" class="pill">فبراير</button>
+            <button data-mm="1" class="pill">مارس</button>
+            <button data-mm="2" class="pill">أبريل</button>
+            <button data-mm="3" class="pill">مايو</button>
+            <button data-mm="4" class="pill">يونيو</button>
+            <button data-mm="5" class="pill">يوليو</button>
+            <button data-mm="6" class="pill">أغسطس</button>
+            <button data-mm="7" class="pill">سبتمبر</button>
+          </div>
 
-              <!-- Hotspot 1: Khor Qada (Khasab) -->
-              <g class="map-pin" data-mapsite="1" transform="translate(242,108)">
-                <circle r="22" fill="var(--c2)" opacity="0.25" class="hotspot-pulse"/>
-                <circle r="11" fill="var(--c2)" stroke="#fff" stroke-width="2.5"/>
-                <rect x="-126" y="-20" width="110" height="40" rx="10" fill="rgba(4,28,33,0.88)" stroke="var(--c2)" stroke-width="1.2"/>
-                <text x="-71" y="-3" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">خور قدا</text>
-                <text x="-71" y="13" fill="var(--c2)" font-size="11" font-weight="600" text-anchor="middle">1,372 فرداً · 17 نوعاً</text>
-              </g>
+          <div class="map-stage" style="min-height:420px;">
+            <svg id="musandamBirdMap" viewBox="0 0 720 430" style="width:100%;height:auto;display:block;"></svg>
+          </div>
 
-              <!-- Hotspot 2: Khawr Najd (Khasab) -->
-              <g class="map-pin" data-mapsite="2" transform="translate(352,152)">
-                <circle r="20" fill="var(--c3)" opacity="0.25" class="hotspot-pulse"/>
-                <circle r="10" fill="var(--c3)" stroke="#fff" stroke-width="2.5"/>
-                <rect x="18" y="-20" width="118" height="40" rx="10" fill="rgba(4,28,33,0.88)" stroke="var(--c3)" stroke-width="1.2"/>
-                <text x="77" y="-3" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">خور نجد</text>
-                <text x="77" y="13" fill="var(--c3)" font-size="11" font-weight="600" text-anchor="middle">211 فرداً · 13 نوعاً</text>
-              </g>
-
-              <!-- Hotspot 3: Khor Al Mina (Dibba) -->
-              <g class="map-pin" data-mapsite="0" transform="translate(388,282)">
-                <circle r="24" fill="var(--c1)" opacity="0.28" class="hotspot-pulse"/>
-                <circle r="12" fill="var(--c1)" stroke="#fff" stroke-width="2.5"/>
-                <rect x="20" y="-22" width="136" height="44" rx="10" fill="rgba(4,28,33,0.9)" stroke="var(--c1)" stroke-width="1.4"/>
-                <text x="88" y="-4" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">خور الميناء (دبا)</text>
-                <text x="88" y="13" fill="var(--c1)" font-size="11" font-weight="600" text-anchor="middle">43 نوعاً · 402 فرداً</text>
-              </g>
-            </svg>
+          <!-- Bird Guild Legend -->
+          <div class="row-between" style="flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--muted);padding-top:2px;">
+            <div class="pill-group" style="gap:12px;">
+              <span>🦩 البلشونات وأبو ملعقة</span>
+              <span>🐧 الغاق السقطري والكبير</span>
+              <span>🕊 النوارس والخراشن</span>
+              <span>🐦 الخواضات والقطقاط</span>
+              <span>🦅 الجوارح والرفراف والطيور الجبلية</span>
+            </div>
+            <span id="mapStatusNote" class="tabular" style="font-weight:600;color:var(--c1);"></span>
           </div>
         </div>
 
@@ -811,8 +794,126 @@
       { tab: 'species', title: '5. الأنواع الأكثر رصداً وتوزيعها الشهري', desc: 'تعرّف على أعلى 15 نوعاً مرصوداً وتوزيع كل نوع عبر الأشهر والأخوار.' }
     ];
 
-    const state = { quarter: 'all', site: 'all', period: 'all', metric: 'individuals', metric3d: 'individuals', radar: 'species', mapSite: 0, photoSite: 'all', search: '', selectedSpecies: 'غاق سقطري', lbIdx: 0, lbList: FIELD_PHOTOS, tourIdx: -1 };
+    const state = { quarter: 'all', site: 'all', period: 'all', metric: 'individuals', metric3d: 'individuals', radar: 'species', mapSite: 0, mapMonth: 'all', mapSpecies: 'all', mapTimer: null, photoSite: 'all', search: '', selectedSpecies: 'غاق سقطري', lbIdx: 0, lbList: FIELD_PHOTOS, tourIdx: -1 };
     const fmt = n => Number(n || 0).toLocaleString('en-US');
+
+    function classifyGuild(name) {
+      if (/(بلشون|أبو ملعقة)/.test(name)) return { id: 'herons', icon: '🦩', label: 'البلشونات وأبو ملعقة', color: '#10B981' };
+      if (/(غاق)/.test(name)) return { id: 'cormorants', icon: '🐧', label: 'الغاق', color: '#F59E0B' };
+      if (/(نورس|خرشنة)/.test(name)) return { id: 'seabirds', icon: '🕊', label: 'النوارس والخراشن', color: '#38BDF8' };
+      if (/(قطقاط|طيطوي|كروان|دريجة|بقويقة|فلروب)/.test(name)) return { id: 'waders', icon: '🐦', label: 'الخواضات الساحلية', color: '#2DD4BF' };
+      return { id: 'other', icon: '🦅', label: 'الجوارح والرفراف والطيور الجبلية', color: '#FB7185' };
+    }
+
+    function getMapFiltered() {
+      return RAW_DATA.filter(r => {
+        if (state.mapMonth !== 'all' && String(r[0]) !== state.mapMonth) return false;
+        if (state.mapSpecies !== 'all' && r[3] !== state.mapSpecies) return false;
+        return true;
+      });
+    }
+
+    function populateMapSpeciesSelect() {
+      const counts = new Map();
+      RAW_DATA.forEach(r => counts.set(r[3], (counts.get(r[3]) || 0) + r[4]));
+      const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+      const sel = document.getElementById('mapSpeciesFilter');
+      sel.innerHTML = `<option value="all">كل الأنواع (${sorted.length} نوعاً)</option>` +
+        sorted.map(([sp, c]) => `<option value="${sp}">${classifyGuild(sp).icon} ${sp} (${fmt(c)})</option>`).join('');
+    }
+
+    function renderBirdMap() {
+      const rows = getMapFiltered();
+      const totalInd = rows.reduce((s, r) => s + r[4], 0);
+      const totalSpp = new Set(rows.map(r => r[3])).size;
+      const mLabel = state.mapMonth === 'all' ? 'فبراير – سبتمبر 2026' : `شهر ${MONTHS[Number(state.mapMonth)]} 2026`;
+      document.getElementById('mapStatusNote').textContent = `${mLabel} · ${fmt(totalInd)} فرداً · ${totalSpp} نوعاً`;
+
+      const KHOR_COORDS = [
+        { idx: 0, x: 425, y: 318, lx: 565, ly: 318, anchor: 'middle', color: '#2DD4BF', name: 'خور الميناء (دبا)' },
+        { idx: 1, x: 256, y: 122, lx: 118, ly: 116, anchor: 'middle', color: '#F59E0B', name: 'خور قدا (خصب)' },
+        { idx: 2, x: 378, y: 175, lx: 548, ly: 168, anchor: 'middle', color: '#818CF8', name: 'خور نجد (خصب)' }
+      ];
+
+      const siteNodes = KHOR_COORDS.map(k => {
+        const sr = rows.filter(r => r[2] === k.idx);
+        const ind = sr.reduce((s, r) => s + r[4], 0);
+        const spp = new Set(sr.map(r => r[3])).size;
+        const active = state.mapSite === k.idx;
+        const radius = ind > 0 ? Math.min(28, Math.max(12, 10 + Math.sqrt(ind) * 0.55)) : 8;
+
+        // Aggregate guilds present at this Khor for the active month/species filter
+        const gMap = new Map();
+        sr.forEach(r => {
+          const g = classifyGuild(r[3]);
+          const cur = gMap.get(g.id) || { ...g, count: 0, species: new Set() };
+          cur.count += r[4];
+          cur.species.add(r[3]);
+          gMap.set(g.id, cur);
+        });
+        const guilds = [...gMap.values()].sort((a, b) => b.count - a.count);
+
+        // Orbit bird guild icon badges cleanly around each Khor pin
+        const orbitR = radius + 28;
+        const baseAngle = k.idx === 1 ? -2.35 : (k.idx === 2 ? -0.95 : 2.15);
+        const guildPins = guilds.map((g, gi) => {
+          const ang = baseAngle + (gi - (guilds.length - 1) / 2) * 0.68;
+          const gx = k.x + Math.cos(ang) * orbitR;
+          const gy = k.y + Math.sin(ang) * orbitR;
+          return `
+            <g class="map-pin" data-mapsite="${k.idx}" transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})">
+              <line x1="${(k.x - gx).toFixed(1)}" y1="${(k.y - gy).toFixed(1)}" x2="0" y2="0" stroke="${g.color}" stroke-width="1.2" opacity="0.55"/>
+              <circle r="16" fill="rgba(4,24,28,0.92)" stroke="${g.color}" stroke-width="2"/>
+              <text y="5" text-anchor="middle" font-size="15">${g.icon}</text>
+              <rect x="-19" y="11" width="38" height="14" rx="7" fill="${g.color}"/>
+              <text y="21" text-anchor="middle" fill="#041C21" font-size="9.5" font-weight="700">${fmt(g.count)}</text>
+            </g>`;
+        }).join('');
+
+        return `
+          ${guildPins}
+          <g class="map-pin" data-mapsite="${k.idx}" transform="translate(${k.x},${k.y})">
+            ${ind > 0 ? `<circle r="${(radius + 10).toFixed(1)}" fill="${k.color}" opacity="0.22" class="hotspot-pulse"/>` : ''}
+            <circle r="${radius.toFixed(1)}" fill="${k.color}" fill-opacity="${ind > 0 ? 0.88 : 0.25}" stroke="${active ? '#FFFFFF' : k.color}" stroke-width="${active ? 3 : 1.5}"/>
+            <text y="4" text-anchor="middle" fill="#041C21" font-size="11" font-weight="700">${ind > 0 ? fmt(ind) : '0'}</text>
+          </g>
+          <g class="map-pin" data-mapsite="${k.idx}">
+            <line x1="${k.x}" y1="${k.y}" x2="${k.lx}" y2="${k.ly}" stroke="${k.color}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"/>
+            <rect x="${k.lx - 78}" y="${k.ly - 22}" width="156" height="44" rx="11" fill="rgba(4,24,28,0.92)" stroke="${active ? '#FFFFFF' : k.color}" stroke-width="${active ? 2 : 1.2}"/>
+            <text x="${k.lx}" y="${k.ly - 4}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${k.name}</text>
+            <text x="${k.lx}" y="${k.ly + 13}" text-anchor="middle" fill="${k.color}" font-size="11" font-weight="600">${ind > 0 ? `${fmt(ind)} فرد · ${spp} نوعاً` : 'لا يوجد رصد لهذا الفلتر'}</text>
+          </g>`;
+      }).join('');
+
+      document.getElementById('musandamBirdMap').innerHTML = `
+        <defs>
+          <linearGradient id="landGrad2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#17575A" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#0A2C32" stop-opacity="0.96"/>
+          </linearGradient>
+          <pattern id="gridPat2" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="720" height="430" fill="url(#gridPat2)"/>
+        <path d="M195,425 L208,340 L182,285 L202,220 L238,165 L260,104 L292,50 L340,34 L378,56 L396,104 L378,150 L416,184 L400,234 L430,296 L410,364 L424,425 Z"
+              fill="url(#landGrad2)" stroke="rgba(45,212,191,0.45)" stroke-width="2"/>
+        <text x="115" y="64" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">مضيق هرمز</text>
+        <text x="615" y="96" fill="var(--muted)" font-size="13" font-weight="600" text-anchor="middle">بحر عُمان</text>
+        <text x="306" y="246" fill="rgba(255,255,255,0.28)" font-size="15" font-weight="700" text-anchor="middle">جبال مسندم</text>
+        <rect x="16" y="14" width="196" height="30" rx="15" fill="rgba(4,24,28,0.85)" stroke="var(--c1)" stroke-width="1"/>
+        <text x="114" y="33" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">📅 ${mLabel}</text>
+        <path d="M256,122 Q342,148 378,175 T425,318" fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.5"/>
+        ${siteNodes}`;
+
+      document.querySelectorAll('#musandamBirdMap .map-pin').forEach(el => {
+        el.addEventListener('click', () => {
+          state.mapSite = Number(el.dataset.mapsite);
+          renderBirdMap();
+          renderMapSiteCard();
+        });
+      });
+    }
 
     function getFiltered() {
       return RAW_DATA.filter(r => {
@@ -833,19 +934,22 @@
 
     function renderMapSiteCard() {
       const idx = state.mapSite, meta = SITE_META[idx];
-      const sr = RAW_DATA.filter(r => r[2] === idx);
+      const sr = getMapFiltered().filter(r => r[2] === idx);
       const ind = sr.reduce((s, r) => s + r[4], 0);
       const spp = new Set(sr.map(r => r[3])).size;
+      const temps = sr.map(r => r[6]).filter(t => typeof t === 'number');
+      const avgT = temps.length ? (temps.reduce((a, b) => a + b, 0) / temps.length).toFixed(1) + '°م' : '—';
       const topMap = new Map();
       sr.forEach(r => topMap.set(r[3], (topMap.get(r[3]) || 0) + r[4]));
-      const top3 = [...topMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+      const topList = [...topMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const periodTitle = state.mapMonth === 'all' ? 'جميع الأشهر (فبراير–سبتمبر)' : `شهر ${MONTHS[Number(state.mapMonth)]} 2026`;
 
       document.getElementById('mapSiteCard').innerHTML = `
         <div class="row-between">
           <div>
             <span class="badge glow" style="border-color:${SITE_COLORS[idx]};color:${SITE_COLORS[idx]};">${meta.badge}</span>
             <h2 style="margin-top:6px;">${SITES[idx]}</h2>
-            <div class="muted" style="font-size:12px;">${meta.wilayat} · محافظة مسندم</div>
+            <div class="muted" style="font-size:12px;">${meta.wilayat} · ${periodTitle}</div>
           </div>
           <div class="pill-group">
             ${SITES.map((_, i) => `<button type="button" class="pill map-switch" data-ms="${i}" data-active="${i === idx}">${i + 1}</button>`).join('')}
@@ -855,16 +959,18 @@
           <img src="${meta.photo}" alt="${SITES[idx]}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
-          <div class="subcard" style="padding:9px;"><div style="font-size:16px;font-weight:700;color:${SITE_COLORS[idx]};" class="tabular">${fmt(ind)}</div><div class="muted" style="font-size:11px;">فرداً</div></div>
-          <div class="subcard" style="padding:9px;"><div style="font-size:16px;font-weight:700;" class="tabular">${spp}</div><div class="muted" style="font-size:11px;">نوعاً</div></div>
-          <div class="subcard" style="padding:9px;"><div style="font-size:16px;font-weight:700;" class="tabular">${sr.length}</div><div class="muted" style="font-size:11px;">سجلاً</div></div>
+          <div class="subcard" style="padding:8px;"><div style="font-size:16px;font-weight:700;color:${SITE_COLORS[idx]};" class="tabular">${fmt(ind)}</div><div class="muted" style="font-size:11px;">فرداً</div></div>
+          <div class="subcard" style="padding:8px;"><div style="font-size:16px;font-weight:700;" class="tabular">${spp}</div><div class="muted" style="font-size:11px;">نوعاً</div></div>
+          <div class="subcard" style="padding:8px;"><div style="font-size:15px;font-weight:700;" class="tabular">${avgT}</div><div class="muted" style="font-size:11px;">متوسط الحرارة</div></div>
         </div>
-        <p class="muted" style="font-size:12.5px;">${meta.desc}</p>
         <div class="subcard" style="padding:10px 12px;">
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">أبرز 3 أنواع في ${SITES[idx]}:</div>
-          ${top3.map(([n, c]) => `<div class="row-between" style="font-size:12px;padding:2px 0;"><span>• ${n}</span><strong class="tabular" style="color:${SITE_COLORS[idx]};">${fmt(c)} فرد</strong></div>`).join('')}
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">الأنواع المرصودة في ${SITES[idx]} (${periodTitle}):</div>
+          ${topList.length ? topList.map(([n, c]) => {
+            const g = classifyGuild(n);
+            return `<div class="row-between" style="font-size:12px;padding:3px 0;border-bottom:1px solid var(--border);"><span>${g.icon} ${n}</span><strong class="tabular" style="color:${g.color};">${fmt(c)} فرد</strong></div>`;
+          }).join('') : '<div class="muted" style="font-size:12px;">لا توجد مشاهدات لهذا النوع/الشهر في هذا الخور.</div>'}
         </div>`;
-      document.querySelectorAll('.map-switch').forEach(b => b.addEventListener('click', () => { state.mapSite = Number(b.dataset.ms); renderMapSiteCard(); }));
+      document.querySelectorAll('.map-switch').forEach(b => b.addEventListener('click', () => { state.mapSite = Number(b.dataset.ms); renderBirdMap(); renderMapSiteCard(); }));
     }
 
     function renderPolarRadar(rows) {
@@ -1213,7 +1319,39 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'musandam_wetlands_goal_2026.csv'; a.click();
     });
 
-    renderMapSiteCard(); renderArchiveLists(); renderPhotos(); renderAll();
+    // Interactive Bird Map Controls (Months + Species + Play/Pause Animation)
+    function setMapMonth(val) {
+      state.mapMonth = String(val);
+      document.querySelectorAll('#mapMonthPills button').forEach(b => b.dataset.active = (b.dataset.mm === state.mapMonth) ? 'true' : 'false');
+      renderBirdMap();
+      renderMapSiteCard();
+    }
+    document.querySelectorAll('#mapMonthPills button').forEach(btn => btn.addEventListener('click', () => {
+      if (state.mapTimer) { clearInterval(state.mapTimer); state.mapTimer = null; document.getElementById('mapPlayBtn').textContent = '▶ تشغيل الأشهر'; }
+      setMapMonth(btn.dataset.mm);
+    }));
+    document.getElementById('mapSpeciesFilter').addEventListener('change', e => {
+      state.mapSpecies = e.target.value;
+      renderBirdMap();
+      renderMapSiteCard();
+    });
+    document.getElementById('mapPlayBtn').addEventListener('click', e => {
+      if (state.mapTimer) {
+        clearInterval(state.mapTimer);
+        state.mapTimer = null;
+        e.target.textContent = '▶ تشغيل الأشهر';
+      } else {
+        let cur = state.mapMonth === 'all' ? 0 : (Number(state.mapMonth) + 1) % MONTHS.length;
+        setMapMonth(cur);
+        e.target.textContent = '⏸ إيقاف الحركة';
+        state.mapTimer = setInterval(() => {
+          cur = (cur + 1) % MONTHS.length;
+          setMapMonth(cur);
+        }, 1800);
+      }
+    });
+
+    populateMapSpeciesSelect(); renderBirdMap(); renderMapSiteCard(); renderArchiveLists(); renderPhotos(); renderAll();
   </script>
 </body>
 </html>
