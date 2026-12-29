@@ -748,6 +748,30 @@
     </div>
   </div>
 
+  <!-- Species Visual Card Modal (Real Photo + 2K Scientific Plate + White-BG Cutout) -->
+  <div id="speciesModal" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-box" style="max-width:780px;">
+      <div class="row-between" style="padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img id="smIcon" src="" alt="" style="width:46px;height:46px;border-radius:12px;background:#fff;object-fit:contain;padding:2px;border:1px solid var(--border);">
+          <div>
+            <strong id="smTitle" style="font-size:15px;"></strong>
+            <div id="smSci" class="muted" style="font-size:12px;font-style:italic;"></div>
+          </div>
+        </div>
+        <div class="pill-group">
+          <button id="smBtnPhoto" type="button" class="pill" data-active="true">📸 صورة الطائر</button>
+          <button id="smBtnPlate" type="button" class="pill">🎨 الرسمة العلمية 2K</button>
+          <button id="smClose" type="button" class="pill">✕ إغلاق</button>
+        </div>
+      </div>
+      <div id="smImgWrap" style="background:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:10px;">
+        <img id="smImg" src="" alt="" style="max-height:58vh;width:auto;max-width:100%;object-fit:contain;border-radius:10px;">
+      </div>
+      <div id="smFooter" class="row-between" style="padding:12px 16px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;font-size:12.5px;"></div>
+    </div>
+  </div>
+
   <script>
     const MONTHS = ['فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر'];
     const QUARTERS = ['الربع الأول', 'الربع الثاني', 'الربع الثالث'];
@@ -797,6 +821,8 @@
     const state = { quarter: 'all', site: 'all', period: 'all', metric: 'individuals', metric3d: 'individuals', radar: 'species', mapSite: 0, mapMonth: 'all', mapSpecies: 'all', mapTimer: null, photoSite: 'all', search: '', selectedSpecies: 'غاق سقطري', lbIdx: 0, lbList: FIELD_PHOTOS, tourIdx: -1 };
     const fmt = n => Number(n || 0).toLocaleString('en-US');
 
+    const SPECIES_MEDIA = {"أبو ملعقة": {"num": 14, "icon": "assets/musandam-2026/icons/sp-14.jpg", "photo": "assets/photos/bird-14.jpg", "plate": "assets/plates/plate-14.jpg", "sci": "Platalea leucorodia", "en": "Eurasian Spoonbill", "url": "https://dibbawetlands.github.io/species.html?id=bird-14"}, "بقويقة سوداء مخططة الذيل": {"num": 52, "icon": "assets/musandam-2026/icons/sp-52.jpg", "photo": "assets/photos/bird-52.jpg", "plate": "assets/plates/plate-52.jpg", "sci": "Limosa lapponica", "en": "Bar-tailed Godwit", "url": "https://dibbawetlands.github.io/species.html?id=bird-52"}, "بلشون أبيض صغير": {"num": 5, "icon": "assets/musandam-2026/icons/sp-5.jpg", "photo": "assets/photos/bird-05.jpg", "plate": "assets/plates/plate-5.jpg", "sci": "Egretta garzetta", "en": "Little Egret", "url": "https://dibbawetlands.github.io/species.html?id=bird-5"}, "بلشون أخضر ظهر": {"num": 3, "icon": "assets/musandam-2026/icons/sp-3.jpg", "photo": "assets/photos/bird-03.jpg", "plate": "assets/plates/plate-3.jpg", "sci": "Butorides striata", "en": "Striated Heron", "url": "https://dibbawetlands.github.io/species.html?id=bird-3"}, "بلشون رمادي": {"num": 2, "icon": "assets/musandam-2026/icons/sp-2.jpg", "photo": "assets/photos/bird-02.jpg", "plate": "assets/plates/plate-2.jpg", "sci": "Ardea cinerea", "en": "Grey Heron", "url": "https://dibbawetlands.github.io/species.html?id=bird-2"}, "بلشون صخر": {"num": 1, "icon": "assets/musandam-2026/icons/sp-1.jpg", "photo": "assets/photos/bird-01.jpg", "plate": "assets/plates/plate-1.jpg", "sci": "Egretta gularis", "en": "Western Reef Heron", "url": "https://dibbawetlands.github.io/species.html?id=bird-1"}, "بلشون قطعان": {"num": 7, "icon": "assets/musandam-2026/icons/sp-7.jpg", "photo": "assets/photos/bird-07.jpg", "plate": "assets/plates/plate-7.jpg", "sci": "Bubulcus ibis", "en": "Western Cattle Egret", "url": "https://dibbawetlands.github.io/species.html?id=bird-7"}, "بلشون ليل": {"num": 4, "icon": "assets/musandam-2026/icons/sp-4.jpg", "photo": "assets/photos/bird-04.jpg", "plate": "assets/plates/plate-4.jpg", "sci": "Nycticorax nycticorax", "en": "Black-crowned Night Heron", "url": "https://dibbawetlands.github.io/species.html?id=bird-4"}, "بلشون ليل أسود التاج": {"num": 4, "icon": "assets/musandam-2026/icons/sp-4.jpg", "photo": "assets/photos/bird-04.jpg", "plate": "assets/plates/plate-4.jpg", "sci": "Nycticorax nycticorax", "en": "Black-crowned Night Heron", "url": "https://dibbawetlands.github.io/species.html?id=bird-4"}, "خرشنة بيضاء خد": {"num": 66, "icon": "assets/musandam-2026/icons/sp-66.jpg", "photo": "assets/photos/bird-66.jpg", "plate": "assets/plates/plate-66.jpg", "sci": "Sterna repressa", "en": "White-cheeked Tern", "url": "https://dibbawetlands.github.io/species.html?id=bird-66"}, "خرشنة ساندويتش": {"num": 68, "icon": "assets/musandam-2026/icons/sp-68.jpg", "photo": "assets/photos/bird-68.jpg", "plate": "assets/plates/plate-68.jpg", "sci": "Thalasseus sandvicensis", "en": "Sandwich Tern", "url": "https://dibbawetlands.github.io/species.html?id=bird-68"}, "خرشنة سوندرز": {"num": 69, "icon": "assets/musandam-2026/icons/sp-69.jpg", "photo": "assets/photos/bird-69.jpg", "plate": "assets/plates/plate-69.jpg", "sci": "Sternula saundersi", "en": "Saunders's Tern", "url": "https://dibbawetlands.github.io/species.html?id=bird-69"}, "خرشنة شائعة": {"num": 66, "icon": "assets/musandam-2026/icons/sp-66.jpg", "photo": "assets/photos/bird-66.jpg", "plate": "assets/plates/plate-66.jpg", "sci": "Sterna repressa", "en": "White-cheeked Tern", "url": "https://dibbawetlands.github.io/species.html?id=bird-66"}, "خرشنة قزوينية": {"num": 65, "icon": "assets/musandam-2026/icons/sp-65.jpg", "photo": "assets/photos/bird-65.jpg", "plate": "assets/plates/plate-65.jpg", "sci": "Thalasseus bergii", "en": "Greater Crested Tern", "url": "https://dibbawetlands.github.io/species.html?id=bird-65"}, "خرشنة متوجة صغيرة": {"num": 64, "icon": "assets/musandam-2026/icons/sp-64.jpg", "photo": "assets/photos/bird-64.jpg", "plate": "assets/plates/plate-64.jpg", "sci": "Thalasseus bengalensis", "en": "Lesser Crested Tern", "url": "https://dibbawetlands.github.io/species.html?id=bird-64"}, "خرشنة ملكية": {"num": 65, "icon": "assets/musandam-2026/icons/sp-65.jpg", "photo": "assets/photos/bird-65.jpg", "plate": "assets/plates/plate-65.jpg", "sci": "Thalasseus bergii", "en": "Greater Crested Tern", "url": "https://dibbawetlands.github.io/species.html?id=bird-65"}, "دريجة بيضاء": {"num": 58, "icon": "assets/musandam-2026/icons/sp-58.jpg", "photo": "assets/photos/bird-58.jpg", "plate": "assets/plates/plate-58.jpg", "sci": "Calidris alba", "en": "Sanderling", "url": "https://dibbawetlands.github.io/species.html?id=bird-58"}, "دريجة رهيز": {"num": 57, "icon": "assets/musandam-2026/icons/sp-57.jpg", "photo": "assets/photos/bird-57.jpg", "plate": "assets/plates/plate-57.jpg", "sci": "Calidris alpina", "en": "Dunlin", "url": "https://dibbawetlands.github.io/species.html?id=bird-57"}, "ذعرة بيضاء": {"num": 29, "icon": "assets/musandam-2026/icons/sp-29.jpg", "photo": "assets/photos/bird-29.jpg", "plate": "assets/plates/plate-29.jpg", "sci": "Motacilla alba", "en": "White Wagtail", "url": "https://dibbawetlands.github.io/species.html?id=bird-29"}, "رفراف شائع": {"num": 18, "icon": "assets/musandam-2026/icons/sp-18.jpg", "photo": "assets/photos/bird-18.jpg", "plate": "assets/plates/plate-18.jpg", "sci": "Alcedo atthis", "en": "Common Kingfisher", "url": "https://dibbawetlands.github.io/species.html?id=bird-18"}, "طيطوي أحمر ساق": {"num": 47, "icon": "assets/musandam-2026/icons/sp-47.jpg", "photo": "assets/photos/bird-47.jpg", "plate": "assets/plates/plate-47.jpg", "sci": "Tringa totanus", "en": "Common Redshank", "url": "https://dibbawetlands.github.io/species.html?id=bird-47"}, "طيطوي أخضر ساق": {"num": 46, "icon": "assets/musandam-2026/icons/sp-46.jpg", "photo": "assets/photos/bird-46.jpg", "plate": "assets/plates/plate-46.jpg", "sci": "Tringa nebularia", "en": "Common Greenshank", "url": "https://dibbawetlands.github.io/species.html?id=bird-46"}, "طيطوي شائع": {"num": 42, "icon": "assets/musandam-2026/icons/sp-42.jpg", "photo": "assets/photos/bird-42.jpg", "plate": "assets/plates/plate-42.jpg", "sci": "Actitis hypoleucos", "en": "Common Sandpiper", "url": "https://dibbawetlands.github.io/species.html?id=bird-42"}, "طيطوي غياط": {"num": 44, "icon": "assets/musandam-2026/icons/sp-44.jpg", "photo": "assets/photos/bird-44.jpg", "plate": "assets/plates/plate-44.jpg", "sci": "Tringa glareola", "en": "Wood Sandpiper", "url": "https://dibbawetlands.github.io/species.html?id=bird-44"}, "طيطوي نكات": {"num": 48, "icon": "assets/musandam-2026/icons/sp-48.jpg", "photo": "assets/photos/bird-48.jpg", "plate": "assets/plates/plate-48.jpg", "sci": "Xenus cinereus", "en": "Terek Sandpiper", "url": "https://dibbawetlands.github.io/species.html?id=bird-48"}, "غاق سقطري": {"num": 11, "icon": "assets/musandam-2026/icons/sp-11.jpg", "photo": "assets/photos/bird-11.jpg", "plate": "assets/plates/plate-11.jpg", "sci": "Phalacrocorax nigrogularis", "en": "Socotra Cormorant", "url": "https://dibbawetlands.github.io/species.html?id=bird-11"}, "غاق كبير": {"num": 15, "icon": "assets/musandam-2026/icons/sp-15.jpg", "photo": "assets/photos/bird-15.jpg", "plate": "assets/plates/plate-15.jpg", "sci": "Phalacrocorax carbo", "en": "Great Cormorant", "url": "https://dibbawetlands.github.io/species.html?id=bird-15"}, "فلروب أحمر رقبة": {"num": 63, "icon": "assets/musandam-2026/icons/sp-63.jpg", "photo": "assets/photos/bird-63.jpg", "plate": "assets/plates/plate-63.jpg", "sci": "Phalaropus lobatus", "en": "Red-necked Phalarope", "url": "https://dibbawetlands.github.io/species.html?id=bird-63"}, "قطقاط أحمر لغد": {"num": 34, "icon": "assets/musandam-2026/icons/sp-34.jpg", "photo": "assets/photos/bird-34.jpg", "plate": "assets/plates/plate-34.jpg", "sci": "Vanellus indicus", "en": "Red-wattled Lapwing", "url": "https://dibbawetlands.github.io/species.html?id=bird-34"}, "قطقاط اسكندراني": {"num": 35, "icon": "assets/musandam-2026/icons/sp-35.jpg", "photo": "assets/photos/bird-35.jpg", "plate": "assets/plates/plate-35.jpg", "sci": "Anarhynchus alexandrinus", "en": "Kentish Plover", "url": "https://dibbawetlands.github.io/species.html?id=bird-35"}, "قطقاط ذهبي هادئ": {"num": 40, "icon": "assets/musandam-2026/icons/sp-40.jpg", "photo": "assets/photos/bird-40.jpg", "plate": "assets/plates/plate-40.jpg", "sci": "Pluvialis fulva", "en": "Pacific Golden Plover", "url": "https://dibbawetlands.github.io/species.html?id=bird-40"}, "قطقاط رمل صغير": {"num": 37, "icon": "assets/musandam-2026/icons/sp-37.jpg", "photo": "assets/photos/bird-37.jpg", "plate": "assets/plates/plate-37.jpg", "sci": "Anarhynchus atrifrons", "en": "Tibetan Sand Plover", "url": "https://dibbawetlands.github.io/species.html?id=bird-37"}, "قطقاط رمل كبير": {"num": 36, "icon": "assets/musandam-2026/icons/sp-36.jpg", "photo": "assets/photos/bird-36.jpg", "plate": "assets/plates/plate-36.jpg", "sci": "Anarhynchus leschenaultii", "en": "Greater Sandplover", "url": "https://dibbawetlands.github.io/species.html?id=bird-36"}, "قطقاط مطوق شائع": {"num": 38, "icon": "assets/musandam-2026/icons/sp-38.jpg", "photo": "assets/photos/bird-38.jpg", "plate": "assets/plates/plate-38.jpg", "sci": "Charadrius hiaticula", "en": "Common Ringed Plover", "url": "https://dibbawetlands.github.io/species.html?id=bird-38"}, "كروان ماء صغير": {"num": 49, "icon": "assets/musandam-2026/icons/sp-49.jpg", "photo": "assets/photos/bird-49.jpg", "plate": "assets/plates/plate-49.jpg", "sci": "Numenius phaeopus", "en": "Eurasian Whimbrel", "url": "https://dibbawetlands.github.io/species.html?id=bird-49"}, "نورس أسخم": {"num": 71, "icon": "assets/musandam-2026/icons/sp-71.jpg", "photo": "assets/photos/bird-71.jpg", "plate": "assets/plates/plate-71.jpg", "sci": "Ichthyaetus hemprichii", "en": "Sooty Gull", "url": "https://dibbawetlands.github.io/species.html?id=bird-71"}, "نورس أسود رأس": {"num": 73, "icon": "assets/musandam-2026/icons/sp-73.jpg", "photo": "assets/photos/bird-73.jpg", "plate": "assets/plates/plate-73.jpg", "sci": "Chroicocephalus ridibundus", "en": "Black-headed Gull", "url": "https://dibbawetlands.github.io/species.html?id=bird-73"}, "نورس سهوب": {"num": 74, "icon": "assets/musandam-2026/icons/sp-74.jpg", "photo": "assets/photos/bird-74.jpg", "plate": "assets/plates/plate-74.jpg", "sci": "Larus fuscus", "en": "Lesser Black-backed Gull", "url": "https://dibbawetlands.github.io/species.html?id=bird-74"}, "نورس نحيف المنقار": {"num": 72, "icon": "assets/musandam-2026/icons/sp-72.jpg", "photo": "assets/photos/bird-72.jpg", "plate": "assets/plates/plate-72.jpg", "sci": "Chroicocephalus genei", "en": "Slender-billed Gull", "url": "https://dibbawetlands.github.io/species.html?id=bird-72"}};
+
     function classifyGuild(name) {
       if (/(بلشون|أبو ملعقة)/.test(name)) return { id: 'herons', icon: '🦩', label: 'البلشونات وأبو ملعقة', color: '#10B981' };
       if (/(غاق)/.test(name)) return { id: 'cormorants', icon: '🐧', label: 'الغاق', color: '#F59E0B' };
@@ -842,31 +868,42 @@
         const active = state.mapSite === k.idx;
         const radius = ind > 0 ? Math.min(28, Math.max(12, 10 + Math.sqrt(ind) * 0.55)) : 8;
 
-        // Aggregate guilds present at this Khor for the active month/species filter
-        const gMap = new Map();
-        sr.forEach(r => {
-          const g = classifyGuild(r[3]);
-          const cur = gMap.get(g.id) || { ...g, count: 0, species: new Set() };
-          cur.count += r[4];
-          cur.species.add(r[3]);
-          gMap.set(g.id, cur);
-        });
-        const guilds = [...gMap.values()].sort((a, b) => b.count - a.count);
+        // Top distinct species present at this Khor with their OWN white-background bird icons!
+        const spMap = new Map();
+        sr.forEach(r => spMap.set(r[3], (spMap.get(r[3]) || 0) + r[4]));
+        const topSpp = [...spMap.entries()]
+          .map(([name, count]) => ({ name, count, media: SPECIES_MEDIA[name] || null, g: classifyGuild(name) }))
+          .sort((a, b) => (b.media ? 1 : 0) - (a.media ? 1 : 0) || b.count - a.count)
+          .slice(0, 6);
 
-        // Orbit bird guild icon badges cleanly around each Khor pin
-        const orbitR = radius + 28;
+        const orbitR = radius + 34;
         const baseAngle = k.idx === 1 ? -2.35 : (k.idx === 2 ? -0.95 : 2.15);
-        const guildPins = guilds.map((g, gi) => {
-          const ang = baseAngle + (gi - (guilds.length - 1) / 2) * 0.68;
+        const guildPins = topSpp.map((sp, si) => {
+          const ang = baseAngle + (si - (topSpp.length - 1) / 2) * 0.64;
           const gx = k.x + Math.cos(ang) * orbitR;
           const gy = k.y + Math.sin(ang) * orbitR;
+          const clipId = `clip-k${k.idx}-s${si}`;
+          const safeName = sp.name.replace(/"/g, '&quot;');
+          if (sp.media && sp.media.icon) {
+            return `
+            <g class="map-pin sp-map-pin" data-mapsite="${k.idx}" data-spname="${safeName}" transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})">
+              <title>${safeName} (${fmt(sp.count)} فرد) — اضغط لعرض الصورة والرسمة العلمية</title>
+              <line x1="${(k.x - gx).toFixed(1)}" y1="${(k.y - gy).toFixed(1)}" x2="0" y2="0" stroke="${sp.g.color}" stroke-width="1.3" opacity="0.55"/>
+              <defs><clipPath id="${clipId}"><circle r="20" cx="0" cy="0"/></clipPath></defs>
+              <circle r="21.5" fill="#FFFFFF" stroke="${sp.g.color}" stroke-width="2.4"/>
+              <image href="${sp.media.icon}" x="-20" y="-20" width="40" height="40" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid meet"/>
+              <rect x="-20" y="15" width="40" height="14" rx="7" fill="${sp.g.color}"/>
+              <text y="25" text-anchor="middle" fill="#041C21" font-size="9.5" font-weight="700">${fmt(sp.count)}</text>
+            </g>`;
+          }
           return `
-            <g class="map-pin" data-mapsite="${k.idx}" transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})">
-              <line x1="${(k.x - gx).toFixed(1)}" y1="${(k.y - gy).toFixed(1)}" x2="0" y2="0" stroke="${g.color}" stroke-width="1.2" opacity="0.55"/>
-              <circle r="16" fill="rgba(4,24,28,0.92)" stroke="${g.color}" stroke-width="2"/>
-              <text y="5" text-anchor="middle" font-size="15">${g.icon}</text>
-              <rect x="-19" y="11" width="38" height="14" rx="7" fill="${g.color}"/>
-              <text y="21" text-anchor="middle" fill="#041C21" font-size="9.5" font-weight="700">${fmt(g.count)}</text>
+            <g class="map-pin sp-map-pin" data-mapsite="${k.idx}" data-spname="${safeName}" transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})">
+              <title>${safeName} (${fmt(sp.count)} فرد)</title>
+              <line x1="${(k.x - gx).toFixed(1)}" y1="${(k.y - gy).toFixed(1)}" x2="0" y2="0" stroke="${sp.g.color}" stroke-width="1.2" opacity="0.55"/>
+              <circle r="18" fill="#FFFFFF" stroke="${sp.g.color}" stroke-width="2"/>
+              <text y="6" text-anchor="middle" font-size="16">${sp.g.icon}</text>
+              <rect x="-19" y="13" width="38" height="14" rx="7" fill="${sp.g.color}"/>
+              <text y="23" text-anchor="middle" fill="#041C21" font-size="9.5" font-weight="700">${fmt(sp.count)}</text>
             </g>`;
         }).join('');
 
@@ -911,6 +948,7 @@
           state.mapSite = Number(el.dataset.mapsite);
           renderBirdMap();
           renderMapSiteCard();
+          if (el.dataset.spname) openSpeciesModal(el.dataset.spname);
         });
       });
     }
@@ -967,10 +1005,19 @@
           <div style="font-size:12px;font-weight:700;margin-bottom:6px;">الأنواع المرصودة في ${SITES[idx]} (${periodTitle}):</div>
           ${topList.length ? topList.map(([n, c]) => {
             const g = classifyGuild(n);
-            return `<div class="row-between" style="font-size:12px;padding:3px 0;border-bottom:1px solid var(--border);"><span>${g.icon} ${n}</span><strong class="tabular" style="color:${g.color};">${fmt(c)} فرد</strong></div>`;
+            const m = SPECIES_MEDIA[n];
+            const thumb = m && m.icon
+              ? `<img src="${m.icon}" alt="${n}" style="width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;border:1.5px solid ${g.color};flex-shrink:0;">`
+              : `<span style="width:34px;height:34px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid ${g.color};font-size:16px;flex-shrink:0;">${g.icon}</span>`;
+            const tag = m ? `<span style="font-size:10.5px;color:var(--c1);margin-right:6px;">📸🎨</span>` : '';
+            return `<button type="button" class="sp-card-btn" data-spopen="${n.replace(/"/g,'&quot;')}" style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);padding:5px 2px;color:var(--fg);font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;">
+              <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;">${thumb}<span>${n}${tag}</span></span>
+              <strong class="tabular" style="color:${g.color};font-size:12px;white-space:nowrap;">${fmt(c)} فرد</strong>
+            </button>`;
           }).join('') : '<div class="muted" style="font-size:12px;">لا توجد مشاهدات لهذا النوع/الشهر في هذا الخور.</div>'}
         </div>`;
       document.querySelectorAll('.map-switch').forEach(b => b.addEventListener('click', () => { state.mapSite = Number(b.dataset.ms); renderBirdMap(); renderMapSiteCard(); }));
+      document.querySelectorAll('.sp-card-btn').forEach(b => b.addEventListener('click', () => openSpeciesModal(b.dataset.spopen)));
     }
 
     function renderPolarRadar(rows) {
@@ -1350,6 +1397,44 @@
         }, 1800);
       }
     });
+
+
+    // ===== SPECIES VISUAL MODAL (Photo + 2K Scientific Plate + White-BG Cutout) =====
+    let activeSpeciesMedia = null;
+    function setSpeciesModalMode(mode) {
+      if (!activeSpeciesMedia) return;
+      const img = document.getElementById('smImg');
+      const wrap = document.getElementById('smImgWrap');
+      document.getElementById('smBtnPhoto').dataset.active = mode === 'photo' ? 'true' : 'false';
+      document.getElementById('smBtnPlate').dataset.active = mode === 'plate' ? 'true' : 'false';
+      if (mode === 'plate' && activeSpeciesMedia.plate) {
+        img.src = activeSpeciesMedia.plate;
+        wrap.style.background = '#FFFFFF';
+      } else if (activeSpeciesMedia.photo) {
+        img.src = activeSpeciesMedia.photo;
+        wrap.style.background = '#041C21';
+      }
+    }
+    function openSpeciesModal(spName) {
+      const m = SPECIES_MEDIA[spName];
+      if (!m) return;
+      activeSpeciesMedia = m;
+      const spRows = RAW_DATA.filter(r => r[3] === spName);
+      const total = spRows.reduce((s, r) => s + r[4], 0);
+      const sites = [...new Set(spRows.map(r => SITES[r[2]]))].join(' · ');
+      document.getElementById('smIcon').src = m.icon;
+      document.getElementById('smTitle').textContent = `${spName} (#${m.num})`;
+      document.getElementById('smSci').textContent = `${m.sci} · ${m.en}`;
+      document.getElementById('smFooter').innerHTML = `
+        <span>📊 رُصد <strong>${fmt(total)}</strong> فرداً في 2026 (${sites})</span>
+        <a href="${m.url}" target="_blank" rel="noopener" class="btn primary" style="padding:6px 12px;">🌐 بطاقة الطائر في منصة رَفيف</a>`;
+      setSpeciesModalMode('photo');
+      document.getElementById('speciesModal').classList.remove('hidden');
+    }
+    document.getElementById('smBtnPhoto').addEventListener('click', () => setSpeciesModalMode('photo'));
+    document.getElementById('smBtnPlate').addEventListener('click', () => setSpeciesModalMode('plate'));
+    document.getElementById('smClose').addEventListener('click', () => document.getElementById('speciesModal').classList.add('hidden'));
+    document.getElementById('speciesModal').addEventListener('click', e => { if (e.target.id === 'speciesModal') document.getElementById('speciesModal').classList.add('hidden'); });
 
     populateMapSpeciesSelect(); renderBirdMap(); renderMapSiteCard(); renderArchiveLists(); renderPhotos(); renderAll();
   </script>
