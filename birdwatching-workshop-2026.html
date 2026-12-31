@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علم الطيور الميداني — الورشة التدريبية التفاعلية | منصة رَفيف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #06282E;
+      --bg-2: #03151A;
+      --surface: rgba(255, 255, 255, 0.065);
+      --surface-strong: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.15);
+      --text: #FFFFFF;
+      --muted: rgba(255, 255, 255, 0.78);
+      --teal: #2DD4BF;
+      --teal-deep: #166E65;
+      --gold: #F59E0B;
+      --orange: #DA7A28;
+      --emerald: #10B981;
+      --indigo: #818CF8;
+      --rose: #FB7185;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="light"] {
+      --bg-1: #FAF8F3;
+      --bg-2: #EFECE3;
+      --surface: rgba(11, 58, 46, 0.055);
+      --surface-strong: #FFFFFF;
+      --border: rgba(11, 58, 46, 0.16);
+      --text: #0B3A2E;
+      --muted: #355B51;
+      --teal: #0F766E;
+      --gold: #B45309;
+      --shadow: 0 14px 36px rgba(11, 58, 46, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%; overflow: hidden;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(45, 212, 191, 0.22), transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(245, 158, 11, 0.16), transparent 46%),
+        linear-gradient(145deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      user-select: none;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Top Presenter Bar */
+    .hud-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      height: 60px; padding: 0 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(3, 21, 26, 0.55);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="light"] .hud-top { background: rgba(250, 248, 243, 0.85); }
+    .brand-bar { display: flex; align-items: center; gap: 11px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px; background: #fff;
+      padding: 4px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .brand-badge img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .brand-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .hud-actions { display: flex; align-items: center; gap: 8px; }
+    .hud-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 7px 12px; border-radius: 10px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .hud-btn:hover { background: var(--surface-strong); border-color: var(--teal); transform: translateY(-1px); }
+    .hud-btn.active { background: var(--teal); color: #03151A; border-color: var(--teal); }
+    .timer-pill {
+      font-variant-numeric: tabular-nums; font-weight: 800; font-size: 13px;
+      padding: 7px 12px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--border); cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      position: fixed; top: 60px; left: 0; right: 0; height: 4px; z-index: 41;
+      background: rgba(255,255,255,0.08);
+    }
+    .progress-fill {
+      height: 100%; width: 7%;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      transition: width 0.4s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* Deck Viewport */
+    .deck {
+      position: fixed; inset: 64px 0 64px 0;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute; inset: 0;
+      padding: 26px 48px 24px;
+      display: flex; flex-direction: column; justify-content: center;
+      opacity: 0; transform: translateX(-40px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.42s ease, transform 0.48s cubic-bezier(.22,1,.36,1);
+      overflow-y: auto;
+    }
+    .slide.active {
+      opacity: 1; transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+    .slide.prev-out {
+      opacity: 0; transform: translateX(40px) scale(0.985);
+    }
+    .slide-inner {
+      width: 100%; max-width: 1220px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+
+    /* Typography & Pills */
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 15px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.45);
+      color: var(--teal); width: fit-content;
+    }
+    .pill.gold { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); color: var(--gold); }
+    .h1 { font-size: clamp(28px, 4.2vw, 52px); font-weight: 900; line-height: 1.22; }
+    .h2 { font-size: clamp(22px, 3vw, 36px); font-weight: 900; line-height: 1.25; }
+    .lead { font-size: clamp(15px, 1.5vw, 19px); color: var(--muted); line-height: 1.65; font-weight: 600; }
+
+    /* Cards & Grids */
+    .glass {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+    /* Interactive Cards */
+    .click-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 18px; cursor: pointer;
+      transition: all 0.25s ease; position: relative;
+    }
+    .click-card:hover, .click-card.selected {
+      background: var(--surface-strong); border-color: var(--teal);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(45, 212, 191, 0.18);
+    }
+    .num-badge {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), #0D9488);
+      color: #03151A; font-weight: 900; font-size: 20px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #10B981);
+      color: #03151A; border: none; font-family: inherit;
+      font-size: 16px; font-weight: 900; padding: 12px 26px;
+      border-radius: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      box-shadow: 0 10px 28px rgba(45, 212, 191, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.02); }
+    .btn-gold {
+      background: linear-gradient(135deg, #F59E0B, #DA7A28);
+      color: #fff; box-shadow: 0 10px 28px rgba(245, 158, 11, 0.32);
+    }
+
+    /* Bottom Navigation Bar */
+    .hud-bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      height: 64px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(3, 21, 26, 0.58); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+    }
+    html[data-theme="light"] .hud-bottom { background: rgba(250, 248, 243, 0.88); }
+    .nav-group { display: flex; align-items: center; gap: 10px; }
+    .nav-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800;
+      padding: 9px 18px; border-radius: 12px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--surface-strong); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 99px;
+      background: rgba(255,255,255,0.22); cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    html[data-theme="light"] .dot { background: rgba(11,58,46,0.2); }
+    .dot.active { width: 28px; background: var(--teal); }
+
+    /* Binocular Simulator */
+    .bino-box {
+      position: relative; height: 220px; border-radius: 18px; overflow: hidden;
+      border: 1.5px solid var(--border); background: #020E12;
+    }
+    .bino-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+    .bino-mask {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 38% 50%, transparent 28%, rgba(0,0,0,0.92) 32%),
+                  radial-gradient(circle at 62% 50%, transparent 28%, rgba(0,0,0,0.92) 32%);
+      mix-blend-mode: multiply;
+    }
+
+    /* Bird Topography Hotspots */
+    .topo-stage {
+      position: relative; background: #fff; border-radius: 20px;
+      padding: 16px; display: flex; align-items: center; justify-content: center;
+      min-height: 360px; overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .topo-stage img { max-width: 100%; max-height: 340px; object-fit: contain; }
+    .hotspot {
+      position: absolute; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--orange); color: #fff; font-weight: 900; font-size: 16px;
+      border: 3px solid #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 0 rgba(218, 122, 40, 0.7);
+      animation: pulseRing 2s infinite;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .hotspot.active { background: var(--teal); color: #03151A; transform: scale(1.22); }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(218,122,40,0.7); }
+      70% { box-shadow: 0 0 0 14px rgba(218,122,40,0); }
+      100% { box-shadow: 0 0 0 0 rgba(218,122,40,0); }
+    }
+
+    /* Audio Player Pill */
+    .audio-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 14px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .audio-card:hover, .audio-card.playing { border-color: var(--gold); background: var(--surface-strong); }
+    .eq-bars { display: flex; gap: 3px; align-items: flex-end; height: 18px; }
+    .eq-bars span { width: 3px; background: var(--gold); border-radius: 2px; height: 6px; transition: height 0.2s; }
+    .audio-card.playing .eq-bars span { animation: eqBounce 0.6s infinite alternate; }
+    .audio-card.playing .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .audio-card.playing .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+    .audio-card.playing .eq-bars span:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes eqBounce { from { height: 4px; } to { height: 18px; } }
+
+    /* Quiz Options */
+    .quiz-opt {
+      width: 100%; text-align: right; font-family: inherit;
+      padding: 15px 18px; border-radius: 15px; font-size: 16px; font-weight: 800;
+      background: var(--surface); border: 2px solid var(--border); color: var(--text);
+      cursor: pointer; transition: all 0.25s ease; display: flex; align-items: center; justify-content: space-between;
+    }
+    .quiz-opt:hover { border-color: var(--teal); transform: translateX(-4px); }
+    .quiz-opt.correct { background: rgba(16, 185, 129, 0.22); border-color: #10B981; color: #34D399; }
+    .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: #FB7185; color: #FDA4AF; }
+    html[data-theme="light"] .quiz-opt.correct { color: #065F46; }
+    html[data-theme="light"] .quiz-opt.wrong { color: #9F1239; }
+
+    /* Flock Counting Canvas */
+    .flock-stage {
+      position: relative; width: 100%; height: 270px; border-radius: 18px;
+      background: linear-gradient(180deg, #0D4B59 0%, #166E65 55%, #C99038 100%);
+      border: 2px solid var(--border); overflow: hidden;
+    }
+    .flock-overlay {
+      position: absolute; inset: 0; background: rgba(3, 21, 26, 0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; text-align: center; padding: 20px; z-index: 5;
+      transition: opacity 0.3s ease;
+    }
+    .flock-overlay.hidden { opacity: 0; pointer-events: none; }
+
+    /* Table */
+    table.survey-tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+    table.survey-tbl th {
+      text-align: right; padding: 13px 14px; background: rgba(45, 212, 191, 0.16);
+      color: var(--teal); font-weight: 900; border-bottom: 2px solid var(--teal);
+    }
+    table.survey-tbl td { padding: 13px 14px; border-bottom: 1px solid var(--border); font-weight: 600; }
+    table.survey-tbl tr { transition: background 0.2s; cursor: pointer; }
+    table.survey-tbl tr:hover, table.survey-tbl tr.hl { background: rgba(45, 212, 191, 0.12); }
+
+    /* Overview Modal */
+    .overview-modal {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(2, 12, 16, 0.92); backdrop-filter: blur(14px);
+      padding: 28px 36px; overflow-y: auto; display: none;
+    }
+    .overview-modal.open { display: block; }
+    .overview-grid {
+      max-width: 1200px; margin: 18px auto 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+    }
+    .ov-card {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 14px; cursor: pointer; color: #fff;
+      transition: all 0.2s;
+    }
+    .ov-card:hover, .ov-card.current { border-color: var(--teal); background: rgba(45,212,191,0.16); transform: translateY(-2px); }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+      border-radius: 14px; background: var(--surface); border: 1.5px solid var(--border);
+      cursor: pointer; font-weight: 700; transition: all 0.2s;
+    }
+    .check-item.done { border-color: var(--emerald); background: rgba(16, 185, 129, 0.14); }
+    .check-box {
+      width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--teal);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+    }
+    .check-item.done .check-box { background: var(--emerald); border-color: var(--emerald); color: #03151A; }
+
+    @media (max-width: 900px) {
+      .slide { padding: 16px 18px; justify-content: flex-start; }
+      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .brand-sub, .dots { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP PRESENTER HUD -->
+  <header class="hud-top">
+    <div class="brand-bar">
+      <div class="brand-badge"><img src="assets/brand/environment-authority-oman.png" alt="هيئة البيئة" /></div>
+      <div class="brand-badge"><img src="assets/brand/rafef-dibba-emblem.png" alt="منصة رَفيف" /></div>
+      <div>
+        <div class="brand-title">الورشة التدريبية الشاملة لمراقبة الطيور والتعرف عليها</div>
+        <div class="brand-sub">هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</div>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button class="timer-pill" id="timerBtn" title="تشغيل/إيقاف مؤقت الورشة">⏱️ 00:00</button>
+      <button class="hud-btn" id="gridBtn" title="خريطة الشرائح (G)">▦ الشرائح</button>
+      <button class="hud-btn" id="themeBtn" title="تبديل المظهر الداكن/الفاتح">☀️ فاتح</button>
+      <button class="hud-btn" id="fsBtn" title="ملء الشاشة (F)">⛶ عرض</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- SLIDES DECK -->
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-title="الغلاف: علم الطيور الميداني">
+      <div class="slide-inner" style="text-align:center; align-items:center;">
+        <div style="display:flex; gap:16px; align-items:center; justify-content:center;">
+          <div style="width:76px;height:76px;border-radius:20px;background:#fff;padding:8px;box-shadow:0 0 36px rgba(45,212,191,0.35);display:flex;align-items:center;justify-content:center;">
+            <img src="assets/brand/environment-authority-oman.png" style="max-width:100%;max-height:100%;object-fit:contain;" />
+          </div>
+          <div style="width:76px;height:76px;border-radius:20px;background:#fff;padding:6px;box-shadow:0 0 36px rgba(245,158,11,0.35);display:flex;align-items:center;justify-content:center;">
+            <img src="assets/brand/rafef-dibba-emblem.png" style="max-width:100%;max-height:100%;object-fit:contain;" />
+          </div>
+        </div>
+        <span class="pill gold">المنهج التدريبي الشامل والتطبيقات التفاعلية الميدانية</span>
+        <h1 class="h1">علم الطيور الميداني:<br><span style="color:var(--teal);">تقنيات التعرف، البيئات، وحصر الأعداد</span></h1>
+        <p class="lead" style="max-width:780px;">
+          دليل متكامل للمدرب والمشاركين: التشريح الظاهري، الأنماط الصوتية، التوزيع البيئي، ومنهجيات الرصد العلمي
+        </p>
+        <div class="grid-4" style="width:100%; max-width:860px; margin-top:6px;">
+          <div class="glass" style="padding:14px; text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--teal);">4</div><div style="font-size:13px;color:var(--muted);">وحدات علمية</div></div>
+          <div class="glass" style="padding:14px; text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--gold);">14</div><div style="font-size:13px;color:var(--muted);">شريحة تفاعلية</div></div>
+          <div class="glass" style="padding:14px; text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--emerald);">2</div><div style="font-size:13px;color:var(--muted);">تمرينان ميدانيان</div></div>
+          <div class="glass" style="padding:14px; text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--indigo);">🔊</div><div style="font-size:13px;color:var(--muted);">أصوات وصور حقيقية</div></div>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn-primary" onclick="goTo(1)">ابدأ الورشة التدريبية ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: ROADMAP -->
+    <section class="slide" data-title="خريطة المادة العلمية للورشة">
+      <div class="slide-inner">
+        <span class="pill">نظرة شاملة · اضغط على أي محور للانتقال المباشر</span>
+        <h2 class="h2">خريطة المادة العلمية للورشة</h2>
+        <p class="lead">التسلسل التدريبي من التأسيس النظري إلى التطبيق الميداني</p>
+        <div class="grid-5">
+          <div class="click-card" onclick="goTo(2)">
+            <div class="num-badge">١</div>
+            <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">التجهيز والتوقيت</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;">ضبط البصريات واختيار ذروة النشاط.</p>
+          </div>
+          <div class="click-card" onclick="goTo(5)">
+            <div class="num-badge" style="background:linear-gradient(135deg,#F59E0B,#DA7A28);color:#fff;">٢</div>
+            <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">التشريح الظاهري</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;">قراءة تضاريس الريش والمناقير والأرجل.</p>
+          </div>
+          <div class="click-card" onclick="goTo(8)">
+            <div class="num-badge" style="background:linear-gradient(135deg,#818CF8,#6366F1);color:#fff;">٣</div>
+            <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">السلوك والأصوات</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;">أنماط الطيران وتحليل التغريد الميداني.</p>
+          </div>
+          <div class="click-card" onclick="goTo(10)">
+            <div class="num-badge" style="background:linear-gradient(135deg,#10B981,#059669);color:#fff;">٤</div>
+            <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">البيئات والموائل</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;">توزيع الأنواع بين الساحل والواحة والصحراء.</p>
+          </div>
+          <div class="click-card" onclick="goTo(11)">
+            <div class="num-badge" style="background:linear-gradient(135deg,#FB7185,#E11D48);color:#fff;">٥</div>
+            <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;">حصر الأعداد</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;">تطبيق المسح العلمي والتوثيق الرقمي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: UNIT 1 - BINOCULARS -->
+    <section class="slide" data-title="الوحدة ١: التجهيز البصري والميداني">
+      <div class="slide-inner">
+        <span class="pill">الوحدة الأولى: التجهيز البصري والميداني</span>
+        <h2 class="h2">أساسيات استخدام المنظار وتجهيز المراقب</h2>
+        <div class="grid-2" style="align-items:center;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="glass" style="padding:15px 18px;border-right:5px solid var(--teal);">
+              <strong style="font-size:17px;color:var(--teal);">🔭 معيار 8×42 المثالي</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">تكبير 8 مرات مع عدسة 42 مم لإضاءة مثالية ومجال رؤية واسع ثابت باليد.</p>
+            </div>
+            <div class="glass" style="padding:15px 18px;border-right:5px solid var(--gold);">
+              <strong style="font-size:17px;color:var(--gold);">⚙️ معايرة الديوبتر (Diopter)</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">ضبط حدة الرؤية لكل عين بشكل مستقل قبل البدء لتجنب إجهاد العين.</p>
+            </div>
+            <div class="glass" style="padding:15px 18px;border-right:5px solid var(--indigo);">
+              <strong style="font-size:17px;color:var(--indigo);">🎯 تقنية التتبع السريع</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">تثبيت العين المجردة على الطائر أولاً، ثم رفع المنظار مباشرةً لمستوى النظر.</p>
+            </div>
+            <div class="glass" style="padding:15px 18px;border-right:5px solid var(--emerald);">
+              <strong style="font-size:17px;color:var(--emerald);">🌿 ميثاق الرصد الأخلاقي</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">منع الاقتراب من الأعشاش وتجنب تشغيل الأصوات المسجلة المزعجة في موسم التكاثر.</p>
+            </div>
+          </div>
+          <div class="glass" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:16px;">تجربة تفاعلية: ضبط الديوبتر والتكبير 8×42</strong>
+              <span class="pill" id="binoStatus" style="font-size:12px;">غير معاير</span>
+            </div>
+            <div class="bino-box">
+              <img id="binoImg" class="bino-img" src="assets/photos/bird-13.jpg" style="filter:blur(7px); transform:scale(1);" alt="النحام الأكبر عبر المنظار" />
+              <div class="bino-mask"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:13px;font-weight:800;">حلقة التركيز:</span>
+              <input type="range" id="diopterSlider" min="0" max="100" value="15" style="flex:1;accent-color:var(--teal);cursor:pointer;" />
+              <button class="hud-btn" onclick="document.getElementById('diopterSlider').value=85;updateBino();">ضبط مثالي ✨</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: DAILY ACTIVITY CURVE -->
+    <section class="slide" data-title="تخطيط الجدول الزمني للرحلة">
+      <div class="slide-inner">
+        <span class="pill gold">تخطيط الجدول الزمني للرحلة</span>
+        <h2 class="h2">منحنى نشاط الطيور اليومي وأفضل أوقات الرصد</h2>
+        <div class="glass" style="padding:20px;">
+          <svg viewBox="0 0 1000 290" style="width:100%;height:auto;display:block;">
+            <defs>
+              <linearGradient id="actGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="60" y1="230" x2="960" y2="230" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+            <line x1="60" y1="140" x2="960" y2="140" stroke="rgba(255,255,255,0.08)" stroke-dasharray="6 6" />
+            <line x1="60" y1="55" x2="960" y2="55" stroke="rgba(255,255,255,0.08)" stroke-dasharray="6 6" />
+            <!-- Golden Dawn Band -->
+            <rect x="95" y="25" width="210" height="205" rx="12" fill="rgba(245,158,11,0.12)" />
+            <text x="200" y="44" text-anchor="middle" fill="#F59E0B" font-family="Cairo" font-size="14" font-weight="900">★ الذروة الذهبية (الفجر)</text>
+            <!-- Afternoon Band -->
+            <rect x="705" y="25" width="185" height="205" rx="12" fill="rgba(45,212,191,0.12)" />
+            <text x="798" y="44" text-anchor="middle" fill="#2DD4BF" font-family="Cairo" font-size="14" font-weight="900">ذروة المساء</text>
+            <!-- Area + Curve -->
+            <path d="M 70 215 C 120 120, 155 55, 210 62 C 280 70, 340 165, 430 198 C 520 222, 610 215, 680 165 C 745 115, 785 88, 845 112 C 890 132, 920 190, 950 220 L 950 230 L 70 230 Z" fill="url(#actGrad)" />
+            <path d="M 70 215 C 120 120, 155 55, 210 62 C 280 70, 340 165, 430 198 C 520 222, 610 215, 680 165 C 745 115, 785 88, 845 112 C 890 132, 920 190, 950 220" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" />
+            <!-- Interactive Points -->
+            <g style="cursor:pointer;" onclick="showTimeTip(0)">
+              <circle cx="205" cy="62" r="11" fill="#F59E0B" stroke="#fff" stroke-width="3" />
+              <text x="205" y="258" text-anchor="middle" fill="currentColor" font-family="Cairo" font-size="14" font-weight="800">06:00 – 08:30</text>
+            </g>
+            <g style="cursor:pointer;" onclick="showTimeTip(1)">
+              <circle cx="515" cy="212" r="10" fill="#818CF8" stroke="#fff" stroke-width="3" />
+              <text x="515" y="258" text-anchor="middle" fill="currentColor" font-family="Cairo" font-size="14" font-weight="800">11:30 – 14:30</text>
+            </g>
+            <g style="cursor:pointer;" onclick="showTimeTip(2)">
+              <circle cx="805" cy="100" r="11" fill="#2DD4BF" stroke="#fff" stroke-width="3" />
+              <text x="805" y="258" text-anchor="middle" fill="currentColor" font-family="Cairo" font-size="14" font-weight="800">16:00 – 18:00</text>
+            </g>
+          </svg>
+          <div id="timeTipBox" style="margin-top:12px;padding:14px 18px;border-radius:14px;background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);font-weight:700;font-size:15px;">
+            🌅 <strong style="color:var(--gold);">ذروة الفجر (05:30 – 08:30):</strong> أعلى نشاط للتغريد والتغذية؛ الإضاءة ناعمة، والطيور أقل حذراً — الوقت الذهبي لبدء المسح الميداني.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SEASONAL MIGRATION -->
+    <section class="slide" data-title="التقويم الموسمي للهجرة">
+      <div class="slide-inner">
+        <span class="pill">التقويم الموسمي للهجرة</span>
+        <h2 class="h2">تغير تركيبة الأنواع عبر فصول السنة في المنطقة</h2>
+        <div class="grid-2">
+          <div class="glass" style="border-top:5px solid var(--teal);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-size:21px;font-weight:900;color:var(--teal);">مواسم العبور</h3>
+              <span class="pill">مارس–مايو / سبتمبر–نوفمبر</span>
+            </div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6;">
+              <li>✈️ <strong>التنوع الأعلى:</strong> عبور ملايين الطيور بين أوراسيا وأفريقيا.</li>
+              <li>🌴 <strong>محطات التزود:</strong> تجمع العصفوريات في الواحات والحدائق الساحلية.</li>
+              <li>🔍 <strong>تحدي التمييز:</strong> وجود الريش الخريفي الباهت والطيور اليافعة.</li>
+            </ul>
+          </div>
+          <div class="glass" style="border-top:5px solid var(--gold);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-size:21px;font-weight:900;color:var(--gold);">الشتاء والصيف</h3>
+              <span class="pill gold">المشتية والمقيمة</span>
+            </div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6;">
+              <li>❄️ <strong>الشتاء (ديسمبر – فبراير):</strong> استقرار البط والخواضات والنوارس المشتية.</li>
+              <li>☀️ <strong>الصيف (يونيو – أغسطس):</strong> دراسة الأنواع المقيمة وسلوك التعشيش.</li>
+              <li>🌊 <strong>عامل المد والجزر:</strong> رصد السواحل قبل ذروة المد بساعتين لتجمع الخواضات قرب الشاطئ.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: UNIT 2 - 5 SECONDS GISS -->
+    <section class="slide" data-title="الوحدة ٢: كيف نحلل الطائر في 5 ثوانٍ؟">
+      <div class="slide-inner">
+        <span class="pill gold">الوحدة الثانية: علم التعرف الميداني</span>
+        <h2 class="h2">كيف نحلل ملامح الطائر في 5 ثوانٍ؟</h2>
+        <p class="lead">الانتقال من الانطباع العام (<strong>GISS</strong>) إلى الفحص التشريحي الدقيق للريش والسلوك — اضغط على كل ثانية:</p>
+        <div class="grid-5">
+          <div class="click-card selected" onclick="selectSec(0,this)">
+            <div class="num-badge">1s</div>
+            <strong>الحجم والهيئة</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">قارنه بطائر مألوف: عصفور، حمامة، أم غراب؟</p>
+          </div>
+          <div class="click-card" onclick="selectSec(1,this)">
+            <div class="num-badge">2s</div>
+            <strong>المنقار والأرجل</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">طويل منحنٍ، مخروطي، معقوف؟ ولون الأرجل.</p>
+          </div>
+          <div class="click-card" onclick="selectSec(2,this)">
+            <div class="num-badge">3s</div>
+            <strong>علامات الرأس والجناح</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">خط الحاجب، حلقة العين، أشرطة الجناح.</p>
+          </div>
+          <div class="click-card" onclick="selectSec(3,this)">
+            <div class="num-badge">4s</div>
+            <strong>السلوك والطيران</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">هز الذيل، الغوص، التحليق الدائري، السرب.</p>
+          </div>
+          <div class="click-card" onclick="selectSec(4,this)">
+            <div class="num-badge">5s</div>
+            <strong>الموئل والصوت</strong>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px;">أين يقف؟ وهل له نداء مميّز يؤكد الهوية؟</p>
+          </div>
+        </div>
+        <div class="glass" id="secDetail" style="padding:15px 20px;border-right:5px solid var(--teal);font-size:16px;font-weight:700;">
+          💡 <strong>قاعدة GISS (الانطباع العام والحجم والشكل):</strong> لا تبحث عن اللون أولاً! الشكل العام والمنقار والوقفة تختصر 80% من الأنواع في ثانية واحدة.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: BIRD TOPOGRAPHY INTERACTIVE -->
+    <section class="slide" data-title="تضاريس جسم الطائر (Bird Topography)">
+      <div class="slide-inner">
+        <span class="pill">مخطط تشريحي تفاعلي · اضغط على النقاط المرقّمة</span>
+        <h2 class="h2">تضاريس جسم الطائر (Bird Topography)</h2>
+        <div class="grid-2" style="align-items:center;">
+          <div class="topo-stage">
+            <img src="assets/plates/plate-34.jpg" alt="القطقاط أحمر اللغد — تضاريس الطائر" />
+            <button class="hotspot active" style="top:22%;left:32%;" onclick="selectTopo(1,this)">١</button>
+            <button class="hotspot" style="top:46%;left:48%;" onclick="selectTopo(2,this)">٢</button>
+            <button class="hotspot" style="top:54%;left:34%;" onclick="selectTopo(3,this)">٣</button>
+            <button class="hotspot" style="top:60%;left:68%;" onclick="selectTopo(4,this)">٤</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div class="click-card selected" id="topoCard1" onclick="selectTopo(1)">
+              <strong style="color:var(--teal);font-size:17px;">١. علامات الرأس والوجه</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">خط الحاجب، حلقة العين، ولون التاج والشارب.</p>
+            </div>
+            <div class="click-card" id="topoCard2" onclick="selectTopo(2)">
+              <strong style="color:var(--gold);font-size:17px;">٢. أشرطة الجناح والغطائيات</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">عدد الخطوط البيضاء وطول القوادم البارزة.</p>
+            </div>
+            <div class="click-card" id="topoCard3" onclick="selectTopo(3)">
+              <strong style="color:var(--indigo);font-size:17px;">٣. نقوش الصدر والخاصرتين</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">التخطيط الطولي أو البقع الدائرية أو الطوق الصدري.</p>
+            </div>
+            <div class="click-card" id="topoCard4" onclick="selectTopo(4)">
+              <strong style="color:var(--emerald);font-size:17px;">٤. الزمك وشكل الذيل</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">لون أسفل الظهر ونهاية الذيل المربعة أو المشقوقة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: BEAKS & FEEDING -->
+    <section class="slide" data-title="التكيف الوظيفي: أسرار المناقير">
+      <div class="slide-inner">
+        <span class="pill gold">التكيف الوظيفي والتغذية</span>
+        <h2 class="h2">تحديد النظام الغذائي من شكل المنقار والأرجل</h2>
+        <div class="grid-4">
+          <div class="glass" style="border-top:5px solid var(--gold);display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:38px;">🌾</div>
+            <h3 style="font-size:18px;font-weight:900;color:var(--gold);">المنقار المخروطي السميك</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.6;">تخصص في تقشير البذور الصلبة بقوة ضغط عالية.</p>
+            <div class="pill gold" style="margin-top:auto;">أمثلة: الحسون والدوري</div>
+          </div>
+          <div class="glass" style="border-top:5px solid var(--teal);display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:38px;">🦗</div>
+            <h3 style="font-size:18px;font-weight:900;color:var(--teal);">المنقار الرفيع المدبب</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.6;">يعمل كملقط دقيق لالتقاط الحشرات من بين الأوراق.</p>
+            <div class="pill" style="margin-top:auto;">أمثلة: الدخلة والذعرة</div>
+          </div>
+          <div class="glass" style="border-top:5px solid var(--indigo);display:flex;flex-direction:column;gap:10px;">
+            <img src="assets/musandam-2026/icons/sp-49.jpg" style="width:62px;height:62px;border-radius:14px;background:#fff;padding:4px;object-fit:contain;" alt="الكروان" />
+            <h3 style="font-size:18px;font-weight:900;color:var(--indigo);">المنقار الطويل المنحني</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.6;">سبر الطين والرمال الرطبة لاستخراج الديدان والقشريات.</p>
+            <div class="pill" style="margin-top:auto;border-color:var(--indigo);color:var(--indigo);">أمثلة: الكروان والطيطوي</div>
+          </div>
+          <div class="glass" style="border-top:5px solid var(--rose);display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:38px;">🦅</div>
+            <h3 style="font-size:18px;font-weight:900;color:var(--rose);">المنقار المعقوف الحاد</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.6;">تمزيق اللحوم والأسماك بقوة مع مخالب قوية قابضة.</p>
+            <div class="pill" style="margin-top:auto;border-color:var(--rose);color:var(--rose);">أمثلة: الصقور والعقبان والبوم</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: BEHAVIOR & REAL SOUNDS -->
+    <section class="slide" data-title="البصمة الحركية والصوتية">
+      <div class="slide-inner">
+        <span class="pill">البصمة الحركية والصوتية · أصوات ميدانية حقيقية</span>
+        <h2 class="h2">التمييز عبر السلوك وأنماط الطيران والأصوات</h2>
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="glass">
+              <strong style="font-size:17px;color:var(--teal);">〰️ أنماط الطيران</strong>
+              <p style="font-size:14px;color:var(--muted);margin:4px 0 10px;">طيران متموج كالحسون أو تحليق دائري مستقر كالعقبان.</p>
+              <svg viewBox="0 0 420 70" style="width:100%;height:auto;">
+                <path d="M 10 45 Q 45 10, 80 45 T 150 45 T 220 45" fill="none" stroke="#2DD4BF" stroke-width="3.5" stroke-dasharray="6 4" />
+                <text x="110" y="65" text-anchor="middle" fill="#2DD4BF" font-family="Cairo" font-size="12" font-weight="800">طيران متموج (الحسون)</text>
+                <ellipse cx="330" cy="30" rx="58" ry="18" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="8 4" />
+                <text x="330" y="65" text-anchor="middle" fill="#F59E0B" font-family="Cairo" font-size="12" font-weight="800">تحليق دائري (العقبان)</text>
+              </svg>
+            </div>
+            <div class="glass">
+              <strong style="font-size:17px;color:var(--gold);">🕺 الحركات المميزة</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">هز الذيل المستمر للذعرة، تسلق الجذوع، أو الغوص العمودي للخرشنة والرفراف.</p>
+            </div>
+          </div>
+          <div class="glass" style="display:flex;flex-direction:column;gap:10px;">
+            <strong style="font-size:17px;color:var(--gold);">🔊 استمع لأصوات طيور موثّقة من دبا (اضغط للتشغيل)</strong>
+            <p style="font-size:13px;color:var(--muted);">تمييز نداءات التحذير القصيرة عن التغريد المركب ونداءات الطيران:</p>
+            <div class="audio-card" onclick="toggleAudio('assets/audio/bird-34.mp3', this)">
+              <div><strong>قطقاط أحمر اللغد</strong><div style="font-size:12px;color:var(--muted);">نداء تحذير حاد ومتكرر</div></div>
+              <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="audio-card" onclick="toggleAudio('assets/audio/bird-18.mp3', this)">
+              <div><strong>الرفراف الشائع</strong><div style="font-size:12px;color:var(--muted);">صفير عالٍ سريع أثناء الطيران فوق الماء</div></div>
+              <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="audio-card" onclick="toggleAudio('assets/audio/bird-66.mp3', this)">
+              <div><strong>الخرشنة بيضاء الخد</strong><div style="font-size:12px;color:var(--muted);">نداءات ساحلية أثناء التحليق والغوص</div></div>
+              <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: INTERACTIVE QUIZ 1 -->
+    <section class="slide" data-title="تمرين تفاعلي (١): تحدي التشخيص الميداني">
+      <div class="slide-inner">
+        <span class="pill gold">تمرين تفاعلي للمشاركين (١)</span>
+        <h2 class="h2">تحدي التشخيص الميداني: من هو هذا الطائر؟</h2>
+        <div class="grid-2" style="align-items:start;">
+          <div class="glass" style="display:flex;flex-direction:column;gap:12px;">
+            <strong style="font-size:17px;color:var(--teal);">📋 المعطيات الميدانية المرصودة:</strong>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:15px;">
+              <div>🌊 <strong>الموئل:</strong> مسطح طيني ساحلي عند انحسار المد.</div>
+              <div>📏 <strong>الحجم:</strong> بحجم الحمامة تقريباً وبأرجل طويلة.</div>
+              <div>🌙 <strong>المنقار:</strong> طويل جداً ومنحنٍ بوضوح نحو الأسفل.</div>
+              <div>🔊 <strong>الصوت:</strong> نداء رخيم ومرتفع يشبه «كور-لي».</div>
+            </div>
+            <div class="audio-card" onclick="toggleAudio('assets/audio/bird-50.mp3', this)" style="margin-top:4px;border-color:var(--gold);">
+              <div><strong>🎧 استمع للنداء الحقيقي «كور-لي»</strong><div style="font-size:12px;color:var(--muted);">تسجيل صوتي ميداني موثّق للنوع المطلوب</div></div>
+              <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <strong style="font-size:16px;">أي من الأنواع التالية يطابق هذه الصفات بدقة؟</strong>
+            <button class="quiz-opt" onclick="answerQuiz(this, true)">
+              <span>أ) طائر الكروان الأوراسي (Eurasian Curlew)</span><span>◯</span>
+            </button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">
+              <span>ب) طائر البلشون الأبيض الصغير (Little Egret)</span><span>◯</span>
+            </button>
+            <button class="quiz-opt" onclick="answerQuiz(this, false)">
+              <span>ج) طائر الهدهد الأوراسي (Eurasian Hoopoe)</span><span>◯</span>
+            </button>
+            <div id="quizReveal" class="glass" style="display:none;border-color:var(--emerald);background:rgba(16,185,129,0.14);">
+              <div style="display:flex;gap:14px;align-items:center;">
+                <img src="assets/plates/plate-50.jpg" style="width:94px;height:94px;border-radius:14px;background:#fff;padding:4px;object-fit:contain;" alt="الكروان الأوراسي" />
+                <div>
+                  <strong style="color:var(--emerald);font-size:17px;">✅ إجابة صحيحة: الكروان الأوراسي (Numenius arquata)</strong>
+                  <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">أكبر الخواضات الساحلية بمنقار طويل مقوّس للأسفل ونداء «كور-لي» الرخيم الشهير في أخوار دبا ومسندم.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: UNIT 3 - HABITATS -->
+    <section class="slide" data-title="الوحدة ٣: البيئات المحلية والموائل">
+      <div class="slide-inner">
+        <span class="pill">الوحدة الثالثة: البيئات المحلية والموائل</span>
+        <h2 class="h2">توزيع الطيور في البيئات الساحلية، الزراعية، والصحراوية</h2>
+        <div class="grid-3">
+          <div class="glass" style="padding:0;overflow:hidden;border-top:5px solid var(--teal);">
+            <img src="assets/musandam-2026/photo-02.jpg" style="width:100%;height:175px;object-fit:cover;display:block;" alt="الأخوار والسواحل" />
+            <div style="padding:18px;">
+              <h3 style="font-size:20px;font-weight:900;color:var(--teal);margin-bottom:8px;">🌊 الأخوار والسواحل</h3>
+              <p style="font-size:15px;color:var(--muted);line-height:1.6;">الخواضات، النوارس، الخرشنة، والبلشون.</p>
+              <div style="display:flex;gap:8px;margin-top:12px;">
+                <img src="assets/musandam-2026/icons/sp-74.jpg" style="width:46px;height:46px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;" />
+                <img src="assets/musandam-2026/icons/sp-66.jpg" style="width:46px;height:46px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;" />
+                <img src="assets/musandam-2026/icons/sp-1.jpg" style="width:46px;height:46px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;" />
+              </div>
+            </div>
+          </div>
+          <div class="glass" style="padding:0;overflow:hidden;border-top:5px solid var(--emerald);">
+            <div style="height:175px;background:linear-gradient(135deg,#0B3A2E,#166E65);display:flex;align-items:center;justify-content:center;font-size:64px;">🌴</div>
+            <div style="padding:18px;">
+              <h3 style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:8px;">🌿 الواحات والمزارع</h3>
+              <p style="font-size:15px;color:var(--muted);line-height:1.6;">البلبل، القمري، الصرد، وآكل النحل.</p>
+              <div style="margin-top:12px;font-size:13px;color:var(--teal);font-weight:700;">محطات استراحة وتزود غذائي للعصفوريات المهاجرة.</div>
+            </div>
+          </div>
+          <div class="glass" style="padding:0;overflow:hidden;border-top:5px solid var(--gold);">
+            <img src="assets/musandam-2026/photo-05.jpg" style="width:100%;height:175px;object-fit:cover;display:block;" alt="الصحراء والجبال" />
+            <div style="padding:18px;">
+              <h3 style="font-size:20px;font-weight:900;color:var(--gold);margin-bottom:8px;">⛰️ الصحراء والجبال</h3>
+              <p style="font-size:15px;color:var(--muted);line-height:1.6;">القبرة المتوجة، القطا، الأبلق، والعوسق.</p>
+              <div style="margin-top:12px;font-size:13px;color:var(--gold);font-weight:700;">تكيّف عالٍ مع التضاريس الصخرية والبيئات الجافة.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: UNIT 4 - SURVEY METHODS -->
+    <section class="slide" data-title="الوحدة ٤: منهجيات المسح العلمي">
+      <div class="slide-inner">
+        <span class="pill gold">الوحدة الرابعة: منهجيات المسح العلمي</span>
+        <h2 class="h2">طرق حصر أعداد الطيور وضوابط تنفيذها ميدانياً</h2>
+        <div class="glass" style="padding:16px 20px;overflow-x:auto;">
+          <table class="survey-tbl">
+            <thead>
+              <tr><th>المنهجية</th><th>بروتوكول التطبيق</th><th>نطاق الاستخدام الأمثل</th></tr>
+            </thead>
+            <tbody>
+              <tr onclick="hlRow(this)"><td><strong style="color:var(--teal);">العد النقطي (Point Count)</strong></td><td>رصد ثابت 10 دقائق ضمن دائرة قطرها 50م</td><td>الواحات والغابات والحدائق</td></tr>
+              <tr onclick="hlRow(this)"><td><strong style="color:var(--gold);">المسح الخطي (Line Transect)</strong></td><td>المشي بسرعة 2 كم/ساعة على مسار ثابت</td><td>البيئات المفتوحة والسهول</td></tr>
+              <tr onclick="hlRow(this)"><td><strong style="color:var(--indigo);">تقدير الأسراب (Block Method)</strong></td><td>عد كتلة مرجعية (10 أو 50) ومضاعفتها</td><td>أسراب الشواطئ والطيور المهاجرة</td></tr>
+              <tr onclick="hlRow(this)"><td><strong style="color:var(--emerald);">التعداد الكلي (Total Count)</strong></td><td>مسح شامل لكافة الأفراد في موقع محصور</td><td>البرك المائية ومستعمرات التعشيش</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: INTERACTIVE QUIZ 2 - 10s FLOCK CHALLENGE -->
+    <section class="slide" data-title="تمرين تفاعلي (٢): تحدي الـ 10 ثوانٍ + eBird & Merlin">
+      <div class="slide-inner">
+        <span class="pill">تمرين تفاعلي للمشاركين (٢) والتوثيق الرقمي</span>
+        <h2 class="h2">تحدي الـ 10 ثوانٍ لتقدير الأسراب + التوثيق الرقمي</h2>
+        <div class="grid-2" style="align-items:start;">
+          <div class="glass" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:17px;color:var(--gold);">⏱️ تحدي تقدير السرب (Block Method)</strong>
+              <span class="pill gold" id="flockTimerBadge">جاهز (10 ثوانٍ)</span>
+            </div>
+            <div class="flock-stage">
+              <canvas id="flockCanvas" width="540" height="270" style="width:100%;height:100%;display:block;"></canvas>
+              <div class="flock-overlay" id="flockOverlay">
+                <div style="font-size:34px;">🐦🐦🐦</div>
+                <strong id="flockMsg" style="font-size:17px;">اضغط «ابدأ التحدي» لعرض السرب لمدة 10 ثوانٍ فقط!</strong>
+                <div style="font-size:13px;color:var(--muted);">عدّ كتلة من 10 طيور بسرعة ثم قدّر إجمالي السرب</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" style="padding:9px 18px;font-size:14px;" onclick="startFlockChallenge()">▶ ابدأ تحدي الـ 10 ثوانٍ</button>
+              <button class="hud-btn" id="revealFlockBtn" onclick="revealFlockBlocks()">👁️ اكشف العدد وكتل الـ 10</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="glass" style="border-right:5px solid var(--rose);padding:14px 16px;">
+              <strong style="color:var(--rose);">🚫 تجنب التكرار (Double Counting)</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">مراقبة اتجاه حركة الطيور وعدم عد الأفراد العائدين من خلف خط المسح.</p>
+            </div>
+            <div class="glass" style="border-right:5px solid var(--teal);padding:14px 16px;">
+              <strong style="color:var(--teal);">📱 تطبيق Merlin Bird ID</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">تحليل البصمة الصوتية (Sound ID) في الميدان وتأكيد الهوية البصرية.</p>
+            </div>
+            <div class="glass" style="border-right:5px solid var(--emerald);padding:14px 16px;">
+              <strong style="color:var(--emerald);">🌍 بروتوكول eBird العالمي</strong>
+              <p style="font-size:14px;color:var(--muted);margin-top:4px;">رفع قوائم الرصد الكاملة مع إحداثيات الموقع ومدة المسح والمسافة المقطوعة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: OUTRO & FIELD LAUNCH -->
+    <section class="slide" data-title="تشكيل فرق الرصد والانطلاق للميدان">
+      <div class="slide-inner" style="text-align:center;align-items:center;">
+        <span class="pill gold">المرحلة العملية الميدانية</span>
+        <h2 class="h1" style="font-size:clamp(26px,3.6vw,44px);">تشكيل فرق الرصد والانطلاق للميدان</h2>
+        <div class="glass" style="max-width:860px;border-color:var(--teal);background:rgba(45,212,191,0.10);">
+          <p style="font-size:clamp(17px,2vw,23px);font-weight:800;line-height:1.6;">
+            «المعرفة الدقيقة بالأنواع وأعدادها هي حجر الأساس لحماية التنوع الحيوي واستدامة موائله»
+          </p>
+        </div>
+        <div class="grid-3" style="width:100%;max-width:920px;text-align:right;">
+          <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">✓</div><span>توزيع استمارات المسح الميداني</span></div>
+          <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">✓</div><span>ضبط المناظير ومعايرة الديوبتر</span></div>
+          <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">✓</div><span>بدء جولة الرصد العملية في الميدان</span></div>
+        </div>
+        <div style="margin-top:6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;">
+          <strong style="color:var(--teal);font-size:16px;">هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</strong>
+          <a href="index.html" class="hud-btn" style="text-decoration:none;">🌐 فتح منصة رَفيف الرقمية</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="hud-bottom">
+    <div class="nav-group">
+      <button class="nav-btn" id="prevBtn" onclick="step(-1)">→ السابق</button>
+      <button class="nav-btn" id="nextBtn" onclick="step(1)">التالي ←</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div style="font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;" id="counter">1 / 14</div>
+  </footer>
+
+  <!-- SLIDE OVERVIEW MODAL -->
+  <div class="overview-modal" id="overviewModal">
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-size:22px;font-weight:900;color:#fff;">▦ فهرس شرائح الورشة (14 شريحة)</h3>
+      <button class="hud-btn" onclick="toggleOverview()" style="color:#fff;">✕ إغلاق</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <audio id="birdAudio"></audio>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let cur = 0;
+
+    // Build dots & overview
+    const dotsEl = document.getElementById('dots');
+    const ovGrid = document.getElementById('overviewGrid');
+    slides.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goTo(i);
+      dotsEl.appendChild(d);
+
+      const c = document.createElement('div');
+      c.className = 'ov-card' + (i === 0 ? ' current' : '');
+      c.innerHTML = `<div style="font-size:12px;color:#2DD4BF;font-weight:800;">شريحة ${i + 1}</div><div style="font-size:15px;font-weight:800;margin-top:4px;">${s.dataset.title || ''}</div>`;
+      c.onclick = () => { goTo(i); toggleOverview(false); };
+      ovGrid.appendChild(c);
+    });
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= slides.length || idx === cur) return;
+      stopAudio();
+      slides[cur].classList.remove('active');
+      slides[cur].classList.add('prev-out');
+      const prev = cur;
+      setTimeout(() => slides[prev].classList.remove('prev-out'), 450);
+      cur = idx;
+      slides[cur].classList.add('active');
+      updateHUD();
+    }
+    function step(delta) { goTo(cur + delta); }
+
+    function updateHUD() {
+      document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`;
+      document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+      document.getElementById('prevBtn').disabled = cur === 0;
+      document.getElementById('nextBtn').disabled = cur === slides.length - 1;
+      Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === cur));
+      Array.from(ovGrid.children).forEach((c, i) => c.classList.toggle('current', i === cur));
+    }
+
+    // Keyboard & Touch Swipe
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowRight' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+      else if (e.key.toLowerCase() === 'g') toggleOverview();
+      else if (e.key.toLowerCase() === 'f') toggleFS();
+      else if (e.key === 'Escape') toggleOverview(false);
+    });
+    let touchX = null;
+    document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 60) step(dx > 0 ? 1 : -1); // RTL swipe
+      touchX = null;
+    });
+
+    // Overview, Theme, Fullscreen, Timer
+    function toggleOverview(force) {
+      const m = document.getElementById('overviewModal');
+      m.classList.toggle('open', force !== undefined ? force : !m.classList.contains('open'));
+    }
+    document.getElementById('gridBtn').onclick = () => toggleOverview();
+    document.getElementById('themeBtn').onclick = () => {
+      const html = document.documentElement;
+      const isLight = html.dataset.theme === 'light';
+      html.dataset.theme = isLight ? 'dark' : 'light';
+      document.getElementById('themeBtn').textContent = isLight ? '☀️ فاتح' : '🌙 داكن';
+    };
+    function toggleFS() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    document.getElementById('fsBtn').onclick = toggleFS;
+
+    let timerInt = null, timerSec = 0;
+    document.getElementById('timerBtn').onclick = function() {
+      if (timerInt) { clearInterval(timerInt); timerInt = null; this.classList.remove('active'); }
+      else {
+        this.classList.add('active');
+        timerInt = setInterval(() => {
+          timerSec++;
+          const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+          const s = String(timerSec % 60).padStart(2, '0');
+          this.textContent = `⏱️ ${m}:${s}`;
+        }, 1000);
+      }
+    };
+
+    // Slide 3: Binocular Diopter Simulator
+    function updateBino() {
+      const v = Number(document.getElementById('diopterSlider').value);
+      const blur = Math.abs(85 - v) * 0.11;
+      const img = document.getElementById('binoImg');
+      img.style.filter = `blur(${blur.toFixed(1)}px)`;
+      img.style.transform = `scale(${(1 + (v / 100) * 0.25).toFixed(2)})`;
+      const st = document.getElementById('binoStatus');
+      if (blur < 1.0) { st.textContent = '✓ حدة مثالية (8×42)'; st.style.color = '#10B981'; }
+      else { st.textContent = 'عدّل حلقة الديوبتر...'; st.style.color = '#F59E0B'; }
+    }
+    document.getElementById('diopterSlider').addEventListener('input', updateBino);
+
+    // Slide 4: Time Curve Tips
+    const TIME_TIPS = [
+      '🌅 <strong style="color:var(--gold);">ذروة الفجر (05:30 – 08:30):</strong> أعلى نشاط للتغريد والتغذية؛ الإضاءة ناعمة، والطيور أقل حذراً — الوقت الذهبي لبدء المسح الميداني.',
+      '☀️ <strong style="color:var(--indigo);">هدوء الظهيرة (11:30 – 14:30):</strong> تقل حركة العصفوريات في الظل، بينما تنشط الجوارح بالتحليق الحراري (Thermal Soaring) وتستريح الخواضات.',
+      '🌇 <strong style="color:var(--teal);">ذروة المساء (16:00 – 18:00):</strong> عودة النشاط الغذائي قبل الغروب، وتجمّع الأسراب الساحلية في أماكن المبيت الليلي (Roosting).'
+    ];
+    function showTimeTip(i) { document.getElementById('timeTipBox').innerHTML = TIME_TIPS[i]; }
+
+    // Slide 6: 5-Second GISS
+    const SEC_DETAILS = [
+      '💡 <strong>الثانية 1 (الحجم والهيئة):</strong> المقارنة السريعة بطائر مألوف تحدد الفصيلة المرجّحة فوراً قبل أن يطير الطائر.',
+      '💡 <strong>الثانية 2 (المنقار والأرجل):</strong> شكل المنقار هو "بطاقة الهوية الغذائية" للطائر، ولون الأرجل يحسم الفروق بين الأنواع المتشابهة.',
+      '💡 <strong>الثانية 3 (علامات الرأس والجناح):</strong> لاحظ خط الحاجب، القناع، أو أشرطة الجناح البيضاء — فهي أدق من اللون العام المتأثر بالإضاءة.',
+      '💡 <strong>الثانية 4 (السلوك والطيران):</strong> هل يهز ذيله؟ هل يغوص أم يسبر الطين؟ البصمة الحركية لا تتغير بتغيّر الريش الموسمي.',
+      '💡 <strong>الثانية 5 (الموئل والصوت):</strong> ربط الموقع (خور/واحة/جبل) مع النداء الميداني يؤكد التشخيص العلمي بنسبة قريبة من 100%.'
+    ];
+    function selectSec(i, el) {
+      el.parentElement.querySelectorAll('.click-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('secDetail').innerHTML = SEC_DETAILS[i];
+    }
+
+    // Slide 7: Bird Topography
+    function selectTopo(n) {
+      document.querySelectorAll('.hotspot').forEach((h, i) => h.classList.toggle('active', i + 1 === n));
+      [1,2,3,4].forEach(i => document.getElementById('topoCard' + i).classList.toggle('selected', i === n));
+    }
+
+    // Audio Player
+    const audioEl = document.getElementById('birdAudio');
+    let activeAudioCard = null;
+    function stopAudio() {
+      audioEl.pause(); audioEl.currentTime = 0;
+      if (activeAudioCard) { activeAudioCard.classList.remove('playing'); activeAudioCard = null; }
+    }
+    function toggleAudio(src, card) {
+      if (activeAudioCard === card && !audioEl.paused) { stopAudio(); return; }
+      stopAudio();
+      audioEl.src = src;
+      audioEl.play().catch(() => {});
+      card.classList.add('playing');
+      activeAudioCard = card;
+    }
+    audioEl.onended = stopAudio;
+
+    // Slide 10: Quiz 1
+    function answerQuiz(btn, isCorrect) {
+      btn.parentElement.querySelectorAll('.quiz-opt').forEach(b => { b.classList.remove('correct', 'wrong'); b.lastElementChild.textContent = '◯'; });
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      btn.lastElementChild.textContent = isCorrect ? '✓' : '✕';
+      if (isCorrect) document.getElementById('quizReveal').style.display = 'block';
+    }
+
+    // Slide 12: Highlight table row
+    function hlRow(tr) {
+      tr.parentElement.querySelectorAll('tr').forEach(r => r.classList.remove('hl'));
+      tr.classList.add('hl');
+    }
+
+    // Slide 13: 10-Second Block Method Flock Game
+    const fCanvas = document.getElementById('flockCanvas');
+    const fCtx = fCanvas.getContext('2d');
+    let flockPts = [], flockTimer = null;
+    const BLOCK_COLORS = ['#2DD4BF', '#F59E0B', '#818CF8', '#FB7185', '#10B981', '#38BDF8'];
+
+    function generateFlock() {
+      const count = 34 + Math.floor(Math.random() * 24); // 34..57 birds
+      flockPts = [];
+      for (let i = 0; i < count; i++) {
+        flockPts.push({
+          x: 45 + Math.random() * 450,
+          y: 35 + Math.random() * 195,
+          s: 0.8 + Math.random() * 0.45
+        });
+      }
+      flockPts.sort((a, b) => a.x - b.x);
+    }
+
+    function drawBirdSilhouette(x, y, s, color) {
+      fCtx.save();
+      fCtx.translate(x, y);
+      fCtx.scale(s, s);
+      fCtx.strokeStyle = color;
+      fCtx.lineWidth = 2.6;
+      fCtx.lineCap = 'round';
+      fCtx.beginPath();
+      fCtx.moveTo(-10, 2);
+      fCtx.quadraticCurveTo(-5, -6, 0, 0);
+      fCtx.quadraticCurveTo(5, -6, 10, 2);
+      fCtx.stroke();
+      fCtx.restore();
+    }
+
+    function drawFlock(showBlocks = false) {
+      fCtx.clearRect(0, 0, 540, 270);
+      flockPts.forEach((p, idx) => {
+        const blk = Math.floor(idx / 10);
+        const col = showBlocks ? BLOCK_COLORS[blk % BLOCK_COLORS.length] : '#FFFFFF';
+        if (showBlocks) {
+          fCtx.beginPath();
+          fCtx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+          fCtx.fillStyle = col + '33';
+          fCtx.fill();
+        }
+        drawBirdSilhouette(p.x, p.y, p.s, col);
+      });
+      if (showBlocks) {
+        const fullBlocks = Math.floor(flockPts.length / 10);
+        const rem = flockPts.length % 10;
+        fCtx.fillStyle = 'rgba(3,21,26,0.82)';
+        fCtx.fillRect(10, 224, 520, 36);
+        fCtx.fillStyle = '#FFFFFF';
+        fCtx.font = 'bold 16px Cairo, sans-serif';
+        fCtx.textAlign = 'center';
+        fCtx.fillText(`العدد الحقيقي: ${flockPts.length} طائراً  =  (${fullBlocks} كتل × 10) + ${rem}`, 270, 248);
+      }
+    }
+
+    function startFlockChallenge() {
+      if (flockTimer) clearInterval(flockTimer);
+      generateFlock();
+      drawFlock(false);
+      const ov = document.getElementById('flockOverlay');
+      const badge = document.getElementById('flockTimerBadge');
+      ov.classList.add('hidden');
+      let left = 10;
+      badge.textContent = `⏳ ${left} ثوانٍ`;
+      flockTimer = setInterval(() => {
+        left--;
+        if (left > 0) badge.textContent = `⏳ ${left} ثوانٍ`;
+        else {
+          clearInterval(flockTimer); flockTimer = null;
+          badge.textContent = 'انتهى الوقت!';
+          document.getElementById('flockMsg').textContent = 'انتهت الـ 10 ثوانٍ! ما هو تقدير المشاركين للعدد؟';
+          ov.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function revealFlockBlocks() {
+      if (flockTimer) { clearInterval(flockTimer); flockTimer = null; }
+      if (!flockPts.length) generateFlock();
+      document.getElementById('flockOverlay').classList.add('hidden');
+      drawFlock(true);
+      document.getElementById('flockTimerBadge').textContent = `✓ الإجمالي: ${flockPts.length} طائراً`;
+    }
+
+    updateHUD();
+  </script>
+</body>
+</html>
