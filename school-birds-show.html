@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عرض ألعاب الطيور التفاعلي للمدارس | منصة رَفيف</title>
+  <title>برنامج الأنشطة التفاعلي للطيور في المدارس | منصة رَفيف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -14,11 +14,9 @@
       --mint: #2DD4BF;
       --orange: #DA7A28;
       --gold: #F59E0B;
-      --ivory: #FAF8F3;
-      --pink: #EC4899;
-      --sky: #0EA5E9;
       --emerald: #10B981;
       --rose: #F43F5E;
+      --pink: #F472B6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -35,7 +33,7 @@
     .stage-hud {
       position: fixed; top: 0; left: 0; right: 0; height: 68px; z-index: 50;
       padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: rgba(4, 22, 27, 0.86); backdrop-filter: blur(14px);
+      background: rgba(4, 22, 27, 0.88); backdrop-filter: blur(14px);
       border-bottom: 1.5px solid rgba(255,255,255,0.14);
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -45,7 +43,6 @@
     }
     .brand-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    /* Team Scoreboard */
     .scoreboard { display: flex; align-items: center; gap: 10px; }
     .team-box {
       display: flex; align-items: center; gap: 8px;
@@ -60,8 +57,6 @@
     }
     .sc-btn:hover { transform: scale(1.12); background: var(--tc); color: #04161B; }
 
-    /* Presenter Controls */
-    .ctrl-group { display: flex; align-items: center; gap: 8px; }
     .hud-btn {
       background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2);
       color: #fff; font-family: inherit; font-size: 13px; font-weight: 800;
@@ -72,15 +67,15 @@
     /* Bottom Activity Dock */
     .activity-dock {
       position: fixed; bottom: 0; left: 0; right: 0; height: 68px; z-index: 50;
-      padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: rgba(4, 22, 27, 0.88); backdrop-filter: blur(14px);
+      padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(4, 22, 27, 0.90); backdrop-filter: blur(14px);
       border-top: 1.5px solid rgba(255,255,255,0.14);
       overflow-x: auto;
     }
     .dock-tab {
       background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.16);
-      color: rgba(255,255,255,0.88); font-family: inherit; font-size: 14px; font-weight: 800;
-      padding: 9px 15px; border-radius: 14px; cursor: pointer; white-space: nowrap;
+      color: rgba(255,255,255,0.9); font-family: inherit; font-size: 13.5px; font-weight: 800;
+      padding: 9px 14px; border-radius: 14px; cursor: pointer; white-space: nowrap;
       transition: all 0.2s ease;
     }
     .dock-tab:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
@@ -90,38 +85,36 @@
       box-shadow: 0 6px 20px rgba(245,158,11,0.4);
     }
 
-    /* Main Stage Viewport */
+    /* Main Stage */
     .stage {
       position: fixed; inset: 68px 0 68px 0;
-      padding: 20px 34px; overflow-y: auto;
+      padding: 18px 34px; overflow-y: auto;
       display: flex; align-items: center; justify-content: center;
     }
     .screen {
       display: none; width: 100%; max-width: 1220px; margin: auto;
       animation: popIn 0.35s cubic-bezier(.22,1,.36,1);
     }
-    .screen.active { display: flex; flex-direction: column; gap: 18px; }
+    .screen.active { display: flex; flex-direction: column; gap: 16px; }
     @keyframes popIn { from { opacity: 0; transform: scale(0.97) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
     .glass {
       background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18);
-      border-radius: 26px; padding: 22px 26px;
+      border-radius: 24px; padding: 20px 24px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.35);
     }
     .btn-big {
-      font-family: inherit; font-weight: 900; font-size: 18px; border: none;
-      padding: 13px 26px; border-radius: 16px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      font-family: inherit; font-weight: 900; font-size: 17px; border: none;
+      padding: 12px 24px; border-radius: 16px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: all 0.2s ease;
     }
     .btn-gold { background: linear-gradient(135deg, #F59E0B, #DA7A28); color: #fff; box-shadow: 0 10px 26px rgba(245,158,11,0.38); }
     .btn-gold:hover { transform: translateY(-2px) scale(1.03); }
-    .btn-mint { background: linear-gradient(135deg, #2DD4BF, #10B981); color: #04161B; box-shadow: 0 10px 26px rgba(45,212,191,0.35); }
+    .btn-mint { background: linear-gradient(135deg, #2DD4BF, #10B981); color: #04161B; }
     .btn-mint:hover { transform: translateY(-2px) scale(1.03); }
-    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 2px solid rgba(255,255,255,0.25); }
-    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
 
-    /* Characters Grid (Home) */
+    /* Cast Grid (Home) */
     .cast-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
     .cast-card {
       background: #FFFFFF; color: var(--deep); border-radius: 22px; padding: 12px 10px;
@@ -133,71 +126,95 @@
     .cast-card strong { display: block; font-size: 16px; font-weight: 900; margin-top: 6px; }
     .cast-card span { font-size: 12px; color: var(--teal); font-weight: 800; }
 
-    /* Game 1: Silhouette Reveal */
-    .sil-layout { display: grid; grid-template-columns: 0.95fr 1.2fr; gap: 24px; align-items: center; }
-    .sil-frame {
-      background: #FFFFFF; border-radius: 28px; padding: 20px; text-align: center;
-      border: 5px solid var(--gold); box-shadow: 0 18px 46px rgba(0,0,0,0.4);
-      position: relative; overflow: hidden;
+    /* Game 1: Camouflage Grid */
+    .camo-scene {
+      position: relative; width: 100%; height: 375px; border-radius: 24px; overflow: hidden;
+      border: 4px solid var(--gold); box-shadow: 0 18px 46px rgba(0,0,0,0.45);
     }
-    .sil-frame img {
-      width: 100%; max-width: 340px; aspect-ratio: 1/1; object-fit: contain;
-      transition: filter 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s ease;
+    .camo-grid {
+      position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      z-index: 4;
     }
-    .sil-frame.hidden-mode img { filter: brightness(0) contrast(1.4); transform: scale(0.94); }
-    .clue-pill {
-      background: rgba(255,255,255,0.1); border: 2px solid rgba(45,212,191,0.45);
-      border-radius: 18px; padding: 15px 20px; font-size: 20px; font-weight: 800;
-      display: none; animation: popIn 0.3s ease;
+    .camo-cell {
+      border: 1.5px dashed rgba(255,255,255,0.42);
+      display: flex; align-items: flex-start; justify-content: flex-start; padding: 10px;
+      cursor: pointer; transition: background 0.2s;
     }
-    .clue-pill.show { display: block; }
+    .camo-cell:hover { background: rgba(255,255,255,0.14); }
+    .camo-num {
+      width: 36px; height: 36px; border-radius: 10px; background: rgba(4,22,27,0.72);
+      color: #fff; font-size: 19px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .camo-cell.hit { background: rgba(16,185,129,0.28); border: 3px solid #10B981; }
+    .camo-cell.miss { background: rgba(244,63,94,0.22); }
+    .camo-bird {
+      position: absolute; width: 92px; height: 92px; object-fit: contain;
+      z-index: 2; pointer-events: none; transition: all 0.5s ease;
+      filter: opacity(0.58) saturate(0.75) drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    }
+    .camo-bird.revealed {
+      filter: opacity(1) saturate(1.2) drop-shadow(0 0 22px #FDE047);
+      transform: scale(1.38) !important; z-index: 6;
+      background: #fff; border-radius: 50%; padding: 4px;
+    }
 
-    /* Game 2: Action Wheel */
-    .wheel-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: center; }
-    .wheel-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
-    .wheel-pointer {
-      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-      width: 0; height: 0; z-index: 5;
-      border-left: 18px solid transparent; border-right: 18px solid transparent;
-      border-top: 32px solid #F59E0B; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
-    }
-
-    /* Game 3: Bird Cafe */
-    .cafe-meals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .meal-card {
-      background: rgba(255,255,255,0.1); border: 3px solid rgba(255,255,255,0.22);
-      border-radius: 22px; padding: 20px 14px; text-align: center; cursor: pointer;
-      color: #fff; font-family: inherit; transition: all 0.22s ease;
-    }
-    .meal-card:hover { transform: translateY(-5px); border-color: var(--gold); background: rgba(255,255,255,0.16); }
-    .meal-card.right { background: rgba(16,185,129,0.28); border-color: #10B981; transform: scale(1.04); }
-    .meal-card.wrong { background: rgba(244,63,94,0.22); border-color: #F43F5E; opacity: 0.7; }
-
-    /* Game 4: Guess the Sound */
-    .sound-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .sound-opt {
-      background: #fff; color: var(--deep); border-radius: 24px; padding: 14px;
+    /* Game 2 & 4: Matching Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pick-card {
+      background: #FFFFFF; color: var(--deep); border-radius: 24px; padding: 16px;
       text-align: center; cursor: pointer; border: 5px solid transparent;
       transition: all 0.22s ease; font-family: inherit;
     }
-    .sound-opt:hover { transform: translateY(-6px); border-color: var(--gold); }
-    .sound-opt img { width: 100%; max-width: 195px; aspect-ratio: 1/1; object-fit: contain; }
-    .sound-opt.right { border-color: #10B981; box-shadow: 0 0 36px rgba(16,185,129,0.65); transform: scale(1.04); }
-    .sound-opt.wrong { border-color: #F43F5E; opacity: 0.5; }
+    .pick-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .pick-card img { width: 100%; max-width: 175px; aspect-ratio: 1/1; object-fit: contain; }
+    .pick-card.right { border-color: #10B981; box-shadow: 0 0 34px rgba(16,185,129,0.6); transform: scale(1.04); }
+    .pick-card.wrong { border-color: #F43F5E; opacity: 0.55; }
 
-    /* Game 5: True / False Stand Up */
-    .tf-statement {
-      font-size: clamp(24px, 3.2vw, 38px); font-weight: 900; text-align: center;
-      line-height: 1.45; padding: 26px; border-radius: 24px;
-      background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.22);
+    /* Game 3: Migration Suitcase */
+    .bag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bag-item {
+      background: rgba(255,255,255,0.1); border: 3px solid rgba(255,255,255,0.22);
+      border-radius: 20px; padding: 16px 12px; text-align: center; cursor: pointer;
+      color: #fff; font-family: inherit; transition: all 0.22s ease;
+    }
+    .bag-item:hover { transform: translateY(-4px); border-color: var(--mint); }
+    .bag-item.good { background: rgba(16,185,129,0.26); border-color: #10B981; }
+    .bag-item.funny { background: rgba(244,63,94,0.22); border-color: #F43F5E; }
+
+    /* Game 5: Clean the Beach */
+    .beach-stage {
+      position: relative; width: 100%; height: 375px; border-radius: 24px; overflow: hidden;
+      border: 4px solid var(--mint);
+      background: linear-gradient(180deg, #5BC0EB 0%, #B7E4F9 40%, #1C8B82 41%, #146B65 65%, #E7C88B 66%, #C99038 100%);
+      transition: filter 0.6s ease;
+    }
+    .danger-btn {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 78px; height: 78px; border-radius: 50%;
+      background: rgba(244, 63, 94, 0.92); border: 4px solid #fff;
+      font-size: 36px; cursor: pointer; z-index: 6;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      animation: bounceDanger 1.8s infinite;
+      transition: all 0.35s ease;
+    }
+    .danger-btn:hover { transform: translate(-50%, -50%) scale(1.16); }
+    .danger-btn.cleaned { transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; }
+    @keyframes bounceDanger { 0%,100% { margin-top: 0; } 50% { margin-top: -7px; } }
+    .happy-bird {
+      position: absolute; width: 90px; height: 90px; border-radius: 50%;
+      background: #fff; padding: 4px; object-fit: contain; z-index: 3;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: transform 0.5s ease;
     }
 
-    /* Confetti */
     #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 95; }
 
     @media (max-width: 960px) {
       .cast-grid { grid-template-columns: repeat(3, 1fr); }
-      .sil-layout, .wheel-layout { grid-template-columns: 1fr; }
+      .grid-3, .bag-grid { grid-template-columns: 1fr; }
       .scoreboard { display: none; }
     }
   </style>
@@ -211,12 +228,11 @@
       <div class="brand-icon"><img src="assets/brand/environment-authority-oman.png" alt="هيئة البيئة" /></div>
       <div class="brand-icon"><img src="assets/brand/rafef-dibba-emblem.png" alt="منصة رَفيف" /></div>
       <div>
-        <div style="font-size:16px;font-weight:900;">برنامج ألعاب الطيور لورش المدارس</div>
+        <div style="font-size:16px;font-weight:900;">البرنامج التفاعلي لورش الطيور في المدارس</div>
         <div style="font-size:11px;opacity:0.8;">هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</div>
       </div>
     </div>
 
-    <!-- TEAM SCOREBOARD FOR CLASSROOM COMPETITION -->
     <div class="scoreboard">
       <div class="team-box" style="--tc:#F472B6;">
         <span style="font-size:15px;font-weight:900;">🦩 فريق النحام</span>
@@ -232,228 +248,182 @@
       </div>
     </div>
 
-    <div class="ctrl-group">
-      <button class="hud-btn" onclick="cheerClassroom()">🎉 تصفيق!</button>
+    <div style="display:flex;gap:8px;">
+      <button class="hud-btn" onclick="cheer()">🎉 تصفيق!</button>
       <button class="hud-btn" onclick="toggleFS()">⛶ ملء الشاشة</button>
     </div>
   </header>
 
-  <!-- MAIN STAGE -->
   <main class="stage">
 
-    <!-- 0. HOME / WELCOME & CAST -->
+    <!-- 0. HOME: MEET THE FRIENDS -->
     <section id="scr_home" class="screen active">
       <div style="text-align:center;">
-        <span style="display:inline-block;padding:5px 18px;border-radius:99px;background:rgba(245,158,11,0.2);border:1.5px solid #F59E0B;color:#FDE68A;font-weight:900;font-size:15px;margin-bottom:8px;">
-          🌟 ورشة الأطفال التفاعلية — اضغط على أي بطل لسماع صوته الحقيقي!
+        <span style="display:inline-block;padding:5px 18px;border-radius:99px;background:rgba(45,212,191,0.18);border:1.5px solid #2DD4BF;color:#99F6E4;font-weight:900;font-size:15px;margin-bottom:8px;">
+          🌟 لا تحتاج لأي معلومات مسبقة — فقط عيون ذكية وخيال واسع!
         </span>
-        <h1 style="font-size:clamp(30px,4.2vw,50px);font-weight:900;line-height:1.2;">
-          أهلاً بكم يا أبطال في <span style="color:var(--mint);">مهرجان طيور دبا ومسندم</span>!
+        <h1 style="font-size:clamp(28px,4vw,46px);font-weight:900;line-height:1.22;">
+          مرحباً يا أبطال في <span style="color:var(--gold);">مغامرة اكتشاف الطيور وحمايتها</span>!
         </h1>
+        <p style="font-size:18px;color:rgba(255,255,255,0.85);margin-top:6px;">
+          اليوم سنتعلّم باللعب والملاحظة: كيف تختبئ الطيور؟ لماذا مناقيرها مختلفة؟ كيف تسافر؟ وكيف نحميها!
+        </p>
       </div>
 
       <div class="cast-grid" id="castGrid"></div>
 
-      <div class="glass" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 24px;">
+      <div class="glass" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:15px 22px;">
         <div style="font-size:17px;font-weight:800;">
-          🎤 <strong>للمحاضر:</strong> قسّم الصف إلى <span style="color:#F472B6;">فريق النحام 🦩</span> و<span style="color:#2DD4BF;">فريق الرفراف 🐦</span> وابدأ المسابقات من الشريط بالأسفل!
+          🎤 <strong>للمحاضر:</strong> 6 أنشطة تعتمد على <strong>الملاحظة والمنطق والتفكير البيئي</strong> — مناسبة لكل طفل حتى بدون أي خلفية مسبقة عن الطيور!
         </div>
-        <button class="btn-big btn-gold" onclick="switchGame('silhouette')">ابدأ اللعبة الأولى: الظل الغامض ←</button>
+        <button class="btn-big btn-gold" onclick="switchGame('camo')">ابدأ النشاط الأول: أين يختبئ الطائر؟ ←</button>
       </div>
     </section>
 
-    <!-- 1. GAME 1: MYSTERY SILHOUETTE -->
-    <section id="scr_silhouette" class="screen">
+    <!-- 1. GAME 1: CAMOUFLAGE (OBSERVATION) -->
+    <section id="scr_camo" class="screen">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h2 style="font-size:32px;font-weight:900;">🔍 لعبة «الظل الغامض — من أنا؟»</h2>
+        <div>
+          <h2 style="font-size:30px;font-weight:900;">👀 نشاط ١: «أين يختبئ الطائر؟ (سرّ التمويه الذكي!)»</h2>
+          <p style="font-size:16px;color:rgba(255,255,255,0.84);">أي رقم مربع (١ إلى ٩) يختبئ فيه الطائر؟ اضغط على المربع الذي يختاره الطلاب!</p>
+        </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span style="font-size:16px;font-weight:900;color:var(--gold);" id="silRoundLbl">الجولة 1 / 6</span>
-          <button class="hud-btn" onclick="nextSilhouette()">الجولة التالية ⏭️</button>
+          <span style="font-weight:900;color:var(--gold);" id="camoRoundLbl">المشهد 1 / 3</span>
+          <button class="hud-btn" onclick="nextCamo()">المشهد التالي ⏭️</button>
         </div>
       </div>
-      <div class="sil-layout">
-        <div class="sil-frame hidden-mode" id="silFrame">
-          <img id="silImg" src="" alt="ظل غامض" />
-          <div id="silNameBadge" style="display:none;margin-top:10px;font-size:28px;font-weight:900;color:var(--deep);"></div>
+
+      <div class="camo-scene" id="camoScene">
+        <img id="camoBg" src="" style="width:100%;height:100%;object-fit:cover;display:block;" alt="بيئة طبيعية" />
+        <img id="camoBird" class="camo-bird" src="" alt="طائر متموه" />
+        <div class="camo-grid" id="camoGrid"></div>
+      </div>
+
+      <div id="camoLesson" class="glass" style="display:none;border-color:var(--mint);background:rgba(45,212,191,0.14);font-size:19px;font-weight:800;text-align:center;"></div>
+    </section>
+
+    <!-- 2. GAME 2: BEAK = EVERYDAY HOUSEHOLD TOOL -->
+    <section id="scr_tools" class="screen">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:30px;font-weight:900;">🧰 نشاط ٢: «منقاري مثل أدوات البيت!»</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-weight:900;color:var(--gold);" id="toolRoundLbl">الأداة 1 / 3</span>
+          <button class="hud-btn" onclick="nextTool()">الأداة التالية ⏭️</button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px;">
-          <div class="clue-pill" id="clue1"></div>
-          <div class="clue-pill" id="clue2"></div>
-          <div class="clue-pill" id="clue3"></div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-            <button class="btn-big btn-ghost" id="nextClueBtn" onclick="showNextClue()">💡 أظهر تلميحاً للطلاب</button>
-            <button class="btn-big btn-gold" onclick="revealSilhouette()">✨ اكشف البطل!</button>
-          </div>
-          <div id="silFact" class="glass" style="display:none;font-size:18px;font-weight:800;border-color:var(--mint);background:rgba(45,212,191,0.14);"></div>
+      </div>
+
+      <div class="glass" style="display:flex;align-items:center;gap:22px;justify-content:center;text-align:right;flex-wrap:wrap;">
+        <div id="toolEmoji" style="font-size:76px;background:rgba(255,255,255,0.12);width:120px;height:120px;border-radius:26px;display:flex;align-items:center;justify-content:center;">🥄</div>
+        <div style="max-width:680px;">
+          <div style="color:var(--gold);font-weight:900;font-size:16px;">فكّر بذكاء — انظر إلى شكل المنقار فقط!</div>
+          <h3 id="toolQuestion" style="font-size:28px;font-weight:900;margin:4px 0;"></h3>
+          <p id="toolSub" style="font-size:17px;color:rgba(255,255,255,0.85);"></p>
         </div>
+      </div>
+
+      <div class="grid-3" id="toolChoices"></div>
+      <div id="toolFeedback" class="glass" style="display:none;text-align:center;font-size:20px;font-weight:900;"></div>
+    </section>
+
+    <!-- 3. GAME 3: PACK THE MIGRATING BIRD'S SUITCASE -->
+    <section id="scr_migrate" class="screen">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:30px;font-weight:900;">✈️ نشاط ٣: «جهّز حقيبة الطائر المسافر إلى عُمان!»</h2>
+          <p style="font-size:16px;color:rgba(255,255,255,0.85);">هذا الطائر سيسافر آلاف الكيلومترات في رحلة الهجرة — اختر <strong>٣ أشياء يحتاجها فعلاً</strong> (وانتبه للأشياء المضحكة التي لا يحتاجها!)</p>
+        </div>
+        <span class="hud-btn" style="background:var(--gold);color:#04161B;" id="bagCountLbl">المختار الصحيح: 0 / 3</span>
+      </div>
+
+      <div class="bag-grid" id="bagGrid"></div>
+      <div id="bagFeedback" class="glass" style="font-size:19px;font-weight:800;text-align:center;min-height:66px;display:flex;align-items:center;justify-content:center;">
+        💡 اسأل الطلاب: هل يحتاج الطائر المسافر إلى جواز سفر أم إلى شاطئ نظيف ليستريح فيه؟
       </div>
     </section>
 
-    <!-- 2. GAME 2: SPIN THE ACTION WHEEL -->
-    <section id="scr_wheel" class="screen">
+    <!-- 4. GAME 4: MATCH FEET TO HOME (HABITAT LOGIC) -->
+    <section id="scr_homeGame" class="screen">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-size:32px;font-weight:900;">🎡 عجلة التقليد الحركي «قلّد الطائر!»</h2>
-        <span style="font-size:16px;font-weight:800;color:var(--mint);">نشاط حركي حماسي لكل الصف!</span>
-      </div>
-      <div class="wheel-layout">
-        <div class="wheel-wrap">
-          <div class="wheel-pointer"></div>
-          <canvas id="wheelCanvas" width="380" height="380" style="max-width:100%;height:auto;"></canvas>
-        </div>
-        <div class="glass" style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;">
-          <img id="wheelBirdImg" src="assets/kids-show/flamingo.jpg" style="width:160px;height:160px;border-radius:24px;background:#fff;padding:8px;object-fit:contain;" />
-          <h3 id="wheelChallengeTitle" style="font-size:28px;font-weight:900;color:var(--gold);">اضغط «أدر العجلة» لاختيار التحدي!</h3>
-          <p id="wheelChallengeDesc" style="font-size:20px;font-weight:700;line-height:1.5;color:rgba(255,255,255,0.9);">
-            سيقوم جميع طلاب الصف بتقليد حركة الطائر لمدة 10 ثوانٍ!
-          </p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-            <button class="btn-big btn-gold" id="spinBtn" onclick="spinWheel()">🎡 أدر العجلة!</button>
-            <button class="btn-big btn-mint" id="actTimerBtn" onclick="startActTimer()">⏱️ ابدأ مؤقت 10 ثوانٍ</button>
-          </div>
+        <h2 style="font-size:30px;font-weight:900;">🏠 نشاط ٤: «أين يسكن هذا الطائر؟ (انظر إلى قدميه!)»</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-weight:900;color:var(--gold);" id="habRoundLbl">الطائر 1 / 3</span>
+          <button class="hud-btn" onclick="nextHab()">الطائر التالي ⏭️</button>
         </div>
       </div>
-    </section>
 
-    <!-- 3. GAME 3: THE BIRD CAFE -->
-    <section id="scr_cafe" class="screen">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-size:32px;font-weight:900;">🍽️ لعبة «مطعم الطيور العجيب!»</h2>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <span style="font-size:16px;font-weight:900;color:var(--gold);" id="cafeRoundLbl">الزبون 1 / 4</span>
-          <button class="hud-btn" onclick="nextCafe()">الزبون التالي ⏭️</button>
-        </div>
-      </div>
       <div class="glass" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
-        <img id="cafeBirdImg" src="" style="width:170px;height:170px;border-radius:26px;background:#fff;padding:8px;object-fit:contain;" />
+        <img id="habBirdImg" src="" style="width:165px;height:165px;border-radius:24px;background:#fff;padding:8px;object-fit:contain;" />
         <div style="flex:1;min-width:260px;">
-          <span style="color:var(--mint);font-weight:900;font-size:15px;">انظروا جيداً إلى شكل منقار هذا الطائر!</span>
-          <h3 id="cafePrompt" style="font-size:28px;font-weight:900;margin:6px 0;"></h3>
-          <p id="cafeHint" style="font-size:17px;color:rgba(255,255,255,0.84);"></p>
+          <div style="color:var(--mint);font-weight:900;font-size:16px;">ملاحظة ذكية بدون حفظ أسماء!</div>
+          <h3 id="habQuestion" style="font-size:27px;font-weight:900;margin:6px 0;"></h3>
+          <p id="habClue" style="font-size:17px;color:rgba(255,255,255,0.85);"></p>
         </div>
       </div>
-      <div class="cafe-meals" id="cafeMeals"></div>
-      <div id="cafeFeedback" class="glass" style="display:none;text-align:center;font-size:20px;font-weight:900;"></div>
+
+      <div class="grid-3" id="habChoices"></div>
+      <div id="habFeedback" class="glass" style="display:none;text-align:center;font-size:20px;font-weight:900;"></div>
     </section>
 
-    <!-- 4. GAME 4: GUESS THE REAL SOUND -->
-    <section id="scr_sound" class="screen">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-size:32px;font-weight:900;">🔊 لعبة «أذُن الصقر — خمّن الصوت!»</h2>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <span style="font-size:16px;font-weight:900;color:var(--gold);" id="sndRoundLbl">الصوت 1 / 6</span>
-          <button class="hud-btn" onclick="nextSoundRound()">الصوت التالي ⏭️</button>
+    <!-- 5. GAME 5: CLEAN THE KHOR BEACH (SPOT 5 DANGERS) -->
+    <section id="scr_clean" class="screen">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:30px;font-weight:900;">🧹 نشاط ٥: «أنقذ شاطئ الخور! (اكشف الأخطار الـ ٥)»</h2>
+          <p style="font-size:16px;color:rgba(255,255,255,0.86);">الطلاب يشيرون إلى الأشياء التي تؤذي الطيور على الشاطئ — والمحاضر يضغط عليها لإزالتها!</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="hud-btn" style="background:var(--emerald);color:#04161B;" id="cleanScoreLbl">تم إزالة: 0 / 5</span>
+          <button class="hud-btn" onclick="resetBeach()">🔄 إعادة</button>
         </div>
       </div>
-      <div class="glass" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
-        <div style="font-size:19px;font-weight:800;">استمعوا جيداً لصوت الطائر الحقيقي من دبا — ثم ارفعوا أيديكم: (١) أم (٢) أم (٣)؟</div>
-        <button class="btn-big btn-gold" onclick="playCurrentQuizSound()" style="font-size:22px;padding:15px 34px;">🔊 شغّل صوت الطائر للقاعة!</button>
-      </div>
-      <div class="sound-choices" id="soundChoices"></div>
-      <div id="soundFeedback" class="glass" style="display:none;text-align:center;font-size:20px;font-weight:900;"></div>
-    </section>
 
-    <!-- 5. GAME 5: STAND UP TRUE / SIT DOWN FALSE -->
-    <section id="scr_tf" class="screen">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-size:32px;font-weight:900;">🚦 لعبة «قِف للصح ✅ — اجلس للخطأ ❌»</h2>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <span style="font-size:16px;font-weight:900;color:var(--gold);" id="tfRoundLbl">الحقيقة 1 / 6</span>
-          <button class="hud-btn" onclick="nextTF()">العبارة التالية ⏭️</button>
-        </div>
+      <div class="beach-stage" id="beachStage">
+        <img class="happy-bird" src="assets/kids-show/flamingo.jpg" style="left:16%;top:54%;" />
+        <img class="happy-bird" src="assets/kids-show/spoonbill.jpg" style="left:82%;top:56%;" />
+        <img class="happy-bird" src="assets/kids-show/kingfisher.jpg" style="left:48%;top:22%;" />
+        <div id="dangersLayer"></div>
       </div>
-      <div style="display:flex;justify-content:center;gap:20px;font-size:18px;font-weight:900;">
-        <span style="color:#34D399;">🧍 قِف على قدميك إذا كانت العبارة «صح ✅»</span>
-        <span style="color:#FB7185;">🪑 اجلس على كرسيك إذا كانت «خطأ ❌»</span>
+
+      <div id="cleanMsg" class="glass" style="text-align:center;font-size:19px;font-weight:800;">
+        🔍 ابحثوا معاً عن 5 أخطار تهدد الطيور على شاطئ الخور!
       </div>
-      <div class="tf-statement" id="tfStatement"></div>
-      <div style="display:flex;justify-content:center;gap:16px;">
-        <button class="btn-big btn-gold" onclick="revealTF()">✨ اكشف الإجابة الصحيحة!</button>
-      </div>
-      <div id="tfAnswerBox" class="glass" style="display:none;text-align:center;font-size:22px;font-weight:900;"></div>
     </section>
 
     <!-- 6. GAME 6: ECO-HEROES & CLASSROOM PLEDGE -->
     <section id="scr_hero" class="screen">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-size:32px;font-weight:900;">🦸‍♂️ أبطال حماية الطيور + قسم صديق الطيور</h2>
+        <h2 style="font-size:30px;font-weight:900;">🦸‍♂️ نشاط ٦: «ماذا يفعل بطل البيئة؟ + قسم صديق الطيور»</h2>
         <button class="hud-btn" onclick="nextHero()">الموقف التالي ⏭️</button>
       </div>
-      <div class="glass" id="heroStage" style="text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center;"></div>
+      <div class="glass" id="heroStage" style="text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center;"></div>
     </section>
 
   </main>
 
   <!-- BOTTOM PRESENTER DOCK -->
   <nav class="activity-dock">
-    <button class="dock-tab active" data-g="home" onclick="switchGame('home')">🏠 الأبطال</button>
-    <button class="dock-tab" data-g="silhouette" onclick="switchGame('silhouette')">🔍 الظل الغامض</button>
-    <button class="dock-tab" data-g="wheel" onclick="switchGame('wheel')">🎡 عجلة التقليد</button>
-    <button class="dock-tab" data-g="cafe" onclick="switchGame('cafe')">🍽️ مطعم الطيور</button>
-    <button class="dock-tab" data-g="sound" onclick="switchGame('sound')">🔊 أذُن الصقر</button>
-    <button class="dock-tab" data-g="tf" onclick="switchGame('tf')">🚦 قِف أو اجلس</button>
-    <button class="dock-tab" data-g="hero" onclick="switchGame('hero')">🦸‍♂️ أبطال البيئة</button>
+    <button class="dock-tab active" data-g="home" onclick="switchGame('home')">🏠 الترحيب</button>
+    <button class="dock-tab" data-g="camo" onclick="switchGame('camo')">👀 ١. أين يختبئ؟</button>
+    <button class="dock-tab" data-g="tools" onclick="switchGame('tools')">🧰 ٢. المنقار كأداة</button>
+    <button class="dock-tab" data-g="migrate" onclick="switchGame('migrate')">✈️ ٣. حقيبة الهجرة</button>
+    <button class="dock-tab" data-g="homeGame" onclick="switchGame('homeGame')">🏠 ٤. بيت الطائر</button>
+    <button class="dock-tab" data-g="clean" onclick="switchGame('clean')">🧹 ٥. أنقذ الشاطئ</button>
+    <button class="dock-tab" data-g="hero" onclick="switchGame('hero')">🦸‍♂️ ٦. قسم الأبطال</button>
   </nav>
-
-  <audio id="birdAudio"></audio>
 
   <script>
     const CAST = [
-      {
-        id: 'kingfisher', ar: 'الرفراف الشائع', tag: 'الغوّاص السريع',
-        img: 'assets/kids-show/kingfisher.jpg', audio: 'assets/audio/bird-18.mp3',
-        clues: ['١. ريشي أزرق فيروزي لامع وبطني برتقالي جميل!', '٢. منقاري مستقيم وحاد مثل السهم!', '٣. أغوص بسرعة البرق في الماء لأصطاد سمكة صغيرة!'],
-        fact: 'الرفراف الشائع هو رمز منصة رَفيف! يغوص كالسهم الأزرق في الماء ويصطاد السمك الصغير بمهارة!',
-        actionTitle: 'غوصة الرفراف السريع! 🐦💨',
-        actionDesc: 'ضع يديك أمامك كمنقار طويل، ثم انحنِ بسرعة كأنك تغوص لالتقاط سمكة صغيرة!'
-      },
-      {
-        id: 'flamingo', ar: 'النحام الأكبر', tag: 'الراقص الوردي',
-        img: 'assets/kids-show/flamingo.jpg', audio: 'assets/audio/bird-13.mp3',
-        clues: ['١. أقف أحياناً على رجل واحدة طويلة جداً!', '٢. لوني وردي جميل ورقبتي طويلة ورشيقة!', '٣. آكل طعامي ورأسي مقلوب لأصفّي الماء بمنقاري!'],
-        fact: 'النحام الأكبر يزور أخوار دبا شتاءً، ولونه الوردي الجميل يأتي من طعامه (الروبيان والطحالب)!',
-        actionTitle: 'تحدي التوازن على رجل واحدة! 🦩',
-        actionDesc: 'قف على رجل واحدة مثل النحام الأكبر وحاول ألا تسقط لمدة 10 ثوانٍ كاملة!'
-      },
-      {
-        id: 'spoonbill', ar: 'أبو ملعقة', tag: 'صاحب الملعقة العجيبة',
-        img: 'assets/kids-show/spoonbill.jpg', audio: 'assets/audio/bird-14.mp3',
-        clues: ['١. ريشي أبيض ناصع مثل الثلج!', '٢. اسمي مضحك جداً لأنه يشبه أداة في المطبخ!', '٣. منقاري عريض في نهايته مثل الملعقة تماماً!'],
-        fact: 'أبو ملعقة يحرّك منقاره العريض يميناً ويساراً في المياه الضحلة ليصطاد الأسماك الصغيرة والروبيان!',
-        actionTitle: 'رقصة ملعقة أبو ملعقة! 🥄',
-        actionDesc: 'افرد كفّيك أمام وجهك وحرّكهما يميناً ويساراً بسرعة كأنك تبحث عن طعام في الماء!'
-      },
-      {
-        id: 'curlew', ar: 'الكروان الأوراسي', tag: 'عازف «كور-لي»',
-        img: 'assets/kids-show/curlew.jpg', audio: 'assets/audio/bird-50.mp3',
-        clues: ['١. ريشي بني مخطط يساعدني على الاختباء على الشاطئ!', '٢. منقاري طويل جداً ومنحنٍ نحو الأسفل مثل الهلال!', '٣. صوتي الرخيم الشهير يشبه كلمة «كور-لي»!'],
-        fact: 'الكروان الأوراسي يستخدم منقاره الطويل المقوّس للبحث عن الديدان والقشريات داخل طين الأخوار!',
-        actionTitle: 'البحث في الطين كالكروان! 🌙',
-        actionDesc: 'انحنِ قليلاً وحرّك أصابعك برفق نحو الأرض كأنك تبحث عن دودة مختبئة في الرمل!'
-      },
-      {
-        id: 'egret', ar: 'البلشون الأبيض الصغير', tag: 'صاحب الحذاء الأصفر',
-        img: 'assets/kids-show/egret.jpg', audio: 'assets/audio/bird-05.mp3',
-        clues: ['١. ريشي أبيض ناصع ولدي ريشات جميلة خلف رأسي!', '٢. أرتدي «حذاءً أصفر» ساطعاً في قدميّ!', '٣. أحرك أصابعي الصفراء في الماء لأجذب الأسماك!'],
-        fact: 'البلشون الأبيض الصغير يتميّز بأرجله السوداء وأقدامه الصفراء الساطعة التي يحركها لإخراج الأسماك!',
-        actionTitle: 'مشية الحذاء الأصفر! 👢',
-        actionDesc: 'امشِ في مكانك بخطوات بطيئة وطويلة وهادئة مثل البلشون الأبيض وهو يراقب السمك!'
-      },
-      {
-        id: 'cormorant', ar: 'الغاق السقطري', tag: 'بطل البحر الأسود',
-        img: 'assets/kids-show/cormorant.jpg', audio: 'assets/audio/bird-11.mp3',
-        clues: ['١. ريشي أسود لامع وعيناي خضراوان جميلتان!', '٢. أطير في أسراب ضخمة جداً فوق بحر مسندم!', '٣. بعد الغوص أفتح جناحيّ في الشمس لأجفّفهما!'],
-        fact: 'الغاق السقطري طائر بحري مميّز يعيش في مسندم، وهو مصنّف معرّضاً للخطر ويحتاج لحمايتنا!',
-        actionTitle: 'تجفيف أجنحة الغاق في الشمس! 🌊🦅',
-        actionDesc: 'افتح ذراعيك واسعاً مثل الغاق السقطري وهزّهما برفق لتجفيف قطرات ماء البحر!'
-      }
+      { id: 'kingfisher', ar: 'الرفراف الشائع', img: 'assets/kids-show/kingfisher.jpg', badge: 'الغوّاص السريع' },
+      { id: 'flamingo',   ar: 'النحام الأكبر',  img: 'assets/kids-show/flamingo.jpg',   badge: 'الأرجل الطويلة' },
+      { id: 'spoonbill',  ar: 'أبو ملعقة',     img: 'assets/kids-show/spoonbill.jpg',  badge: 'منقار الملعقة' },
+      { id: 'curlew',     ar: 'الكروان الأوراسي', img: 'assets/kids-show/curlew.jpg',   badge: 'منقار الملقاط' },
+      { id: 'egret',      ar: 'البلشون الأبيض', img: 'assets/kids-show/egret.jpg',      badge: 'الحذاء الأصفر' },
+      { id: 'cormorant',  ar: 'الغاق السقطري',  img: 'assets/kids-show/cormorant.jpg',  badge: 'بطل السباحة' }
     ];
 
-    // Scores & Audio
-    let scores = { A: 0, B: 0 };
-    const audioEl = document.getElementById('birdAudio');
+    // SFX & Confetti
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let actx = null;
-
     function playTone(freqs, dur = 0.14, type = 'triangle') {
       try {
         if (!actx) actx = new AudioCtx();
@@ -470,21 +440,19 @@
       } catch {}
     }
     const sfxWin = () => playTone([523.25, 659.25, 783.99, 1046.5], 0.18, 'triangle');
-    const sfxWrong = () => playTone([250, 185], 0.2, 'sawtooth');
-    const sfxTick = () => playTone([720], 0.04, 'sine');
+    const sfxWrong = () => playTone([250, 185], 0.18, 'sine');
+    const sfxPop = () => playTone([660, 880], 0.09, 'triangle');
 
+    let scores = { A: 0, B: 0 };
     function addScore(team, delta) {
       scores[team] = Math.max(0, scores[team] + delta);
       document.getElementById('score' + team).textContent = scores[team];
-      if (delta > 0) { sfxWin(); burstConfetti(); }
+      if (delta > 0) cheer();
     }
-    function cheerClassroom() { sfxWin(); burstConfetti(); }
+    function cheer() { sfxWin(); burstConfetti(); }
     function toggleFS() {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
-    }
-    function playVoice(src) {
-      audioEl.pause(); audioEl.src = src; audioEl.play().catch(() => {});
     }
 
     function burstConfetti() {
@@ -512,256 +480,250 @@
       })();
     }
 
-    // Build Home Cast Grid
+    // Home Cast
     document.getElementById('castGrid').innerHTML = CAST.map(b => `
-      <div class="cast-card" onclick="playVoice('${b.audio}'); sfxTick();">
+      <div class="cast-card" onclick="sfxPop()">
         <img src="${b.img}" alt="${b.ar}" />
         <strong>${b.ar}</strong>
-        <span>🔊 ${b.tag}</span>
+        <span>✨ ${b.badge}</span>
       </div>`).join('');
 
-    // Navigation
     function switchGame(name) {
-      audioEl.pause();
-      if (actInt) { clearInterval(actInt); actInt = null; }
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('scr_' + name).classList.add('active');
       document.querySelectorAll('.dock-tab').forEach(t => t.classList.toggle('active', t.dataset.g === name));
-      if (name === 'silhouette') loadSilhouette();
-      if (name === 'wheel') drawWheel(wheelAngle);
-      if (name === 'cafe') loadCafe();
-      if (name === 'sound') loadSoundRound();
-      if (name === 'tf') loadTF();
+      if (name === 'camo') loadCamo();
+      if (name === 'tools') loadTool();
+      if (name === 'migrate') loadBag();
+      if (name === 'homeGame') loadHab();
+      if (name === 'clean') resetBeach();
       if (name === 'hero') loadHero();
     }
 
-    // ================= GAME 1: SILHOUETTE =================
-    let silIdx = 0, clueStep = 0;
-    function loadSilhouette() {
-      const b = CAST[silIdx];
-      clueStep = 0;
-      document.getElementById('silRoundLbl').textContent = `الجولة ${silIdx + 1} / ${CAST.length}`;
-      document.getElementById('silImg').src = b.img;
-      document.getElementById('silFrame').classList.add('hidden-mode');
-      document.getElementById('silNameBadge').style.display = 'none';
-      document.getElementById('silFact').style.display = 'none';
-      [1,2,3].forEach(i => {
-        const el = document.getElementById('clue' + i);
-        el.textContent = b.clues[i - 1];
-        el.classList.remove('show');
-      });
-      document.getElementById('nextClueBtn').disabled = false;
-    }
-    function showNextClue() {
-      if (clueStep < 3) {
-        clueStep++;
-        document.getElementById('clue' + clueStep).classList.add('show');
-        sfxTick();
-      }
-    }
-    function revealSilhouette() {
-      const b = CAST[silIdx];
-      document.getElementById('silFrame').classList.remove('hidden-mode');
-      const nb = document.getElementById('silNameBadge');
-      nb.textContent = `✨ ${b.ar}!`; nb.style.display = 'block';
-      const ft = document.getElementById('silFact');
-      ft.innerHTML = `🌟 ${b.fact}`; ft.style.display = 'block';
-      playVoice(b.audio); sfxWin(); burstConfetti();
-    }
-    function nextSilhouette() { silIdx = (silIdx + 1) % CAST.length; loadSilhouette(); }
-
-    // ================= GAME 2: ACTION WHEEL =================
-    const wCanvas = document.getElementById('wheelCanvas'), wCtx = wCanvas.getContext('2d');
-    const W_COLS = ['#166E65', '#EC4899', '#F59E0B', '#6366F1', '#10B981', '#0EA5E9'];
-    let wheelAngle = 0, spinning = false, actInt = null;
-
-    function drawWheel(ang) {
-      const cx = 190, cy = 190, r = 178, slice = (Math.PI * 2) / CAST.length;
-      wCtx.clearRect(0, 0, 380, 380);
-      CAST.forEach((b, i) => {
-        const a0 = ang + i * slice, a1 = a0 + slice;
-        wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.arc(cx, cy, r, a0, a1); wCtx.closePath();
-        wCtx.fillStyle = W_COLS[i % W_COLS.length]; wCtx.fill();
-        wCtx.lineWidth = 4; wCtx.strokeStyle = '#FFFFFF'; wCtx.stroke();
-        wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(a0 + slice / 2);
-        wCtx.fillStyle = '#FFFFFF'; wCtx.font = '900 17px Cairo, sans-serif'; wCtx.textAlign = 'right';
-        wCtx.fillText(b.ar.split(' ')[0], r - 18, 6);
-        wCtx.restore();
-      });
-      wCtx.beginPath(); wCtx.arc(cx, cy, 34, 0, Math.PI * 2);
-      wCtx.fillStyle = '#FFFFFF'; wCtx.fill();
-      wCtx.fillStyle = '#0B3A2E'; wCtx.font = '900 22px Cairo'; wCtx.textAlign = 'center';
-      wCtx.fillText('🐦', cx, cy + 8);
-    }
-
-    function spinWheel() {
-      if (spinning) return;
-      spinning = true;
-      const start = wheelAngle, delta = Math.PI * 8 + Math.random() * Math.PI * 2;
-      const t0 = performance.now(), dur = 2800;
-      let lastSeg = -1;
-      (function anim(now) {
-        const p = Math.min(1, (now - t0) / dur);
-        const ease = 1 - Math.pow(1 - p, 3);
-        wheelAngle = start + delta * ease;
-        drawWheel(wheelAngle);
-        const seg = Math.floor(((((-wheelAngle - Math.PI/2) % (Math.PI*2)) + Math.PI*2) % (Math.PI*2)) / ((Math.PI*2)/CAST.length));
-        if (seg !== lastSeg) { sfxTick(); lastSeg = seg; }
-        if (p < 1) requestAnimationFrame(anim);
-        else {
-          spinning = false;
-          const winner = CAST[seg % CAST.length];
-          document.getElementById('wheelBirdImg').src = winner.img;
-          document.getElementById('wheelChallengeTitle').textContent = winner.actionTitle;
-          document.getElementById('wheelChallengeDesc').textContent = winner.actionDesc;
-          playVoice(winner.audio); sfxWin(); burstConfetti();
-        }
-      })(performance.now());
-    }
-
-    function startActTimer() {
-      if (actInt) clearInterval(actInt);
-      const btn = document.getElementById('actTimerBtn');
-      let s = 10; btn.textContent = `⏳ ${s} ثوانٍ!`;
-      actInt = setInterval(() => {
-        s--; sfxTick();
-        if (s > 0) btn.textContent = `⏳ ${s} ثوانٍ!`;
-        else {
-          clearInterval(actInt); actInt = null;
-          btn.textContent = '🎉 أحسنتم! أعد المؤقت';
-          sfxWin(); burstConfetti();
-        }
-      }, 1000);
-    }
-
-    // ================= GAME 3: BIRD CAFE =================
-    const CAFE_ROUNDS = [
+    // ================= 1. CAMOUFLAGE OBSERVATION =================
+    const CAMO_SCENES = [
       {
-        bird: CAST[0], prompt: 'الرفراف الشائع جائع جداً! أي طبق يختاره بمنقاره المدبب كالسهم؟',
-        hint: 'تذكّر: الرفراف يغوص بسرعة في الماء ليلتقط طعامه اللامع!',
-        meals: [
-          { icon: '🐟', label: 'سمكة فضية صغيرة', ok: true, msg: 'رائع! منقار الرفراف المستقيم كالسهم مثالي لاصطياد الأسماك الصغيرة من الماء!' },
-          { icon: '🌻', label: 'بذور دوّار الشمس', ok: false, msg: 'حاولوا مرة أخرى! البذور تحتاج منقاراً مخروطياً سميكاً لتقشيرها.' },
-          { icon: '🍎', label: 'تفاحة حمراء كبيرة', ok: false, msg: 'ليست التفاحة! انظروا إلى منقاره الطويل الحاد للغوص في الماء.' }
-        ]
+        bg: 'assets/musandam-2026/photo-02.jpg', bird: 'assets/kids-show/curlew.jpg',
+        cell: 7, left: '52%', top: '76%',
+        lesson: '🎉 أحسنتم يا أصحاب العيون الذكية! لون ريش الكروان البني يشبه رمال وطين الشاطئ تماماً، وهذا يُسمّى «التمويه» لحماية نفسه من الأعداء!'
       },
       {
-        bird: CAST[2], prompt: 'أبو ملعقة وصل إلى المطعم! كيف يستخدم منقاره الذي يشبه الملعقة؟',
-        hint: 'يحرّك منقاره العريض يميناً ويساراً داخل المياه الضحلة!',
-        meals: [
-          { icon: '🥥', label: 'جوز الهند الصلب', ok: false, msg: 'منقار أبو ملعقة مسطّح ومرن ولا يكسر جوز الهند!' },
-          { icon: '🦐', label: 'روبيان وأسماك صغيرة في الماء', ok: true, msg: 'أحسنتم! منقار الملعقة يتحسّس الروبيان والأسماك الصغيرة في الماء الضحل ويلتقطها فوراً!' },
-          { icon: '🌿', label: 'أوراق الأشجار العالية', ok: false, msg: 'أبو ملعقة طائر مائي يبحث عن طعامه داخل الماء لا فوق الأشجار!' }
-        ]
+        bg: 'assets/musandam-2026/photo-05.jpg', bird: 'assets/kids-show/cormorant.jpg',
+        cell: 5, left: '49%', top: '48%',
+        lesson: '🎉 رائع! لون الغاق السقطري الداكن يجعله يندمج مع ظل الصخور والمياه العميقة في جبال مسندم!'
       },
       {
-        bird: CAST[3], prompt: 'الكروان الأوراسي يملك أطول منقار مقوّس! أين يجد وجبته المفضلة؟',
-        hint: 'منقاره الطويل المنحني يعمل مثل الملقط داخل الرمل والطين!',
-        meals: [
-          { icon: '🪱', label: 'ديدان وقشريات داخل الطين الرطب', ok: true, msg: 'بطل! المنقار الطويل المقوّس يدخل عميقاً في طين الخور لاستخراج الديدان والقشريات!' },
-          { icon: '🍯', label: 'رحيق الأزهار الصغيرة', ok: false, msg: 'الرحيق لطائر التمير الصغير! الكروان كبير ويعيش على الشواطئ الطينية.' },
-          { icon: '🥜', label: 'فول سوداني ومكسرات', ok: false, msg: 'المكسرات للببغاء! الكروان يبحث في الشواطئ الطينية.' }
-        ]
-      },
-      {
-        bird: CAST[1], prompt: 'النحام الأكبر يقف على رجل واحدة في المطعم! ما سر لونه الوردي الجميل؟',
-        hint: 'يصفّي الماء بمنقاره العجيب ليأكل كائنات دقيقة تمنحه اللون الوردي!',
-        meals: [
-          { icon: '🍕', label: 'قطعة بيتزا بالجبن', ok: false, msg: 'ههههه! الطيور لا تأكل البيتزا أبداً، طعامها طبيعي من الخور!' },
-          { icon: '🦐', label: 'روبيان دقيق وطحالب وردية', ok: true, msg: 'ممتاز! الروبيان الدقيق والطحالب تحتوي على صبغة طبيعية تجعل ريش النحام وردياً!' },
-          { icon: '🥕', label: 'جزر وخيار', ok: false, msg: 'قريب من الألوان لكن النحام يصفّي غذاءه من مياه الأخوار المالحة!' }
-        ]
+        bg: 'assets/musandam-2026/photo-06.jpg', bird: 'assets/kids-show/egret.jpg',
+        cell: 3, left: '82%', top: '24%',
+        lesson: '🎉 ممتاز! ريش البلشون الأبيض يشبه رغوة أمواج البحر والسحب البيضاء، فلا تلاحظه الأسماك بسهولة!'
       }
     ];
-    let cafeIdx = 0;
-    function loadCafe() {
-      const r = CAFE_ROUNDS[cafeIdx];
-      document.getElementById('cafeRoundLbl').textContent = `الزبون ${cafeIdx + 1} / ${CAFE_ROUNDS.length}`;
-      document.getElementById('cafeBirdImg').src = r.bird.img;
-      document.getElementById('cafePrompt').textContent = r.prompt;
-      document.getElementById('cafeHint').textContent = '💡 ' + r.hint;
-      document.getElementById('cafeFeedback').style.display = 'none';
-      document.getElementById('cafeMeals').innerHTML = r.meals.map((m, i) => `
-        <button class="meal-card" onclick="pickMeal(this, ${m.ok}, '${m.msg.replace(/'/g,'')}', '${r.bird.audio}')">
-          <div style="font-size:56px;margin-bottom:8px;">${m.icon}</div>
-          <div style="font-size:20px;font-weight:900;">${['أ','ب','ج'][i]}) ${m.label}</div>
-        </button>`).join('');
+    let camoIdx = 0;
+    function loadCamo() {
+      const sc = CAMO_SCENES[camoIdx];
+      document.getElementById('camoRoundLbl').textContent = `المشهد ${camoIdx + 1} / ${CAMO_SCENES.length}`;
+      document.getElementById('camoBg').src = sc.bg;
+      const bImg = document.getElementById('camoBird');
+      bImg.src = sc.bird; bImg.style.left = sc.left; bImg.style.top = sc.top;
+      bImg.classList.remove('revealed');
+      document.getElementById('camoLesson').style.display = 'none';
+      const grid = document.getElementById('camoGrid');
+      const arNums = ['١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      grid.innerHTML = arNums.map((n, i) => `
+        <div class="camo-cell" onclick="checkCamo(this, ${i + 1})"><div class="camo-num">${n}</div></div>`).join('');
     }
-    function pickMeal(btn, ok, msg, audio) {
-      btn.classList.add(ok ? 'right' : 'wrong');
-      const fb = document.getElementById('cafeFeedback');
-      fb.style.display = 'block';
-      fb.style.borderColor = ok ? '#10B981' : '#F43F5E';
-      fb.innerHTML = (ok ? '🎉 ' : '🤔 ') + msg;
-      if (ok) { playVoice(audio); sfxWin(); burstConfetti(); } else sfxWrong();
+    function checkCamo(cellEl, num) {
+      const sc = CAMO_SCENES[camoIdx];
+      if (num === sc.cell) {
+        cellEl.classList.add('hit');
+        document.getElementById('camoBird').classList.add('revealed');
+        const box = document.getElementById('camoLesson');
+        box.textContent = sc.lesson; box.style.display = 'block';
+        cheer();
+      } else {
+        cellEl.classList.add('miss');
+        sfxWrong();
+      }
     }
-    function nextCafe() { cafeIdx = (cafeIdx + 1) % CAFE_ROUNDS.length; loadCafe(); }
+    function nextCamo() { camoIdx = (camoIdx + 1) % CAMO_SCENES.length; loadCamo(); }
 
-    // ================= GAME 4: SOUND QUIZ =================
-    let sndIdx = 0;
-    function loadSoundRound() {
-      const target = CAST[sndIdx];
-      const others = CAST.filter(b => b.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 2);
-      const opts = [target, ...others].sort(() => Math.random() - 0.5);
-      document.getElementById('sndRoundLbl').textContent = `الصوت ${sndIdx + 1} / ${CAST.length}`;
-      document.getElementById('soundFeedback').style.display = 'none';
-      document.getElementById('soundChoices').innerHTML = opts.map((o, i) => `
-        <button class="sound-opt" onclick="pickSound(this, ${o.id === target.id}, '${target.ar}')">
-          <div style="font-size:20px;font-weight:900;color:var(--orange);margin-bottom:4px;">(${['١','٢','٣'][i]})</div>
-          <img src="${o.img}" alt="${o.ar}" />
-          <div style="font-size:21px;font-weight:900;margin-top:6px;">${o.ar}</div>
-        </button>`).join('');
-    }
-    function playCurrentQuizSound() { playVoice(CAST[sndIdx].audio); }
-    function pickSound(btn, ok, name) {
-      btn.classList.add(ok ? 'right' : 'wrong');
-      const fb = document.getElementById('soundFeedback');
-      fb.style.display = 'block';
-      fb.style.borderColor = ok ? '#10B981' : '#F43F5E';
-      fb.innerHTML = ok ? `🌟 أذُن صقر خارقة! إنه فعلاً صوت «${name}» الحقيقي!` : '🎧 استمعوا للصوت مرة أخرى وجرّبوا خياراً آخر!';
-      if (ok) { sfxWin(); burstConfetti(); } else sfxWrong();
-    }
-    function nextSoundRound() { sndIdx = (sndIdx + 1) % CAST.length; loadSoundRound(); }
-
-    // ================= GAME 5: STAND UP / SIT DOWN =================
-    const TF_LIST = [
-      { q: 'النحام الأكبر يُولد لونه وردياً ساطعاً منذ اليوم الأول!', ok: false, exp: '❌ خطأ! يُولد فرخ النحام بلون أبيض ورمادي، ويتحوّل إلى الوردي لاحقاً بسبب طعامه!' },
-      { q: 'أبو ملعقة يحرّك منقاره يميناً ويساراً في الماء مثل الملعقة ليصطاد طعامه!', ok: true, exp: '✅ صح! ولهذا سُمّي بأبي ملعقة!' },
-      { q: 'الطيور المهاجرة تسافر آلاف الكيلومترات وتزور سواحل وأخوار دبا كل عام!', ok: true, exp: '✅ صح! ولاية دبا ومحافظة مسندم محطة عالمية مهمة للطيور المهاجرة!' },
-      { q: 'الرفراف الشائع يخشى الماء ولا يستطيع الغوص أبداً!', ok: false, exp: '❌ خطأ! الرفراف بطل الغوص السريع ويغوص كالسهم ليصطاد السمك!' },
-      { q: 'من الجيد أن نقترب من أعشاش الطيور على الشاطئ لنلمس البيض ونلعب معه!', ok: false, exp: '❌ خطأ! الاقتراب من الأعشاش يخيف الأم وقد تترك عشها؛ نراقب الطيور بهدوء من بعيد!' },
-      { q: 'الغاق السقطري يجفّف جناحيه بفتحهما أمام الشمس بعد السباحة في البحر!', ok: true, exp: '✅ صح! مشهد رائع يتكرر دائماً على سواحل محافظة مسندم!' }
+    // ================= 2. BEAK = HOUSEHOLD TOOL =================
+    const TOOLS = [
+      {
+        emoji: '🥄', q: 'أي طائر يملك منقاراً يشبه «الملعقة»؟',
+        sub: 'انظروا إلى شكل المنقار فقط — لماذا خلق الله له منقاراً عريضاً مثل الملعقة؟',
+        opts: [CAST[2], CAST[0], CAST[3]], rightId: 'spoonbill',
+        fb: '✨ رائع! هذا «أبو ملعقة» — يحرّك منقاره العريض يميناً ويساراً في الماء الضحل ليجمع الأسماك الصغيرة والروبيان مثل الملعقة تماماً!'
+      },
+      {
+        emoji: '🥢', q: 'أي طائر يملك منقاراً طويلاً منحنياً يشبه «الملقاط»؟',
+        sub: 'يستخدمه لسحب الديدان والقشريات المختبئة عميقاً داخل الرمل والطين!',
+        opts: [CAST[1], CAST[3], CAST[5]], rightId: 'curlew',
+        fb: '✨ عبقري! هذا «الكروان» — منقاره الطويل المقوّس يعمل كملقاط دقيق يصل إلى الطعام المختبئ تحت الرمل!'
+      },
+      {
+        emoji: '🏹', q: 'أي طائر يملك منقاراً مستقيماً وحاداً مثل «السهم»؟',
+        sub: 'يغوص به بسرعة في الماء ليمسك بسمكة صغيرة لامعة!',
+        opts: [CAST[0], CAST[2], CAST[1]], rightId: 'kingfisher',
+        fb: '✨ ممتاز! هذا «الرفراف» — منقاره المستقيم الحاد كالسهم يجعله يغوص في الماء دون أن يثير صوتاً فيفاجئ السمكة!'
+      }
     ];
-    let tfIdx = 0;
-    function loadTF() {
-      document.getElementById('tfRoundLbl').textContent = `الحقيقة ${tfIdx + 1} / ${TF_LIST.length}`;
-      document.getElementById('tfStatement').textContent = `«${TF_LIST[tfIdx].q}»`;
-      document.getElementById('tfAnswerBox').style.display = 'none';
+    let toolIdx = 0;
+    function loadTool() {
+      const t = TOOLS[toolIdx];
+      document.getElementById('toolRoundLbl').textContent = `الأداة ${toolIdx + 1} / ${TOOLS.length}`;
+      document.getElementById('toolEmoji').textContent = t.emoji;
+      document.getElementById('toolQuestion').textContent = t.q;
+      document.getElementById('toolSub').textContent = t.sub;
+      document.getElementById('toolFeedback').style.display = 'none';
+      document.getElementById('toolChoices').innerHTML = t.opts.map((b, i) => `
+        <button class="pick-card" onclick="pickTool(this, ${b.id === t.rightId})">
+          <div style="font-size:19px;font-weight:900;color:var(--orange);">(${['١','٢','٣'][i]})</div>
+          <img src="${b.img}" alt="${b.ar}" />
+          <div style="font-size:20px;font-weight:900;margin-top:4px;">${b.ar}</div>
+        </button>`).join('');
     }
-    function revealTF() {
-      const item = TF_LIST[tfIdx];
-      const box = document.getElementById('tfAnswerBox');
-      box.style.display = 'block';
-      box.style.borderColor = item.ok ? '#10B981' : '#F43F5E';
-      box.innerHTML = item.exp;
-      sfxWin(); burstConfetti();
+    function pickTool(btn, ok) {
+      btn.classList.add(ok ? 'right' : 'wrong');
+      const fb = document.getElementById('toolFeedback');
+      fb.style.display = 'block';
+      fb.style.borderColor = ok ? '#10B981' : '#F43F5E';
+      fb.textContent = ok ? TOOLS[toolIdx].fb : '🤔 انظروا جيداً إلى شكل المنقار وجرّبوا طائراً آخر!';
+      if (ok) cheer(); else sfxWrong();
     }
-    function nextTF() { tfIdx = (tfIdx + 1) % TF_LIST.length; loadTF(); }
+    function nextTool() { toolIdx = (toolIdx + 1) % TOOLS.length; loadTool(); }
 
-    // ================= GAME 6: ECO-HEROES & PLEDGE =================
+    // ================= 3. MIGRATION SUITCASE =================
+    const BAG_ITEMS = [
+      { icon: '🧭', label: 'بوصلة طبيعية في عقله', good: true, msg: '✅ صحيح! الطيور المهاجرة لديها بوصلة طبيعية مذهلة تهتدي بها بالشمس والنجوم!' },
+      { icon: '🛂', label: 'جواز سفر وتذكرة طائرة', good: false, msg: '😄 هههه! الطيور لا تحتاج جواز سفر ولا مطاراً — السماء مفتوحة لها كلها!' },
+      { icon: '🐟', label: 'طعام وطاقة قوية للطيران', good: true, msg: '✅ صحيح! تأكل الطيور جيداً قبل السفر لتخزّن طاقة تكفيها لآلاف الكيلومترات!' },
+      { icon: '🧳', label: 'حقيبة ملابس ونظارة شمسية', good: false, msg: '😄 ريش الطائر هو أجمل معطف يحميه من البرد والمطر، ولا يحتاج حقيبة ملابس!' },
+      { icon: '🌊', label: 'خور نظيف وآمن للاستراحة', good: true, msg: '✅ أهم شيء! لهذا تُعدّ أخوار دبا ومسندم «فندقاً طبيعياً» رائعاً تستريح فيه الطيور المهاجرة!' },
+      { icon: '📱', label: 'هاتف وشاحن للخريطة', good: false, msg: '😄 الطيور تعرف طريقها بالفطرة منذ آلاف السنين دون خرائط الهاتف!' }
+    ];
+    let bagGoodCount = 0;
+    function loadBag() {
+      bagGoodCount = 0;
+      document.getElementById('bagCountLbl').textContent = 'المختار الصحيح: 0 / 3';
+      document.getElementById('bagFeedback').textContent = '💡 اضغط على الأغراض التي يختارها الصف لوضعها في حقيبة الطائر المسافر!';
+      document.getElementById('bagGrid').innerHTML = BAG_ITEMS.map((it, i) => `
+        <button class="bag-item" onclick="pickBag(this, ${i})">
+          <div style="font-size:52px;margin-bottom:6px;">${it.icon}</div>
+          <div style="font-size:19px;font-weight:900;">${it.label}</div>
+        </button>`).join('');
+    }
+    function pickBag(btn, i) {
+      if (btn.dataset.done) return;
+      btn.dataset.done = '1';
+      const it = BAG_ITEMS[i];
+      btn.classList.add(it.good ? 'good' : 'funny');
+      document.getElementById('bagFeedback').textContent = it.msg;
+      if (it.good) {
+        bagGoodCount++;
+        document.getElementById('bagCountLbl').textContent = `المختار الصحيح: ${bagGoodCount} / 3`;
+        if (bagGoodCount === 3) cheer(); else sfxPop();
+      } else sfxWrong();
+    }
+
+    // ================= 4. MATCH FEET TO HOME =================
+    const HABITATS = [
+      {
+        bird: CAST[1], q: 'انظر إلى أرجل النحام الطويلة جداً! أين يسهل عليه المشي؟',
+        clue: 'أرجله طويلة مثل «العكاز» حتى لا يبتلّ ريشه أثناء المشي!',
+        opts: [
+          { icon: '🌊', t: 'في المياه الضحلة والطين بالأخوار', ok: true },
+          { icon: '🌳', t: 'فوق أغصان الأشجار الرفيعة', ok: false },
+          { icon: '🏜️', t: 'داخل الجحور الضيقة بالصحراء', ok: false }
+        ],
+        fb: '🌟 ذكاء خارق! الأرجل الطويلة تساعده على المشي داخل المياه الضحلة في أخوار دبا بحثاً عن الطعام!'
+      },
+      {
+        bird: CAST[5], q: 'انظر إلى قدمي الغاق السقطري (بين أصابعه جلد مثل زعانف الغوّاص)! أين يعيش؟',
+        clue: 'أقدامه تعمل مثل «زعانف السباحة» تماماً!',
+        opts: [
+          { icon: '🌵', t: 'في الصحراء الجافة بعيداً عن الماء', ok: false },
+          { icon: '🌊', t: 'يسبح ويغوص في مياه البحر العميقة', ok: true },
+          { icon: '⛰️', t: 'في الغابات الكثيفة فوق الجبال', ok: false }
+        ],
+        fb: '🌟 بطل! الأقدام ذات الأغشية تعمل مثل الزعانف لتدفع الطائر بسرعة تحت الماء لصيد الأسماك!'
+      },
+      {
+        bird: CAST[0], q: 'الرفراف لديه أرجل قصيرة وأصابع تمسك بالغصن بقوة! أين يجلس ليراقب السمك؟',
+        clue: 'يجلس هادئاً فوق الماء ثم ينطلق كالسهم!',
+        opts: [
+          { icon: '🌿', t: 'على غصن قريب فوق الماء الهادئ', ok: true },
+          { icon: '❄️', t: 'على الجليد في القطب المتجمد', ok: false },
+          { icon: '🏙️', t: 'في الشوارع المزدحمة بالسيارات', ok: false }
+        ],
+        fb: '🌟 أحسنتم! يجلس الرفراف على غصن هادئ فوق الماء ليراقب السمكة ثم يغوص لاصطيادها!'
+      }
+    ];
+    let habIdx = 0;
+    function loadHab() {
+      const h = HABITATS[habIdx];
+      document.getElementById('habRoundLbl').textContent = `الطائر ${habIdx + 1} / ${HABITATS.length}`;
+      document.getElementById('habBirdImg').src = h.bird.img;
+      document.getElementById('habQuestion').textContent = h.q;
+      document.getElementById('habClue').textContent = '💡 ' + h.clue;
+      document.getElementById('habFeedback').style.display = 'none';
+      document.getElementById('habChoices').innerHTML = h.opts.map(o => `
+        <button class="bag-item" style="padding:22px 14px;" onclick="pickHab(this, ${o.ok})">
+          <div style="font-size:52px;margin-bottom:8px;">${o.icon}</div>
+          <div style="font-size:19px;font-weight:900;">${o.t}</div>
+        </button>`).join('');
+    }
+    function pickHab(btn, ok) {
+      btn.classList.add(ok ? 'good' : 'funny');
+      const fb = document.getElementById('habFeedback');
+      fb.style.display = 'block';
+      fb.style.borderColor = ok ? '#10B981' : '#F43F5E';
+      fb.textContent = ok ? HABITATS[habIdx].fb : '🤔 فكّر في شكل قدمي الطائر وجرّب بيتاً آخر!';
+      if (ok) cheer(); else sfxWrong();
+    }
+    function nextHab() { habIdx = (habIdx + 1) % HABITATS.length; loadHab(); }
+
+    // ================= 5. CLEAN THE BEACH (5 DANGERS) =================
+    const DANGERS = [
+      { icon: '🛍️', x: '26%', y: '76%', msg: 'أزلنا الكيس البلاستيكي! قد تظنه الطيور طعاماً أو يلتف حول أجنحتها!' },
+      { icon: '🧵', x: '62%', y: '56%', msg: 'أزلنا خيط الصيد المهمل! خيوط الصيد تلتف حول أرجل الطيور وتمنعها من الطيران!' },
+      { icon: '🥫', x: '42%', y: '84%', msg: 'أزلنا العلبة المعدنية! الشاطئ النظيف يحمي أقدام الطيور من الجروح!' },
+      { icon: '🚙', x: '75%', y: '78%', msg: 'أبعدنا السيارة عن الشاطئ! القيادة على رمال التعشيش تهدد الأعشاش الصغيرة!' },
+      { icon: '📢', x: '34%', y: '34%', msg: 'خفّضنا الضوضاء قرب الخور! الطيور تحب الهدوء لتستريح وتتغذى بأمان!' }
+    ];
+    let cleanedCount = 0;
+    function resetBeach() {
+      cleanedCount = 0;
+      document.getElementById('cleanScoreLbl').textContent = 'تم إزالة: 0 / 5';
+      document.getElementById('cleanMsg').textContent = '🔍 أي شيء على الشاطئ يؤذي الطيور؟ دع الطلاب يشيرون إليه واضغط عليه لإزالته!';
+      document.getElementById('dangersLayer').innerHTML = DANGERS.map((d, i) => `
+        <button class="danger-btn" style="left:${d.x};top:${d.y};" onclick="cleanDanger(this, ${i})">${d.icon}</button>`).join('');
+    }
+    function cleanDanger(btn, i) {
+      btn.classList.add('cleaned');
+      cleanedCount++;
+      document.getElementById('cleanScoreLbl').textContent = `تم إزالة: ${cleanedCount} / 5`;
+      document.getElementById('cleanMsg').textContent = '✅ ' + DANGERS[i].msg;
+      if (cleanedCount === DANGERS.length) {
+        document.getElementById('cleanMsg').textContent = '🎉 أحسنتم يا أبطال! أصبح شاطئ خور دبا نظيفاً وآمناً 100% والطيور سعيدة جداً بكم!';
+        cheer();
+      } else sfxPop();
+    }
+
+    // ================= 6. ECO-HEROES & PLEDGE =================
     const HERO_SLIDES = [
       {
-        title: 'موقف ١: رأيت كيساً بلاستيكياً يطير قرب خور دبا 🌊🛍️',
+        title: 'موقف ١: كنت في رحلة مع عائلتك على الشاطئ ورأيت كيساً يطير نحو البحر 🌊🛍️',
         opts: [
-          { t: 'أتركه يطير في البحر، ليس من شأني!', ok: false, r: 'الأكياس البلاستيكية قد تخنق الطيور والأسماك البحرية!' },
-          { t: 'ألتقطه وأضعه في سلة المهملات لحماية الطيور!', ok: true, r: 'بطل حقيقي! كيس واحد في السلة قد ينقذ حياة طائر بحري!' }
+          { t: 'أتركه يطير لأنني لست من رماه!', ok: false, r: 'البطل الحقيقي يحمي الطبيعة حتى لو لم يرمِ الكيس بنفسه!' },
+          { t: 'ألتقطه وأضعه في سلة المهملات لحماية الطيور!', ok: true, r: 'بطل رائع! خطوة صغيرة منك تنقذ طائراً أو سمكة في البحر!' }
         ]
       },
       {
-        title: 'موقف ٢: وجدت عش طائر صغير على شاطئ رملي 🥚🏖️',
+        title: 'موقف ٢: رأيت طائراً جميلاً يقف على الشاطئ وتريد مشاهدته 🔭🐦',
         opts: [
-          { t: 'أبتعد بهدوء وأراقبه من بعيد دون إزعاجه!', ok: true, r: 'تصرف عالم طيور حقيقي! هكذا تعود الأم بأمان لصغارها!' },
-          { t: 'أقترب جداً لألتقط صورة سيلفي مع البيض!', ok: false, r: 'الاقتراب الشديد يسبب خوفاً كبيراً للطيور ويهدد العش!' }
+          { t: 'أراقبه بهدوء من بعيد دون أن أركض نحوه أو أزعجه!', ok: true, r: 'تصرف عالم طيور حقيقي! كلما كنت هادئاً بقي الطائر أمامك وقتاً أطول!' },
+          { t: 'أركض نحوه بسرعة وأصيح لأجعله يطير!', ok: false, r: 'مطاردة الطيور تُتعبها وتحرمها من طعامها وراحتها!' }
         ]
       },
       { pledge: true }
@@ -772,30 +734,29 @@
       const cur = HERO_SLIDES[heroIdx];
       if (cur.pledge) {
         st.innerHTML = `
-          <div style="font-size:62px;">🏅🦅🌿</div>
+          <div style="font-size:60px;">🏅🦅🌿</div>
           <h3 style="font-size:34px;font-weight:900;color:var(--gold);">قسم صديق الطيور الصغير</h3>
-          <p style="font-size:24px;font-weight:800;line-height:1.8;max-width:780px;">
+          <p style="font-size:24px;font-weight:800;line-height:1.85;max-width:780px;">
             «أُعاهِدُ أنْ أكونَ صديقاً للطيورِ والطبيعة؛<br>
             أحافظُ على نظافةِ السواحلِ والأخوار،<br>
             ولا أؤذي طائراً ولا أُزعجُ عشّاً،<br>
             لتحلّقَ طيورُ عُمانَ بأمانٍ دائماً!»
           </p>
-          <button class="btn-big btn-gold" onclick="cheerClassroom()">🎉 أطلق احتفال أبطال الصف!</button>`;
+          <button class="btn-big btn-gold" onclick="cheer()">🎉 أطلق احتفال تخرّج أبطال الصف!</button>`;
         return;
       }
       st.innerHTML = `
-        <h3 style="font-size:28px;font-weight:900;color:var(--mint);">${cur.title}</h3>
+        <h3 style="font-size:27px;font-weight:900;color:var(--mint);">${cur.title}</h3>
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;">
           ${cur.opts.map(o => `
-            <button class="meal-card" style="font-size:20px;font-weight:900;padding:24px;" onclick="pickHero(this,${o.ok},'${o.r}')">${o.t}</button>
-          `).join('')}
+            <button class="bag-item" style="font-size:20px;font-weight:900;padding:24px;" onclick="pickHero(this,${o.ok},'${o.r}')">${o.t}</button>`).join('')}
         </div>
         <div id="heroFb" style="font-size:20px;font-weight:900;min-height:30px;"></div>`;
     }
     function pickHero(btn, ok, msg) {
-      btn.classList.add(ok ? 'right' : 'wrong');
-      document.getElementById('heroFb').innerHTML = (ok ? '🦸‍♂️ ' : '⚠️ ') + msg;
-      if (ok) { sfxWin(); burstConfetti(); } else sfxWrong();
+      btn.classList.add(ok ? 'good' : 'funny');
+      document.getElementById('heroFb').textContent = (ok ? '🦸‍♂️ ' : '⚠️ ') + msg;
+      if (ok) cheer(); else sfxWrong();
     }
     function nextHero() { heroIdx = (heroIdx + 1) % HERO_SLIDES.length; loadHero(); }
   </script>
