@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مغامرة رَفيف للطيور | لعبة مراقبة الطيور للأطفال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep: #0B3A2E;
+      --teal: #166E65;
+      --mint: #2DD4BF;
+      --orange: #DA7A28;
+      --gold: #F59E0B;
+      --sand: #C99038;
+      --ivory: #FAF8F3;
+      --sky-top: #E6F8F5;
+      --sky-bot: #FAF8F3;
+      --card: #FFFFFF;
+      --shadow: 0 12px 32px rgba(11, 58, 46, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100%);
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 58, 46, 0.94);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 22px rgba(11, 58, 46, 0.22);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 13px; background: #fff; padding: 4px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .brand-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .stats-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.24);
+      padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; color: #fff;
+    }
+    .stat-btn {
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .stat-btn:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-1px); }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.35s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #0B3A2E 0%, #166E65 65%, #1F8A7F 100%);
+      color: #fff; border-radius: 28px; padding: 26px 24px;
+      display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 18px; align-items: center;
+      box-shadow: 0 20px 48px rgba(11, 58, 46, 0.25);
+      position: relative; overflow: hidden;
+    }
+    .hero-card::after {
+      content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,158,11,0.35), transparent 70%);
+      left: -60px; top: -60px; pointer-events: none;
+    }
+    .hero-birds {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .hero-bird-bubble {
+      width: 92px; height: 92px; border-radius: 24px; background: #fff; padding: 6px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28); cursor: pointer;
+      transition: transform 0.25s ease; position: relative;
+    }
+    .hero-bird-bubble:hover { transform: translateY(-6px) rotate(-3deg) scale(1.06); }
+    .hero-bird-bubble img { width: 100%; height: 100%; object-fit: contain; }
+    .hero-bird-bubble span {
+      position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 1px 8px; border-radius: 99px; white-space: nowrap;
+    }
+
+    /* Age Tier Cards */
+    .age-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .age-card {
+      background: var(--card); border-radius: 24px; padding: 22px 18px;
+      box-shadow: var(--shadow); border: 3px solid transparent;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: all 0.25s ease; position: relative; overflow: hidden;
+    }
+    .age-card:hover { transform: translateY(-6px); border-color: var(--ac, var(--teal)); }
+    .age-emoji {
+      width: 64px; height: 64px; border-radius: 20px; font-size: 34px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--ac-bg, #E6F8F5);
+    }
+    .age-badge {
+      display: inline-block; width: fit-content; padding: 4px 12px; border-radius: 99px;
+      font-size: 13px; font-weight: 900; color: #fff; background: var(--ac, var(--teal));
+    }
+    .age-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 8px; }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit; font-weight: 900; font-size: 15px; border: none;
+      padding: 12px 18px; border-radius: 16px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-main { background: linear-gradient(135deg, var(--teal), var(--deep)); color: #fff; box-shadow: 0 8px 20px rgba(22,110,101,0.28); }
+    .btn-main:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-orange { background: linear-gradient(135deg, #F59E0B, #DA7A28); color: #fff; box-shadow: 0 8px 20px rgba(218,122,40,0.3); }
+    .btn-orange:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-soft { background: #EEF6F4; color: var(--deep); border: 2px solid #CDE5DF; }
+    .btn-soft:hover { background: #DCF0EB; }
+
+    /* Binocular Spotter Game */
+    .spotter-wrap {
+      background: var(--card); border-radius: 26px; padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .spotter-scene {
+      position: relative; width: 100%; height: 420px; border-radius: 22px; overflow: hidden;
+      background:
+        linear-gradient(180deg, #67C6E3 0%, #B8E7F2 42%, #1D8A82 43%, #146B65 68%, #DFC08A 69%, #C99038 100%);
+      touch-action: none; cursor: crosshair;
+      border: 3px solid #166E65;
+    }
+    .mountain-svg { position: absolute; left: 0; right: 0; top: 18%; width: 100%; height: 28%; pointer-events: none; }
+    .hidden-bird {
+      position: absolute; width: 82px; height: 82px;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .hidden-bird img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+      border-radius: 50%; background: rgba(255,255,255,0.92); padding: 4px;
+    }
+    .hidden-bird.found img {
+      border: 4px solid #10B981;
+      box-shadow: 0 0 22px rgba(16,185,129,0.75);
+    }
+    .bino-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle 92px at var(--bx, 50%) var(--by, 50%),
+        transparent 0%, transparent 78%, rgba(4, 24, 28, 0.88) 92%, rgba(4, 24, 28, 0.94) 100%);
+    }
+    .bino-ring {
+      position: absolute; width: 168px; height: 168px; border-radius: 50%;
+      left: var(--bx, 50%); top: var(--by, 50%);
+      transform: translate(-50%, -50%);
+      border: 4px solid rgba(45, 212, 191, 0.85);
+      box-shadow: 0 0 25px rgba(45, 212, 191, 0.5), inset 0 0 18px rgba(45,212,191,0.25);
+      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .bino-ring.locked {
+      border-color: #F59E0B;
+      box-shadow: 0 0 35px rgba(245,158,11,0.85);
+    }
+    .bino-cross { width: 22px; height: 22px; border: 2px solid rgba(255,255,255,0.8); border-radius: 50%; }
+
+    /* Quiz Arena */
+    .quiz-card {
+      background: var(--card); border-radius: 26px; padding: 24px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px;
+    }
+    .q-progress { height: 12px; border-radius: 99px; background: #E4EFEA; overflow: hidden; }
+    .q-progress-bar { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width 0.35s ease; }
+    .q-media {
+      background: #F4FAF8; border: 2px dashed #BEE3DC; border-radius: 20px;
+      padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      min-height: 210px; text-align: center;
+    }
+    .q-media img {
+      max-height: 210px; max-width: 100%; border-radius: 18px; background: #fff;
+      padding: 6px; box-shadow: 0 8px 22px rgba(11,58,46,0.12); object-fit: contain;
+    }
+    .opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .opts-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .opt-card {
+      background: #FAF8F3; border: 3px solid #DCEBE6; border-radius: 20px;
+      padding: 14px; cursor: pointer; font-family: inherit; color: var(--deep);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      text-align: center; font-weight: 900; font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .opt-card:hover:not(:disabled) { border-color: var(--teal); transform: translateY(-3px); background: #fff; }
+    .opt-card img { width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 14px; padding: 4px; }
+    .opt-card.correct { border-color: #10B981; background: #ECFDF5; color: #065F46; transform: scale(1.03); }
+    .opt-card.wrong { border-color: #FB7185; background: #FFF1F2; color: #9F1239; opacity: 0.78; }
+
+    /* Album Grid */
+    .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; margin-top: 14px; }
+    .sticker-card {
+      background: var(--card); border-radius: 20px; padding: 14px;
+      box-shadow: var(--shadow); border: 2px solid #DCEBE6;
+      display: flex; flex-direction: column; gap: 8px; text-align: center;
+      transition: transform 0.2s;
+    }
+    .sticker-card:hover { transform: translateY(-4px); }
+    .sticker-card.locked { opacity: 0.65; background: #F1F5F4; }
+    .sticker-card.locked img { filter: brightness(0) opacity(0.22); }
+    .sticker-img-wrap {
+      height: 140px; border-radius: 14px; background: #FAF8F3;
+      display: flex; align-items: center; justify-content: center; padding: 6px;
+    }
+    .sticker-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Certificate */
+    .cert-card {
+      background: linear-gradient(135deg, #FAF8F3 0%, #FFFFFF 100%);
+      border: 6px double var(--sand); border-radius: 26px; padding: 28px 24px;
+      text-align: center; box-shadow: 0 20px 50px rgba(11, 58, 46, 0.18);
+      max-width: 720px; margin: 16px auto;
+    }
+
+    /* Confetti Canvas */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 18px 14px 28px; color: #3A5E54;
+      font-size: 13px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .ea-footer {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #fff; padding: 8px 16px; border-radius: 99px;
+      box-shadow: 0 4px 16px rgba(11,58,46,0.08);
+    }
+    .ea-footer img { height: 32px; object-fit: contain; }
+
+    @media (max-width: 780px) {
+      .hero-card { grid-template-columns: 1fr; text-align: center; }
+      .age-grid { grid-template-columns: 1fr; }
+      .opts-grid, .opts-grid.cols-3 { grid-template-columns: 1fr; }
+      .spotter-scene { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand" onclick="showView('homeView')">
+      <div class="brand-logo"><img src="assets/brand/rafef-dibba-emblem.png" alt="منصة رَفيف" /></div>
+      <div>
+        <div style="font-size:17px;font-weight:900;line-height:1.2;">مغامرة رَفيف للطيور 🐦</div>
+        <div style="font-size:11px;opacity:0.82;">لعبة مراقبة طيور ولاية دبا ومسندم للأطفال</div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">⭐ <span id="starCount">0</span></div>
+      <button class="stat-pill stat-btn" onclick="openAlbum()">📖 ألبومي (<span id="albumCount">0</span>/12)</button>
+      <button class="stat-pill stat-btn" id="sfxBtn" onclick="toggleSfx()">🔊 الصوت</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: HOME & AGE SELECTION -->
+    <section id="homeView" class="view active">
+      <div class="hero-card">
+        <div>
+          <span style="display:inline-block;background:rgba(245,158,11,0.22);border:1.5px solid #F59E0B;color:#FDE68A;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:900;margin-bottom:10px;">
+            🔭 استكشف · استمع · راقب · احمِ الطيور
+          </span>
+          <h1 style="font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.25;margin-bottom:10px;">
+            أهلاً بك يا بطل في <span style="color:#5EEAD4;">مغامرة رَفيف</span> لمراقبة الطيور!
+          </h1>
+          <p style="font-size:16px;opacity:0.9;line-height:1.65;">
+            اختر فئتك العمرية لتبدأ رحلتك مع طيور سواحل وأخوار دبا الحقيقية — التقط صورها بالمنظار، استمع لأصواتها، واجمع جميع البطاقات الـ 12 في ألبومك!
+          </p>
+        </div>
+        <div class="hero-birds">
+          <div class="hero-bird-bubble" onclick="playBirdVoice(18)">
+            <img src="assets/plates/plate-18.jpg" alt="رفراف شائع" /><span>🔊 رفراف</span>
+          </div>
+          <div class="hero-bird-bubble" onclick="playBirdVoice(13)">
+            <img src="assets/plates/plate-13.jpg" alt="النحام الأكبر" /><span>🔊 نحام</span>
+          </div>
+          <div class="hero-bird-bubble" onclick="playBirdVoice(14)">
+            <img src="assets/plates/plate-14.jpg" alt="أبو ملعقة" /><span>🔊 أبو ملعقة</span>
+          </div>
+          <div class="hero-bird-bubble" onclick="playBirdVoice(50)">
+            <img src="assets/plates/plate-50.jpg" alt="الكروان" /><span>🔊 كروان</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size:22px;font-weight:900;margin-top:24px;display:flex;align-items:center;gap:8px;">
+        🎯 اختر مرحلتك العمرية وابدأ اللعب:
+      </h2>
+
+      <div class="age-grid">
+        <!-- AGE 4-6 -->
+        <div class="age-card" style="--ac:#10B981; --ac-bg:#ECFDF5;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="age-emoji">🐣</div>
+            <span class="age-badge">4 – 6 سنوات</span>
+          </div>
+          <h3 style="font-size:21px;font-weight:900;">المستكشف الصغير</h3>
+          <p style="font-size:14px;color:#3E6359;line-height:1.6;">
+            ألعاب بسيطة ومبهجة للتعرف على ألوان وأشكال الطيور وأصواتها اللطيفة بدون تعقيد!
+          </p>
+          <div class="age-actions">
+            <button class="btn btn-main" style="background:linear-gradient(135deg,#10B981,#059669);" onclick="startSpotter('kids')">🔭 ابحث عن الطيور بالمنظار</button>
+            <button class="btn btn-soft" onclick="startQuiz('kids')">🎨 لعبة الشكل واللون والصوت</button>
+          </div>
+        </div>
+
+        <!-- AGE 7-10 -->
+        <div class="age-card" style="--ac:#DA7A28; --ac-bg:#FFF7ED;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="age-emoji">🐥</div>
+            <span class="age-badge">7 – 10 سنوات</span>
+          </div>
+          <h3 style="font-size:21px;font-weight:900;">صيّاد العدسة</h3>
+          <p style="font-size:14px;color:#3E6359;line-height:1.6;">
+            اكتشف أسرار المناقير والطعام، ميّز أصوات طيور دبا الحقيقية، واجمع النجوم والأوسمة!
+          </p>
+          <div class="age-actions">
+            <button class="btn btn-orange" onclick="startSpotter('junior')">🔭 رحلة منظار خور دبا</button>
+            <button class="btn btn-soft" onclick="startQuiz('junior')">🎧 تحدي الصوت والمنقار</button>
+          </div>
+        </div>
+
+        <!-- AGE 11-15 -->
+        <div class="age-card" style="--ac:#166E65; --ac-bg:#E6F8F5;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="age-emoji">🦅</div>
+            <span class="age-badge">11 – 15 سنة</span>
+          </div>
+          <h3 style="font-size:21px;font-weight:900;">عالم الطيور الناشئ</h3>
+          <p style="font-size:14px;color:#3E6359;line-height:1.6;">
+            تحديات الباحث الميداني: التشخيص العلمي، حالة الحفظ (IUCN)، الهجرة، وتحدي عدّ الأسراب في 10 ثوانٍ!
+          </p>
+          <div class="age-actions">
+            <button class="btn btn-main" onclick="startQuiz('explorer')">🔬 تحدي الباحث الميداني</button>
+            <button class="btn btn-soft" onclick="startSpotter('explorer')">⏱️ رصد المنظار بالوقت</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: BINOCULAR SPOTTER GAME -->
+    <section id="spotterView" class="view">
+      <div class="spotter-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 id="spotterTitle" style="font-size:21px;font-weight:900;">🔭 منظار خور دبا السحري</h2>
+            <p style="font-size:14px;color:#3E6359;">حرّك المنظار بإصبعك أو الفأرة فوق الخور — وعندما يضيء الإطار بالذهبي اضغط <strong>«📸 التقط صورة»</strong>!</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="stat-pill" style="background:var(--deep);">📸 <span id="spotFound">0</span> / <span id="spotTotal">4</span></span>
+            <span class="stat-pill" id="spotTimerPill" style="background:var(--orange);display:none;">⏱️ <span id="spotTime">45</span>s</span>
+            <button class="btn btn-soft" style="padding:8px 14px;font-size:13px;" onclick="exitToHome()">🏠 الرئيسية</button>
+          </div>
+        </div>
+
+        <div class="spotter-scene" id="spotterScene">
+          <!-- Stylized Musandam Mountains SVG -->
+          <svg class="mountain-svg" viewBox="0 0 1000 180" preserveAspectRatio="none">
+            <polygon points="0,180 120,45 260,130 410,30 580,120 740,25 890,115 1000,55 1000,180" fill="#8C7355" opacity="0.72" />
+            <polygon points="0,180 180,80 340,145 520,65 690,140 850,70 1000,130 1000,180" fill="#A98B67" opacity="0.85" />
+          </svg>
+          <div id="spotBirdsLayer"></div>
+          <div class="bino-overlay" id="binoOverlay"></div>
+          <div class="bino-ring" id="binoRing"><div class="bino-cross"></div></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;">
+          <div id="spotHint" style="font-size:15px;font-weight:800;color:var(--teal);">👀 ابحث عن الطيور المختبئة على الماء والشاطئ...</div>
+          <button class="btn btn-orange" id="snapBtn" onclick="snapBird()" style="min-width:190px;">📸 التقط صورة الطائر!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUIZ & CHALLENGES ARENA -->
+    <section id="quizView" class="view">
+      <div class="quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="quizTierBadge" class="age-badge">المستكشف الصغير</span>
+            <strong id="quizStepText" style="font-size:15px;">السؤال 1 من 6</strong>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="stat-pill" style="background:var(--orange);" id="streakPill">🔥 0</span>
+            <button class="btn btn-soft" style="padding:7px 14px;font-size:13px;" onclick="exitToHome()">🏠 الرئيسية</button>
+          </div>
+        </div>
+        <div class="q-progress"><div class="q-progress-bar" id="qProgressBar" style="width:16%;"></div></div>
+
+        <h2 id="qTitle" style="font-size:clamp(19px,2.5vw,25px);font-weight:900;line-height:1.4;"></h2>
+        <div class="q-media" id="qMedia"></div>
+        <div class="opts-grid" id="qOptions"></div>
+        <div id="qFeedback" style="display:none;padding:15px 18px;border-radius:18px;font-weight:800;font-size:15px;line-height:1.6;"></div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-main" id="nextQBtn" style="display:none;" onclick="nextQuestion()">السؤال التالي ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STICKER ALBUM -->
+    <section id="albumView" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:24px;font-weight:900;">📖 ألبوم طيور دبا الخاصة بي</h2>
+          <p style="font-size:14px;color:#3E6359;">كل طائر تلتقط صورته أو تتعرف عليه في اللعبة ينفتح هنا مع صوته الحقيقي ومعلومة ممتعة!</p>
+        </div>
+        <button class="btn btn-main" onclick="showView('homeView')">← العودة للعب</button>
+      </div>
+      <div class="album-grid" id="albumGrid"></div>
+    </section>
+
+    <!-- VIEW 5: RESULT & CERTIFICATE -->
+    <section id="resultView" class="view">
+      <div class="cert-card">
+        <div style="display:flex;justify-content:center;gap:14px;margin-bottom:12px;">
+          <img src="assets/brand/environment-authority-oman.png" style="height:56px;object-fit:contain;" alt="هيئة البيئة" />
+          <img src="assets/brand/rafef-dibba-emblem.png" style="height:56px;object-fit:contain;" alt="منصة رَفيف" />
+        </div>
+        <div style="font-size:46px;margin-bottom:4px;">🏆</div>
+        <h2 style="font-size:28px;font-weight:900;color:var(--deep);">شهادة راصد طيور رَفيف!</h2>
+        <p id="certRank" style="font-size:19px;font-weight:900;color:var(--orange);margin:6px 0;"></p>
+        <div style="margin:12px auto;max-width:340px;">
+          <input id="kidNameInput" type="text" placeholder="اكتب اسم البطل هنا للظهور على الشهادة..." style="width:100%;padding:10px 14px;border-radius:12px;border:2px solid #CDE5DF;font-family:inherit;font-size:15px;font-weight:800;text-align:center;" />
+        </div>
+        <p id="certSummary" style="font-size:16px;color:#355B51;line-height:1.65;margin-bottom:16px;"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-main" onclick="showView('homeView')">🎮 العب جولة جديدة</button>
+          <button class="btn btn-orange" onclick="openAlbum()">📖 افتح ألبوم الطيور</button>
+          <button class="btn btn-soft" onclick="window.print()">🖨️ اطبع الشهادة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ea-footer">
+      <img src="assets/brand/environment-authority-oman.png" alt="هيئة البيئة" />
+      <span>هيئة البيئة — إدارة البيئة بمحافظة مسندم — مركز البيئة بولاية دبا</span>
+    </div>
+    <div>جميع صور الطيور ورسوماتها وأصواتها حقيقية وموثّقة من موسوعة منصة رَفيف</div>
+  </footer>
+
+  <audio id="birdAudio"></audio>
+
+  <script>
+    const BIRDS = [
+      { id: 1,  ar: 'بلشون الصخر', en: 'Western Reef Heron', sci: 'Egretta gularis', iucn: 'LC', res: 'مقيم متكاثر', colorHint: 'رمادي داكن أو أبيض بأقدام صفراء', beak: 'مدبب طويل لصيد الأسماك', fun: 'يقف بهدوء على صخور ساحل دبا وينقض بسرعة على الأسماك الصغيرة!', plate: 'assets/plates/plate-1.jpg', photo: 'assets/photos/bird-01.jpg', audio: 'assets/audio/bird-01.mp3' },
+      { id: 5,  ar: 'بلشون أبيض صغير', en: 'Little Egret', sci: 'Egretta garzetta', iucn: 'LC', res: 'زائر شتوي', colorHint: 'أبيض ناصع بأرجل سوداء وأصابع صفراء', beak: 'مدبب لصيد الأسماك والضفادع', fun: 'يرتدي «جوارب صفراء» مميّزة ويحرّك قدميه في الماء لإخراج الأسماك!', plate: 'assets/plates/plate-5.jpg', photo: 'assets/photos/bird-05.jpg', audio: 'assets/audio/bird-05.mp3' },
+      { id: 11, ar: 'الغاق السقطري', en: 'Socotra Cormorant', sci: 'Phalacrocorax nigrogularis', iucn: 'VU', res: 'مقيم متكاثر', colorHint: 'أسود لامع يطير في أسراب ضخمة', beak: 'معقوف الطرف للإمساك بالسمك', fun: 'طائر بحري مميّز (معرّض للخطر VU) يغوص في البحر ويُرى بأسراب كبيرة في مسندم!', plate: 'assets/plates/plate-11.jpg', photo: 'assets/photos/bird-11.jpg', audio: 'assets/audio/bird-11.mp3' },
+      { id: 13, ar: 'النحام الأكبر', en: 'Greater Flamingo', sci: 'Phoenicopterus roseus', iucn: 'LC', res: 'زائر شتوي', colorHint: 'وردي وأبيض برقبة وأرجل طويلة جداً', beak: 'مقوّس لتصفية القشريات من الماء', fun: 'يأكل ورأسه مقلوب ليصفّي الماء بمنقاره العجيب، ولونه الوردي يأتي من طعامه!', plate: 'assets/plates/plate-13.jpg', photo: 'assets/photos/bird-13.jpg', audio: 'assets/audio/bird-13.mp3' },
+      { id: 14, ar: 'أبو ملعقة', en: 'Eurasian Spoonbill', sci: 'Platalea leucorodia', iucn: 'LC', res: 'زائر شتوي', colorHint: 'أبيض طويل ومنقاره يشبه الملعقة!', beak: 'عريض يشبه الملعقة لتقليب الماء', fun: 'يحرّك منقاره الذي يشبه الملعقة يميناً ويساراً في المياه الضحلة لاصطياد غذائه!', plate: 'assets/plates/plate-14.jpg', photo: 'assets/photos/bird-14.jpg', audio: 'assets/audio/bird-14.mp3' },
+      { id: 18, ar: 'رفراف شائع', en: 'Common Kingfisher', sci: 'Alcedo atthis', iucn: 'LC', res: 'زائر شتوي', colorHint: 'أزرق فيروزي لامع وصدر برتقالي', beak: 'مستقيم طويل للغوص السريع', fun: 'رمز منصة رَفيف! يغوص كالسهم الأزرق في الماء ليصطاد سمكة صغيرة في ثانية!', plate: 'assets/plates/plate-18.jpg', photo: 'assets/photos/bird-18.jpg', audio: 'assets/audio/bird-18.mp3' },
+      { id: 22, ar: 'بط بري', en: 'Mallard', sci: 'Anas platyrhynchos', iucn: 'LC', res: 'زائر شتوي', colorHint: 'الذكر برأس أخضر لامع ومنقار أصفر', beak: 'مسطّح لالتقاط النباتات والحبوب المائية', fun: 'يسبح برشاقة في المياه الهادئة ويصدر صوت «كواك» الشهير!', plate: 'assets/plates/plate-22.jpg', photo: 'assets/photos/bird-22.jpg', audio: 'assets/audio/bird-22.mp3' },
+      { id: 34, ar: 'قطقاط أحمر اللغد', en: 'Red-wattled Lapwing', sci: 'Vanellus indicus', iucn: 'LC', res: 'مقيم متكاثر', colorHint: 'وجه أسود وأبيض مع بقعة حمراء قرب العين', beak: 'متوسط مستقيم لالتقاط الحشرات', fun: 'حارس الخور اليقظ! ينادي بصوت عالٍ ومميّز كلما اقترب خطر من منطقته!', plate: 'assets/plates/plate-34.jpg', photo: 'assets/photos/bird-34.jpg', audio: 'assets/audio/bird-34.mp3' },
+      { id: 50, ar: 'كروان الماء الأوراسي', en: 'Eurasian Curlew', sci: 'Numenius arquata', iucn: 'NT', res: 'زائر شتوي', colorHint: 'بني مخطّط بمنقار طويل جداً منحنٍ للأسفل', beak: 'طويل منحنٍ لسبر الطين والرمال الرطبة', fun: 'نداءه الرخيم «كور-لي» من أجمل أصوات الأخوار وهو مصنّف قريب من التهديد (NT)!', plate: 'assets/plates/plate-50.jpg', photo: 'assets/photos/bird-50.jpg', audio: 'assets/audio/bird-50.mp3' },
+      { id: 54, ar: 'حنكور', en: 'Crab Plover', sci: 'Dromas ardeola', iucn: 'LC', res: 'زائر شتوي', colorHint: 'أبيض وأسود بمنقار أسود قوي جداً', beak: 'قوي حاد لكسر أصداف السلطعون', fun: 'بطل صيد السلطعون على الشواطئ الرملية! ويحفر جحوراً في الرمل لأعشاشه!', plate: 'assets/plates/plate-54.jpg', photo: 'assets/photos/bird-54.jpg', audio: 'assets/audio/bird-54.mp3' },
+      { id: 64, ar: 'الخرشنة المتوجة الصغيرة', en: 'Lesser Crested Tern', sci: 'Thalasseus bengalensis', iucn: 'LC', res: 'زائر شتوي', colorHint: 'أبيض ورمادي بمنقار برتقالي ساطع', beak: 'مستقيم حاد للغوص خلف الأسماك', fun: 'تغوص من الجو إلى مياه البحر بمهارة مذهلة لصيد الأسماك الصغيرة!', plate: 'assets/plates/plate-64.jpg', photo: 'assets/photos/bird-64.jpg', audio: 'assets/audio/bird-64.mp3' },
+      { id: 66, ar: 'الخرشنة بيضاء الخد', en: 'White-cheeked Tern', sci: 'Sterna repressa', iucn: 'LC', res: 'زائر صيفي متكاثر', colorHint: 'رمادية أنيقة بخد أبيض وذيل مشقوق', beak: 'رفيع أحمر داكن لصيد السمك', fun: 'تزور سواحل مسندم صيفاً للتكاثر وتطير بخفة ورشاقة فوق الأمواج!', plate: 'assets/plates/plate-66.jpg', photo: 'assets/photos/bird-66.jpg', audio: 'assets/audio/bird-66.mp3' }
+    ];
+
+    // Persistent State
+    let stars = Number(localStorage.getItem('rafef_kids_stars') || '0');
+    let unlocked = new Set(JSON.parse(localStorage.getItem('rafef_kids_album') || '[]'));
+    let sfxOn = true;
+    const audioEl = document.getElementById('birdAudio');
+
+    function saveState() {
+      localStorage.setItem('rafef_kids_stars', String(stars));
+      localStorage.setItem('rafef_kids_album', JSON.stringify([...unlocked]));
+      document.getElementById('starCount').textContent = stars;
+      document.getElementById('albumCount').textContent = unlocked.size;
+    }
+    saveState();
+
+    // Web Audio API Joyful SFX
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function playTone(freqs, dur = 0.14, type = 'sine') {
+      if (!sfxOn) return;
+      try {
+        if (!actx) actx = new AudioCtx();
+        if (actx.state === 'suspended') actx.resume();
+        freqs.forEach((f, i) => {
+          const osc = actx.createOscillator();
+          const g = actx.createGain();
+          osc.type = type;
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.14, actx.currentTime + i * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + i * 0.08 + dur);
+          osc.connect(g); g.connect(actx.destination);
+          osc.start(actx.currentTime + i * 0.08);
+          osc.stop(actx.currentTime + i * 0.08 + dur);
+        });
+      } catch {}
+    }
+    const sfxWin = () => playTone([523.25, 659.25, 783.99, 1046.5], 0.18, 'triangle');
+    const sfxSnap = () => playTone([880, 1320], 0.07, 'square');
+    const sfxWrong = () => playTone([260, 200], 0.18, 'sine');
+
+    function toggleSfx() {
+      sfxOn = !sfxOn;
+      document.getElementById('sfxBtn').textContent = sfxOn ? '🔊 الصوت' : '🔇 صامت';
+      if (!sfxOn) audioEl.pause();
+    }
+
+    function playBirdVoice(id) {
+      const b = BIRDS.find(x => x.id === id);
+      if (!b || !sfxOn) return;
+      audioEl.pause();
+      audioEl.src = b.audio;
+      audioEl.play().catch(() => {});
+    }
+
+    // Confetti Celebration
+    function burstConfetti() {
+      const c = document.getElementById('confetti');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const ctx = c.getContext('2d');
+      const cols = ['#2DD4BF', '#F59E0B', '#DA7A28', '#10B981', '#FB7185', '#38BDF8'];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: Math.random() * c.width, y: -10 - Math.random() * 60,
+        vx: (Math.random() - 0.5) * 6, vy: 3 + Math.random() * 5,
+        r: 5 + Math.random() * 6, col: cols[Math.floor(Math.random() * cols.length)],
+        rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.25
+      }));
+      let frame = 0;
+      (function anim() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.col; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 0.65);
+          ctx.restore();
+        });
+        if (++frame < 75) requestAnimationFrame(anim);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    function showView(id) {
+      audioEl.pause();
+      if (spotTimer) { clearInterval(spotTimer); spotTimer = null; }
+      if (flockCountdown) { clearInterval(flockCountdown); flockCountdown = null; }
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function exitToHome() { showView('homeView'); }
+
+    // ================= BINOCULAR SPOTTER GAME =================
+    let spotBirds = [], spotBx = 50, spotBy = 50, spotFoundCount = 0, spotTimer = null, spotTier = 'kids';
+    const spotScene = document.getElementById('spotterScene');
+    const binoOverlay = document.getElementById('binoOverlay');
+    const binoRing = document.getElementById('binoRing');
+
+    function startSpotter(tier) {
+      spotTier = tier;
+      const count = tier === 'kids' ? 4 : (tier === 'junior' ? 6 : 8);
+      const shuffled = [...BIRDS].sort(() => Math.random() - 0.5).slice(0, count);
+      spotBirds = shuffled.map((b, i) => ({
+        bird: b,
+        x: 12 + ((i + 0.5) / count) * 76 + (Math.random() - 0.5) * 8,
+        y: 36 + (i % 3) * 20 + (Math.random() - 0.5) * 8,
+        found: false
+      }));
+      spotFoundCount = 0;
+      document.getElementById('spotFound').textContent = '0';
+      document.getElementById('spotTotal').textContent = count;
+      document.getElementById('spotHint').innerHTML = '👀 حرّك المنظار فوق خور دبا لاكتشاف الطيور المختبئة!';
+      document.getElementById('spotterTitle').textContent =
+        tier === 'kids' ? '🔭 منظار المستكشف الصغير (4–6 سنوات)' :
+        tier === 'junior' ? '🔭 رحلة منظار خور دبا (7–10 سنوات)' :
+        '🔭 تحدي المنظار بالوقت (11–15 سنة)';
+
+      const layer = document.getElementById('spotBirdsLayer');
+      layer.innerHTML = spotBirds.map((sb, i) => `
+        <div class="hidden-bird" id="hb_${i}" style="left:${sb.x}%; top:${sb.y}%;">
+          <img src="${sb.bird.plate}" alt="${sb.bird.ar}" />
+        </div>`).join('');
+
+      showView('spotterView');
+      moveBino(50, 50);
+
+      const tp = document.getElementById('spotTimerPill');
+      if (tier === 'explorer') {
+        tp.style.display = 'inline-flex';
+        let left = 45;
+        document.getElementById('spotTime').textContent = left;
+        spotTimer = setInterval(() => {
+          left--;
+          document.getElementById('spotTime').textContent = left;
+          if (left <= 0) {
+            clearInterval(spotTimer); spotTimer = null;
+            finishSession(spotFoundCount, spotBirds.length, 'رحلة منظار خور دبا');
+          }
+        }, 1000);
+      } else {
+        tp.style.display = 'none';
+      }
+    }
+
+    function moveBino(px, py) {
+      spotBx = Math.max(6, Math.min(94, px));
+      spotBy = Math.max(10, Math.min(90, py));
+      binoOverlay.style.setProperty('--bx', spotBx + '%');
+      binoOverlay.style.setProperty('--by', spotBy + '%');
+      binoRing.style.setProperty('--bx', spotBx + '%');
+      binoRing.style.setProperty('--by', spotBy + '%');
+      const target = getLockedBird();
+      binoRing.classList.toggle('locked', !!target);
+    }
+
+    function getLockedBird() {
+      return spotBirds.find(sb => !sb.found && Math.hypot(sb.x - spotBx, sb.y - spotBy) < 11.5);
+    }
+
+    function handlePointer(e) {
+      const rect = spotScene.getBoundingClientRect();
+      const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      moveBino((cx / rect.width) * 100, (cy / rect.height) * 100);
+    }
+    spotScene.addEventListener('mousemove', handlePointer);
+    spotScene.addEventListener('touchmove', (e) => { e.preventDefault(); handlePointer(e); }, { passive: false });
+    spotScene.addEventListener('click', (e) => { handlePointer(e); if (getLockedBird()) snapBird(); });
+
+    function snapBird() {
+      const target = getLockedBird();
+      if (!target) {
+        sfxWrong();
+        document.getElementById('spotHint').innerHTML = '🔍 قرّب عدسة المنظار من أحد الطيور حتى يضيء الإطار باللون الذهبي!';
+        return;
+      }
+      target.found = true;
+      spotFoundCount++;
+      const idx = spotBirds.indexOf(target);
+      document.getElementById('hb_' + idx).classList.add('found');
+      stars += 10;
+      unlocked.add(target.bird.id);
+      saveState();
+      sfxSnap();
+      playBirdVoice(target.bird.id);
+      document.getElementById('spotFound').textContent = spotFoundCount;
+      document.getElementById('spotHint').innerHTML = `📸 رائع! التقطت صورة <strong>${target.bird.ar}</strong> (+10 نجوم) — ${target.bird.fun}`;
+      if (spotFoundCount === spotBirds.length) {
+        burstConfetti();
+        setTimeout(() => finishSession(spotFoundCount, spotBirds.length, 'منظار خور دبا السحري'), 1400);
+      }
+    }
+
+    // ================= QUIZ & CHALLENGES =================
+    let quizTier = 'kids', quizList = [], qIdx = 0, qScore = 0, qStreak = 0, flockCountdown = null;
+
+    function buildQuestions(tier) {
+      const pick = (n, excludeId) => [...BIRDS].filter(b => b.id !== excludeId).sort(() => Math.random() - 0.5).slice(0, n);
+      const pool = [...BIRDS].sort(() => Math.random() - 0.5);
+
+      if (tier === 'kids') {
+        // Ages 4-6: 6 friendly visual + color + sound questions (3 big picture choices!)
+        return pool.slice(0, 6).map((b, i) => {
+          const opts = [b, ...pick(2, b.id)].sort(() => Math.random() - 0.5);
+          if (i % 2 === 0) {
+            return {
+              type: 'pic_match', bird: b, opts,
+              title: `🎨 أين هو «${b.ar}»؟ (${b.colorHint})`
+            };
+          } else {
+            return {
+              type: 'sound_kids', bird: b, opts,
+              title: `🔊 استمع لصوت الطائر الجميل! من هو صاحب هذا الصوت؟`
+            };
+          }
+        });
+      }
+
+      if (tier === 'junior') {
+        // Ages 7-10: Sound ID + Beak/Diet + Real Photo Match (4 choices)
+        return pool.slice(0, 6).map((b, i) => {
+          const opts = [b, ...pick(3, b.id)].sort(() => Math.random() - 0.5);
+          if (i % 3 === 0) {
+            return { type: 'beak_junior', bird: b, opts, title: `🍽️ لغز المنقار والطعام: أي طائر يملك منقاراً (${b.beak})؟` };
+          } else if (i % 3 === 1) {
+            return { type: 'sound_junior', bird: b, opts, title: `🎧 تحدي الصوت الميداني: استمع لصوت طائر من دبا واختر اسمه!` };
+          } else {
+            return { type: 'photo_junior', bird: b, opts, title: `📷 صورة حقيقية من ساحل دبا — ما اسم هذا الطائر؟` };
+          }
+        });
+      }
+
+      // Ages 11-15: Scientific ID, IUCN Conservation, Residency, Sound, + 10-Second Flock Count!
+      const qs = [];
+      const bVU = BIRDS.find(b => b.id === 11); // Socotra Cormorant VU
+      const bNT = BIRDS.find(b => b.id === 50); // Eurasian Curlew NT
+      qs.push({
+        type: 'sci_explorer', bird: bVU,
+        opts: [bVU, ...pick(3, bVU.id)].sort(() => Math.random() - 0.5),
+        title: `🔬 أي نوع بحري في مسندم يُصنّف عالمياً «معرّض للخطر (VU)» واسمه العلمي ${bVU.sci}؟`
+      });
+      qs.push({
+        type: 'sound_junior', bird: bNT,
+        opts: [bNT, ...pick(3, bNT.id)].sort(() => Math.random() - 0.5),
+        title: `🎧 استمع لنداء «كور-لي» الشهير (مصنّف قريب من التهديد NT) — ما هو هذا الطائر؟`
+      });
+      qs.push({ type: 'flock_explorer', bird: BIRDS[10], title: `⏱️ تحدي عدّ الأسراب في 10 ثوانٍ (Block Method): كم عدد الطيور تقريباً في السرب؟` });
+      [14, 18, 54].forEach(id => {
+        const b = BIRDS.find(x => x.id === id);
+        qs.push({
+          type: 'photo_junior', bird: b,
+          opts: [b, ...pick(3, b.id)].sort(() => Math.random() - 0.5),
+          title: `🦅 تشخيص ميداني سريع (${b.res} · ${b.sci}) — تعرّف على الطائر:`
+        });
+      });
+      return qs;
+    }
+
+    function startQuiz(tier) {
+      quizTier = tier;
+      quizList = buildQuestions(tier);
+      qIdx = 0; qScore = 0; qStreak = 0;
+      const badge = document.getElementById('quizTierBadge');
+      if (tier === 'kids') { badge.textContent = '🐣 المستكشف الصغير (4–6)'; badge.style.background = '#10B981'; }
+      else if (tier === 'junior') { badge.textContent = '🐥 صيّاد العدسة (7–10)'; badge.style.background = '#DA7A28'; }
+      else { badge.textContent = '🦅 عالم الطيور الناشئ (11–15)'; badge.style.background = '#166E65'; }
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      audioEl.pause();
+      if (flockCountdown) { clearInterval(flockCountdown); flockCountdown = null; }
+      const q = quizList[qIdx];
+      document.getElementById('quizStepText').textContent = `السؤال ${qIdx + 1} من ${quizList.length}`;
+      document.getElementById('qProgressBar').style.width = `${((qIdx + 1) / quizList.length) * 100}%`;
+      document.getElementById('streakPill').textContent = `🔥 ${qStreak}`;
+      document.getElementById('qTitle').textContent = q.title;
+      const media = document.getElementById('qMedia');
+      const optsEl = document.getElementById('qOptions');
+      const fb = document.getElementById('qFeedback');
+      fb.style.display = 'none';
+      document.getElementById('nextQBtn').style.display = 'none';
+      optsEl.className = 'opts-grid' + (quizTier === 'kids' ? ' cols-3' : '');
+
+      if (q.type === 'flock_explorer') {
+        const realCount = 32 + Math.floor(Math.random() * 22);
+        const approx = Math.round(realCount / 5) * 5;
+        const choices = [approx - 15, approx, approx + 15, approx + 30].filter(n => n > 5).sort(() => Math.random() - 0.5);
+        media.innerHTML = `
+          <div style="font-weight:900;color:var(--orange);" id="fCntLbl">⏳ يختفي السرب بعد 10 ثوانٍ...</div>
+          <canvas id="qFlockCv" width="460" height="175" style="max-width:100%;border-radius:14px;background:linear-gradient(180deg,#166E65,#C99038);"></canvas>`;
+        const cv = document.getElementById('qFlockCv'), ctx = cv.getContext('2d');
+        for (let i = 0; i < realCount; i++) {
+          const x = 25 + Math.random() * 410, y = 20 + Math.random() * 135;
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.beginPath();
+          ctx.moveTo(x - 8, y + 2); ctx.quadraticCurveTo(x - 4, y - 5, x, y); ctx.quadraticCurveTo(x + 4, y - 5, x + 8, y + 2); ctx.stroke();
+        }
+        let sec = 10;
+        flockCountdown = setInterval(() => {
+          sec--;
+          const el = document.getElementById('fCntLbl');
+          if (!el) { clearInterval(flockCountdown); return; }
+          if (sec > 0) el.textContent = `⏳ يختفي السرب بعد ${sec} ثوانٍ...`;
+          else {
+            clearInterval(flockCountdown); flockCountdown = null;
+            el.textContent = '⏱️ انتهى الوقت! اختر أقرب تقدير للعدد:';
+            ctx.fillStyle = '#0B3A2E'; ctx.fillRect(0, 0, 460, 175);
+            ctx.fillStyle = '#5EEAD4'; ctx.font = 'bold 20px Cairo'; ctx.textAlign = 'center';
+            ctx.fillText('ما هو تقديرك لعدد الطيور؟ 🐦', 230, 94);
+          }
+        }, 1000);
+        optsEl.innerHTML = choices.map(n => `
+          <button class="opt-card" onclick="handleAnswer(this, ${n === approx}, 'العدد الحقيقي في السرب هو ${realCount} طائراً — وأقرب تقدير علمي بالكتل العشرية هو ${approx}!')">
+            <span style="font-size:24px;color:var(--teal);">≈ ${n} طائراً</span>
+          </button>`).join('');
+        return;
+      }
+
+      if (q.type === 'pic_match') {
+        media.innerHTML = `<div style="font-size:48px;">🔎</div><button class="btn btn-orange" onclick="playBirdVoice(${q.bird.id})">🔊 اسمع صوت ${q.bird.ar} للمساعدة</button>`;
+        optsEl.innerHTML = q.opts.map(o => `
+          <button class="opt-card" onclick="handleAnswer(this, ${o.id === q.bird.id}, '${q.bird.fun.replace(/'/g, '')}', ${q.bird.id})">
+            <img src="${o.plate}" alt="${o.ar}" /><span>${o.ar}</span>
+          </button>`).join('');
+      } else if (q.type === 'sound_kids' || q.type === 'sound_junior') {
+        media.innerHTML = `
+          <div style="font-size:52px;">🎵</div>
+          <button class="btn btn-orange" onclick="playBirdVoice(${q.bird.id})">🔊 شغّل صوت الطائر الحقيقي</button>
+          <div style="font-size:13px;color:#3E6359;">يمكنك الضغط لإعادة سماع الصوت في أي وقت</div>`;
+        setTimeout(() => playBirdVoice(q.bird.id), 350);
+        optsEl.innerHTML = q.opts.map(o => `
+          <button class="opt-card" onclick="handleAnswer(this, ${o.id === q.bird.id}, '${q.bird.fun.replace(/'/g, '')}', ${q.bird.id})">
+            <img src="${o.plate}" alt="${o.ar}" /><span>${o.ar}</span>
+          </button>`).join('');
+      } else if (q.type === 'beak_junior' || q.type === 'sci_explorer') {
+        media.innerHTML = `<img src="${q.bird.plate}" alt="صورة الطائر" /><button class="btn btn-soft" style="padding:7px 14px;font-size:13px;" onclick="playBirdVoice(${q.bird.id})">🔊 اسمع صوته</button>`;
+        optsEl.innerHTML = q.opts.map(o => `
+          <button class="opt-card" onclick="handleAnswer(this, ${o.id === q.bird.id}, '${q.bird.fun.replace(/'/g, '')}', ${q.bird.id})">
+            <span>${o.ar}</span>
+            <span style="font-size:12px;color:#5A7D73;">${o.en}</span>
+          </button>`).join('');
+      } else {
+        media.innerHTML = `<img src="${q.bird.photo}" alt="صورة ميدانية" /><button class="btn btn-soft" style="padding:7px 14px;font-size:13px;" onclick="playBirdVoice(${q.bird.id})">🔊 اسمع نداءه</button>`;
+        optsEl.innerHTML = q.opts.map(o => `
+          <button class="opt-card" onclick="handleAnswer(this, ${o.id === q.bird.id}, '${q.bird.fun.replace(/'/g, '')}', ${q.bird.id})">
+            <span>${o.ar}</span>
+            <span style="font-size:12px;color:#5A7D73;">${o.en}</span>
+          </button>`).join('');
+      }
+    }
+
+    function handleAnswer(btn, isCorrect, infoText, birdId) {
+      if (flockCountdown) { clearInterval(flockCountdown); flockCountdown = null; }
+      const all = btn.parentElement.querySelectorAll('.opt-card');
+      all.forEach(b => b.disabled = true);
+      const fb = document.getElementById('qFeedback');
+      fb.style.display = 'block';
+      if (isCorrect) {
+        btn.classList.add('correct');
+        qScore++; qStreak++;
+        stars += 15;
+        if (birdId) unlocked.add(birdId);
+        saveState();
+        sfxWin();
+        if (qStreak >= 3) burstConfetti();
+        fb.style.background = '#ECFDF5'; fb.style.color = '#065F46'; fb.style.border = '2px solid #10B981';
+        fb.innerHTML = `🌟 أحسنت يا بطل! (+15 نجمة) — ${infoText}`;
+      } else {
+        btn.classList.add('wrong');
+        qStreak = 0;
+        sfxWrong();
+        fb.style.background = '#FFF1F2'; fb.style.color = '#9F1239'; fb.style.border = '2px solid #FB7185';
+        fb.innerHTML = `💡 محاولة رائعة! تذكّر هذه المعلومة للمرة القادمة: ${infoText}`;
+      }
+      document.getElementById('streakPill').textContent = `🔥 ${qStreak}`;
+      const nextBtn = document.getElementById('nextQBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = qIdx === quizList.length - 1 ? '🏆 عرض النتيجة والشهادة' : 'السؤال التالي ←';
+    }
+
+    function nextQuestion() {
+      qIdx++;
+      if (qIdx < quizList.length) renderQuestion();
+      else finishSession(qScore, quizList.length, quizTier === 'kids' ? 'المستكشف الصغير' : quizTier === 'junior' ? 'صيّاد العدسة' : 'عالم الطيور الناشئ');
+    }
+
+    function finishSession(score, total, modeLabel) {
+      const pct = Math.round((score / Math.max(1, total)) * 100);
+      let rank = '🥉 راصد طيور واعد';
+      if (pct >= 85) rank = '🥇 خبير طيور رَفيف الذهبي!';
+      else if (pct >= 60) rank = '🥈 حارس أخوار دبا الماهر!';
+      document.getElementById('certRank').textContent = rank;
+      document.getElementById('certSummary').innerHTML =
+        `أنهيت جولة <strong>«${modeLabel}»</strong> بنجاح وحقّقت <strong>${score} من ${total}</strong> (${pct}%)!<br>مجموع نجومك الآن: <strong>⭐ ${stars} نجمة</strong> · والطيور المكتشفة في ألبومك: <strong>${unlocked.size} من 12</strong>.`;
+      showView('resultView');
+      burstConfetti();
+      sfxWin();
+    }
+
+    // ================= STICKER ALBUM =================
+    function openAlbum() {
+      const grid = document.getElementById('albumGrid');
+      grid.innerHTML = BIRDS.map(b => {
+        const isOpen = unlocked.has(b.id);
+        return `
+          <div class="sticker-card ${isOpen ? '' : 'locked'}">
+            <div class="sticker-img-wrap"><img src="${b.plate}" alt="${b.ar}" /></div>
+            <strong style="font-size:16px;">${isOpen ? b.ar : 'طائر غامض ؟'}</strong>
+            <div style="font-size:12px;color:#5A7D73;">${isOpen ? `${b.en} · ${b.res}` : 'العب بالمنظار أو التحديات لفتحه!'}</div>
+            ${isOpen ? `<p style="font-size:12.5px;color:#355B51;line-height:1.5;">${b.fun}</p>
+              <button class="btn btn-soft" style="padding:7px 10px;font-size:13px;margin-top:auto;" onclick="playBirdVoice(${b.id})">🔊 اسمع صوته</button>` : ''}
+          </div>`;
+      }).join('');
+      showView('albumView');
+    }
+  </script>
+</body>
+</html>
